@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wie man einen F*ck gibt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.book{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.book img{width:100%;border-radius:6px 10px 10px 6px;box-shadow:0 18px 40px -16px rgba(40,20,10,.45),0 2px 6px rgba(40,20,10,.15);transform:rotate(-2deg)}
+.badge{justify-self:start;background:var(--soft);color:var(--soft-ink);font-weight:800;font-size:14px;border-radius:99px;padding:6px 14px}
+.toc{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.toc li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:700}
+.toc li:last-child{border-bottom:0}.toc li span{color:var(--or);font-family:"Archivo Black",sans-serif;font-weight:400}
+@media(max-width:560px){.book{grid-template-columns:1fr;justify-items:center;text-align:center}.book img{width:180px}.badge{justify-self:center}}
+</style></head><body>
+<div class="wrap" style="max-width:720px">
+  <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small id="pv" hidden>Vorschau</small></div>
+
+  <section class="card">
+    <div class="book">
+      <img src="img/cover.jpg" alt="Buchcover: Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität, Kerim Perk">
+      <div style="display:grid;gap:12px">
+        <span class="badge">Erscheint bald</span>
+        <h1 style="font-size:clamp(32px,7vw,46px)">Wie man einen <span class="o">F<span style="color:var(--ye)">*</span>ck</span> gibt</h1>
+        <p class="lead"><b>Die Anleitung zu radikaler Authentizität</b></p>
+        <p>Ich kann dir nicht sagen, wie du zu viel Geld kommst. Aber wie du mehr zu dir selbst kommst. Über People Pleasing, Nein sagen und den Moment, in dem du merkst, dass du nur noch eine Rolle spielst.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Was drin ist</h2>
+    <ol class="toc">
+      <li><span>1</span>Meine Geschichte</li><li><span>2</span>People Pleasing</li><li><span>3</span>Der innere Widerstand</li>
+      <li><span>4</span>Tagebuch</li><li><span>5</span>Die Kunst, Nein zu sagen</li><li><span>6</span>Der Shift</li>
+      <li><span>7</span>Die Identitätskrise</li><li><span>8</span>Die Erleuchtung</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Für dich, wenn du …</h2>
+    <ol class="steps">
+      <li><p>Ja sagst und im selben Moment denkst: Warum hab ich das gesagt?</p></li>
+      <li><p>Angst hast, dass Leute dich nicht mehr mögen, wenn du ehrlich bist.</p></li>
+      <li><p>das Gefühl hast, nicht mehr zu wissen, wer du eigentlich bist, wenn keiner zuschaut.</p></li>
+    </ol>
+  </section>
+
+  <section class="card" id="liste">
+    <h2>Sag mir Bescheid, <span class="o">wenn es da ist</span></h2>
+    <p>Trag dich ein und du erfährst als Erstes, wann das Buch erscheint. Kein Spam, nur diese eine Nachricht und ab und zu ein Gedanke von mir.</p>
+    <form id="f" novalidate style="display:grid;gap:14px">
+      <label class="f" for="email">Deine E-Mail<input type="email" id="email" autocomplete="email" inputmode="email" placeholder="du@beispiel.de"></label>
+      <label class="check" for="consent"><input type="checkbox" id="consent"><span>Ja, schreib mir, wenn das Buch erscheint. Abmelden geht jederzeit.</span></label>
+      <span class="err" id="err" role="alert" hidden></span>
+      <button class="btn block" type="submit" id="send">Auf die Liste</button>
+      <p class="note" id="pv-note" hidden>Vorschau: Es wird nichts gespeichert oder verschickt.</p>
+      <p class="task" id="ok" hidden><b>DU STEHST DRAUF</b><span>Bestätige noch kurz die Mail in deinem Postfach. Danach melde ich mich, sobald das Buch da ist.</span></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>Bis dahin: Wie echt bist du?</h3>
+    <p>10 Fragen, 2 Minuten. Finde raus, wo du dich am meisten verbiegst.</p>
+    <a class="btn light" href="test.html">Zum Test →</a>
+  </section>
+  <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“</p>
+</div>
+<script src="js/config.js"></script>
+<script>
+{
+const F = window.FUNNEL || { preview: true };
+const $ = (id) => document.getElementById(id);
+if (F.preview) { $("pv").hidden = false; $("pv-note").hidden = false; }
+else if (!F.brevoFormBuch) { $("liste").hidden = true; }
+$("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const em = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $("err").textContent = "Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel du@beispiel.de."; $("err").hidden = false; return; }
+  if (!$("consent").checked) { $("err").textContent = "Setz bitte das Häkchen, damit ich dir schreiben darf."; $("err").hidden = false; return; }
+  $("err").hidden = true;
+  if (F.brevoFormBuch && !F.preview && F.send) { F.send(F.brevoFormBuch, { EMAIL: em }, "buch.html#liste"); }
+  $("send").hidden = true; $("ok").hidden = false;
+});
+}
+</script>
+</body></html>

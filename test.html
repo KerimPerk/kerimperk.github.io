@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wie echt bist du?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--or);width:0;border-radius:99px;transition:width .3s ease}
+.qmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
+.area{color:var(--or);font-weight:800;font-size:14px}
+.qtext{font-size:clamp(22px,5.6vw,27px);font-weight:800;line-height:1.3;color:var(--head);text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;text-align:left;cursor:pointer;font:800 17px Manrope,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.opt:hover{border-color:var(--or)}.opt[aria-pressed=true]{border-color:var(--or);background:var(--soft)}
+.opt small{font-weight:600;color:var(--mute);font-size:14px}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(80px,24vw,120px);line-height:.85;color:var(--or);font-variant-numeric:tabular-nums}
+.score span{color:var(--mute);font-weight:800}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px;font-weight:700}
+.bar .t{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--mute);border-radius:99px;opacity:.55}
+.bar.worst .t i{background:var(--or);opacity:1}.bar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.share{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}
+.share img{width:130px;aspect-ratio:9/16;border-radius:12px;background:var(--bg);box-shadow:var(--shadow)}
+@media(max-width:420px){.share{grid-template-columns:1fr}.share img{width:150px}.bar{grid-template-columns:82px minmax(0,1fr) 42px}}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small id="pv" hidden>Vorschau</small></div>
+
+  <section class="card fade" id="s-start">
+    <h1><span class="strike">Angepasst?</span><br>Wie echt bist du?</h1>
+    <p class="lead">10 Fragen, 2 Minuten. Eine ehrliche Antwort darauf, wo du dich für andere verbiegst. Auch wenn sie dir nicht gefällt.</p>
+    <div class="chips"><span class="chip">Du selbst</span><span class="chip">Familie</span><span class="chip">Freunde</span><span class="chip">Job</span></div>
+    <button class="btn block" id="go" type="button">Test starten →</button>
+    <p class="quote">„People Pleasing hat nichts mit Nettsein zu tun. Nettsein ist eine Entscheidung. People Pleasing ist ein Zwang.“<span>Kerim Perk</span></p>
+    <p class="small">Kein psychologischer Test, sondern ein Spiegel. Deine Antworten bleiben auf deinem Gerät.</p>
+  </section>
+
+  <section class="card" id="s-q" hidden>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="qmeta"><span class="area" id="q-area"></span><span id="q-count"></span></div>
+    <p class="qtext" id="q-text"></p>
+    <div class="opts" id="opts" role="group" aria-label="Wie oft trifft das zu?"></div>
+    <button class="ghost" id="back" type="button">← Zurück</button>
+  </section>
+
+  <section id="s-r" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="card">
+      <span class="area">Dein Ergebnis</span>
+      <div class="score"><b id="r-score">0</b><span>von 100 echt</span></div>
+      <h2 id="r-type"></h2>
+      <p id="r-text"></p>
+    </div>
+    <div class="card">
+      <h3>Wo du dich am meisten verbiegst</h3>
+      <div class="bars" id="r-bars"></div>
+      <p class="small" id="r-worst"></p>
+    </div>
+    <div class="task"><b>DEIN ERSTER SCHRITT DIESE WOCHE</b><p id="r-step"></p></div>
+
+    <div class="card" id="mail-card">
+      <h2>Willst du die <span class="o">ganze</span> Auswertung?</h2>
+      <p>Du bekommst deinen Typ und deinen Bereich ausführlich, mit drei kleinen Schritten. Danach 7 Tage lang je eine kurze Mail von mir: eine Geschichte, ein Gedanke, eine Übung.</p>
+      <form id="mail" novalidate style="display:grid;gap:14px">
+        <label class="f" for="email">Deine E-Mail
+          <input type="email" id="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="du@beispiel.de">
+        </label>
+        <label class="check" for="consent"><input type="checkbox" id="consent"><span>Ja, schick mir die Auswertung und die Mails. Abmelden geht jederzeit mit einem Klick.</span></label>
+        <span class="err" id="mail-err" role="alert" hidden></span>
+        <button class="btn block" type="submit" id="send">Auswertung schicken</button>
+        <p class="note" id="pv-note" hidden>Vorschau: Es wird nichts gespeichert oder verschickt. Du landest auf der Danke-Seite.</p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="share">
+        <img id="r-img" alt="Dein Ergebnis als Bild für die Story">
+        <div style="display:grid;gap:8px">
+          <h3>Teil dein Ergebnis</h3>
+          <p class="small">Halt das Bild gedrückt, um es zu speichern, und poste es in deiner Story. Mal sehen, wie echt deine Leute sind.</p>
+        </div>
+      </div>
+    </div>
+    <button class="ghost" id="again" type="button">Test neu starten</button>
+  </section>
+
+  <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“</p>
+</div>
+<script src="js/config.js"></script>
+<script>
+{
+const AREAS = { ich: "Du selbst", familie: "Familie", freunde: "Freunde", job: "Job" };
+const QUESTIONS = [
+  { a: "ich", t: "Du sagst „passt schon“, obwohl gar nichts passt." },
+  { a: "familie", t: "In der Familie nickst du bei Themen, bei denen du eigentlich anderer Meinung bist. Hauptsache kein Stress." },
+  { a: "freunde", t: "Du lachst mit, wenn deine Leute über etwas herziehen, das du gar nicht schlimm findest." },
+  { a: "job", t: "Du sagst nichts zur Entscheidung deines Chefs, obwohl du sie für falsch hältst." },
+  { a: "ich", t: "Du sagst Ja, und im selben Moment fragt eine Stimme in deinem Kopf: Warum hab ich das gesagt?" },
+  { a: "freunde", t: "Du gehst zu Treffen, auf die du null Bock hast, weil du Angst hast, sonst raus zu sein." },
+  { a: "familie", t: "Du lässt Dinge sein, die du eigentlich magst, damit zuhause Ruhe ist." },
+  { a: "job", t: "Du übernimmst Aufgaben, die nicht deine sind, weil sich ein Nein wie ein Risiko anfühlt." },
+  { a: "ich", t: "Du erklärst eine Absage mit drei, vier Gründen, die keiner verlangt hat." },
+  { a: "ich", t: "Wenn jemand kurz enttäuscht von dir ist, fühlt sich das an wie eine Katastrophe, die du sofort reparieren musst." }
+];
+const OPTIONS = [
+  { v: 0, l: "Nie", s: "kenn ich nicht" }, { v: 1, l: "Selten", s: "ab und zu" },
+  { v: 2, l: "Oft", s: "ziemlich regelmäßig" }, { v: 3, l: "Fast immer", s: "das bin leider ich" }
+];
+const TYPES = [
+  { key: "echt", min: 75, name: "Echt.", text: "Du gibst schon einen Fick, im besten Sinn. Du sagst, was du denkst, und hältst aus, wenn es kurz unangenehm wird. Pass nur auf, dass du nicht ins andere Extrem kippst.", step: "Halte diese Woche jede Zusage, auch die kleinen. Wer zuverlässig ist, dem nimmt man die Ehrlichkeit ab." },
+  { key: "halb", min: 50, name: "Halb echt.", text: "Da, wo es sicher ist, bist du du selbst. Da, wo es zählt, spielst du noch eine Rolle. Genau hier bleiben die meisten stehen, weil es sich „eigentlich ganz okay“ anfühlt.", step: "Sag in deinem Bereich mit dem höchsten Balken diese Woche ein einziges ehrliches Nein. Ohne Begründung. „Das passt bei mir nicht“ ist ein ganzer Satz." },
+  { key: "diplo", min: 25, name: "Diplomatisch verbogen.", text: "Du hältst dich für diplomatisch. In Wahrheit änderst du nicht die Verpackung, sondern den Inhalt. Am Ende sagst du etwas anderes, als du meinst.", step: "Bau dir die Pause ein. Bevor du auf eine Bitte antwortest, sag: „Lass mich kurz überlegen.“ Jedes Mal, die ganze Woche." },
+  { key: "unsicht", min: 0, name: "Unsichtbar.", text: "Du hast so lange gelernt, deine Stimme leiser zu drehen, dass sie kaum noch zu hören ist. Das ist nicht schwach. Das war mal eine kluge Strategie, um dazuzugehören. Du brauchst sie nur nicht mehr.", step: "Fang klein an. Schreib heute Abend einen einzigen ungefilterten Satz auf, wie es dir wirklich geht. Nur für dich, mit Datum." }
+];
+const $ = (id) => document.getElementById(id);
+const F = window.FUNNEL || { preview: true, save() {}, send(a, f, n) { location.href = n; } };
+if (F.preview) { $("pv").hidden = false; $("pv-note").hidden = false; }
+const screens = { start: $("s-start"), q: $("s-q"), r: $("s-r") };
+let idx = 0, answers = new Array(QUESTIONS.length).fill(null), last = null;
+
+function show(name) {
+  for (const k in screens) screens[k].hidden = k !== name;
+  const s = screens[name]; s.classList.remove("fade"); void s.offsetWidth; s.classList.add("fade");
+  window.scrollTo({ top: 0 });
+}
+function renderQ() {
+  const q = QUESTIONS[idx];
+  $("q-area").textContent = AREAS[q.a];
+  $("q-count").textContent = (idx + 1) + " von " + QUESTIONS.length;
+  $("q-text").textContent = q.t;
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("back").style.visibility = idx === 0 ? "hidden" : "visible";
+  $("opts").innerHTML = OPTIONS.map((o) => '<button type="button" class="opt" data-v="' + o.v + '" aria-pressed="' + (answers[idx] === o.v) + '"><span>' + o.l + '</span><small>' + o.s + '</small></button>').join("");
+}
+function pick(v) {
+  answers[idx] = v;
+  if (idx < QUESTIONS.length - 1) { idx++; renderQ(); show("q"); }
+  else { $("bar").style.width = "100%"; renderResult(); show("r"); }
+}
+function compute() {
+  const sum = answers.reduce((s, v) => s + (v || 0), 0);
+  const wert = Math.round(100 - sum / (QUESTIONS.length * 3) * 100);
+  const per = {};
+  Object.keys(AREAS).forEach((k) => {
+    const qs = QUESTIONS.map((q, i) => ({ q, i })).filter((x) => x.q.a === k);
+    per[k] = Math.round(qs.reduce((t, x) => t + (answers[x.i] || 0), 0) / (qs.length * 3) * 100);
+  });
+  const bereich = Object.keys(per).sort((a, b) => per[b] - per[a])[0];
+  const type = TYPES.find((t) => wert >= t.min);
+  return { wert, per, bereich, type };
+}
+function renderResult() {
+  const r = compute(); last = r;
+  $("r-score").textContent = r.wert;
+  $("r-type").textContent = r.type.name;
+  $("r-text").textContent = r.type.text;
+  $("r-step").textContent = r.type.step;
+  $("r-bars").innerHTML = Object.keys(AREAS).map((k) => '<div class="bar' + (k === r.bereich && r.per[k] > 0 ? " worst" : "") + '"><span>' + AREAS[k] + '</span><div class="t"><i style="width:' + r.per[k] + '%"></i></div><em>' + r.per[k] + ' %</em></div>').join("");
+  $("r-worst").textContent = r.per[r.bereich] > 0 ? "Am stärksten verbiegst du dich im Bereich „" + AREAS[r.bereich] + "“. Da fängst du an." : "Kein Bereich, in dem du dich deutlich verbiegst. Respekt.";
+  F.save("echt-ergebnis", { wert: r.wert, typ: r.type.key, bereich: r.bereich, per: r.per });
+  drawCard(r);
+}
+function wrap(ctx, text, maxW) {
+  const out = []; let line = "";
+  text.split(" ").forEach((w) => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+  if (line) out.push(line); return out;
+}
+async function drawCard(r) {
+  try { await document.fonts.ready; } catch (e) {}
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+  const x = c.getContext("2d");
+  x.fillStyle = "#f6f1ea"; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(60, 60, 960, 1420, 48); x.fill();
+  x.fillStyle = "#111111"; x.font = "400 54px 'Archivo Black', sans-serif"; x.fillText("Kerim ", 130, 190);
+  const kw = x.measureText("Kerim ").width; x.fillStyle = "#d75e32"; x.fillText("Perk", 130 + kw, 190);
+  x.fillStyle = "#eab73e"; x.fillText("*", 130 + x.measureText("Kerim Perk").width + 4, 182);
+  x.fillStyle = "#7d7268"; x.font = "800 44px Manrope, sans-serif"; x.fillText("Wie echt bist du?", 130, 330);
+  x.fillStyle = "#d75e32"; x.font = "400 400px 'Archivo Black', sans-serif"; x.fillText(String(r.wert), 110, 740);
+  x.fillStyle = "#7d7268"; x.font = "800 52px Manrope, sans-serif"; x.fillText("von 100 echt", 130, 840);
+  x.fillStyle = "#111111"; x.font = "400 96px 'Archivo Black', sans-serif";
+  wrap(x, r.type.name, 820).forEach((l, i) => x.fillText(l, 130, 1010 + i * 108));
+  x.fillStyle = "#2b2622"; x.font = "700 48px Manrope, sans-serif"; x.fillText("Am meisten verbiege ich mich:", 130, 1300);
+  x.fillStyle = "#d75e32"; x.font = "400 80px 'Archivo Black', sans-serif"; x.fillText(AREAS[r.bereich], 130, 1400);
+  x.fillStyle = "#d75e32"; x.beginPath(); x.roundRect(60, 1560, 960, 200, 100); x.fill();
+  x.fillStyle = "#ffffff"; x.font = "800 56px Manrope, sans-serif"; x.textAlign = "center"; x.fillText("Mach den Test → Link in Bio", 540, 1680);
+  try { $("r-img").src = c.toDataURL("image/png"); } catch (e) {}
+}
+$("opts").addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b) pick(Number(b.dataset.v)); });
+$("go").addEventListener("click", () => { idx = 0; answers = answers.map(() => null); renderQ(); show("q"); });
+$("back").addEventListener("click", () => { if (idx > 0) { idx--; renderQ(); } });
+$("again").addEventListener("click", () => show("start"));
+$("mail").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const em = $("email").value.trim(), err = $("mail-err");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = "Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel du@beispiel.de."; err.hidden = false; $("email").focus(); return; }
+  if (!$("consent").checked) { err.textContent = "Setz bitte das Häkchen, damit ich dir schreiben darf."; err.hidden = false; return; }
+  err.hidden = true; $("send").disabled = true; $("send").textContent = "Einen Moment …";
+  const r = last || compute();
+  F.send(F.brevoForm, { EMAIL: em },
+    F.preview ? "danke.html" : "danke.html?typ=" + r.type.key + "&bereich=" + r.bereich + "&wert=" + r.wert);
+});
+}
+</script>
+</body></html>

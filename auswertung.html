@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deine ganze Auswertung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.num{width:108px;height:108px;border-radius:50%;background:var(--soft);display:grid;place-items:center;text-align:center;line-height:1}
+.num b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:40px;color:var(--or);display:block}
+.num span{font-size:12px;font-weight:800;color:var(--soft-ink)}
+.pick{display:grid;gap:8px}.pick>span{font-size:14px;font-weight:800;color:var(--mute)}
+.block h3{margin-bottom:2px}.block p+p{margin-top:12px}
+.sub{font-weight:800;color:var(--or);font-size:14px;margin-bottom:4px}
+@media(max-width:420px){.hero{grid-template-columns:1fr}.num{width:92px;height:92px}}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small>Deine Auswertung</small></div>
+
+  <section class="card">
+    <div class="hero">
+      <div class="num" id="num" hidden><div><b id="wert">–</b><span>von 100 echt</span></div></div>
+      <div style="display:grid;gap:8px">
+        <h1 style="font-size:clamp(30px,8vw,44px)">Deine <span class="o">ganze</span> Auswertung</h1>
+        <p id="intro">Lies zuerst deinen Typ, dann deinen Bereich. Das ist kein Zeugnis, sondern ein Startpunkt.</p>
+      </div>
+    </div>
+    <div class="pick"><span>Dein Typ</span><div class="chips" id="pick-typ"></div></div>
+    <div class="pick"><span>Dein Bereich mit dem höchsten Balken</span><div class="chips" id="pick-ber"></div></div>
+  </section>
+
+  <section class="card block" id="typ-box"></section>
+  <section class="card block" id="ber-box"></section>
+
+  <section class="card">
+    <h2>Wie es jetzt weitergeht</h2>
+    <ol class="steps">
+      <li><p><b>Morgen kommt die erste Mail.</b> 7 Tage lang je eine kurze Mail von mir: eine Geschichte, ein Gedanke, eine Übung.</p></li>
+      <li><p><b>Mach die Übungen klein.</b> Eine pro Tag reicht. Es geht nicht um perfekt, sondern um ehrlich.</p></li>
+      <li><p><b>Mach den Test in einer Woche noch mal.</b> Dann siehst du schwarz auf weiß, was sich bewegt hat.</p></li>
+    </ol>
+    <a class="btn light" href="buch.html">Mehr über das Buch →</a>
+  </section>
+
+  <p class="foot">Kein psychologischer Test und keine Diagnose, sondern ein ehrlicher Spiegel.<br>Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“</p>
+</div>
+<script src="js/config.js"></script>
+<script>
+{
+const TYPES = {
+  echt: { name: "Echt.", kurz: "Du sagst meistens, was du denkst.", parts: [
+    ["Was das heißt", "Du kennst deine Meinung und traust dich, sie zu sagen. Ein Nein fühlt sich für dich nicht wie Verrat an, sondern wie Klarheit. Das ist selten, und es macht dich für andere verlässlich."],
+    ["Worauf du achten solltest", "Echt heißt nicht rücksichtslos. Wer gelernt hat, Nein zu sagen, kann anfangen, es zu oft zu sagen, nur um sich zu beweisen, dass er es kann. Echtheit braucht Leitplanken: Zuverlässigkeit, Pünktlichkeit und deine Worte."],
+    ["Dein Fokus diese Woche", "Halte jede Zusage, auch die kleinen. Und frag einmal jemanden, wie deine Ehrlichkeit bei ihm ankommt. Nicht um dich zu verbiegen, sondern um zu hören, ob du klar bist oder nur hart."]] },
+  halb: { name: "Halb echt.", kurz: "Wo es sicher ist, bist du du. Wo es zählt, spielst du eine Rolle.", parts: [
+    ["Was das heißt", "Bei Leuten, bei denen nichts auf dem Spiel steht, bist du locker und ehrlich. Sobald es um Anerkennung, Zugehörigkeit oder Stress geht, schaltest du um und sagst, was gut ankommt."],
+    ["Was es dich kostet", "Genau hier bleiben die meisten stehen, weil es sich „eigentlich ganz okay“ anfühlt. Der Preis ist leise: Die wichtigsten Menschen in deinem Leben kennen eine Version von dir, die du gar nicht bist."],
+    ["Dein Fokus diese Woche", "Nimm deinen Bereich mit dem höchsten Balken. Sag genau dort ein einziges ehrliches Nein, ohne Begründung. „Das passt bei mir nicht“ ist ein ganzer Satz."]] },
+  diplo: { name: "Diplomatisch verbogen.", kurz: "Du änderst nicht die Verpackung, sondern den Inhalt.", parts: [
+    ["Was das heißt", "Du hältst dich für diplomatisch, und oft stimmt das auch. Aber an vielen Stellen schleifst du deine Meinung so lange ab, bis nichts mehr davon übrig ist. Am Ende sagst du etwas anderes, als du meinst."],
+    ["Was es dich kostet", "Du gehst Konflikten aus dem Weg und bekommst dafür Ruhe. Aber die Ruhe ist geliehen: Der Ärger landet bei dir, abends, im Kopf, in Gesprächen, die du nachträglich mit dir selbst führst."],
+    ["Dein Fokus diese Woche", "Bau dir die Pause ein. Bevor du auf eine Bitte antwortest, sag: „Lass mich kurz überlegen.“ Jedes Mal, die ganze Woche. In dieser Sekunde meldet sich deine echte Antwort."]] },
+  unsicht: { name: "Unsichtbar.", kurz: "Deine Stimme ist so leise geworden, dass du sie kaum noch hörst.", parts: [
+    ["Was das heißt", "Du hast über lange Zeit gelernt, dich zurückzunehmen, damit es anderen gut geht. Oft weißt du im Moment selbst nicht mehr, was du eigentlich willst."],
+    ["Das Wichtigste zuerst", "Das ist nicht schwach. Es war mal eine kluge Strategie, um dazuzugehören und sicher zu sein. Du brauchst sie nur nicht mehr überall. Du musst nicht von heute auf morgen laut werden, sondern erst mal wieder hinhören."],
+    ["Dein Fokus diese Woche", "Fang ganz klein an. Schreib jeden Abend einen einzigen ungefilterten Satz auf, wie es dir wirklich geht. Nur für dich, mit Datum. Kein Mensch liest ihn."]] }
+};
+const AREAS = {
+  ich: { name: "Du selbst", wie: "Du bist der härteste Richter in deinem eigenen Kopf. Du sagst „passt schon“, entschuldigst dich für Kleinigkeiten und erklärst Absagen mit Gründen, die keiner verlangt hat.",
+    warum: "Wer sich selbst nicht traut, braucht ständig die Erlaubnis von außen. Jede kleine Enttäuschung von anderen fühlt sich dann wie ein Urteil über dich an.",
+    steps: ["Zähl einen Tag lang, wie oft du „sorry“ oder „passt schon“ sagst. Nur zählen, nichts ändern.", "Sag eine Absage diese Woche mit einem einzigen Satz, ohne Erklärung.", "Schreib abends einen ehrlichen Satz ins Tagebuch: Was wolltest du heute eigentlich sagen?"] },
+  familie: { name: "Familie", wie: "Zuhause nickst du, damit Ruhe ist. Du lässt Themen liegen, Meinungen weg und manchmal Dinge, die du magst, weil Diskussionen anstrengender wirken als Schweigen.",
+    warum: "In der Familie haben wir unsere ältesten Rollen gelernt. Die sitzen tief, und wer aus ihnen raustritt, hat Angst, Liebe oder Frieden zu verlieren.",
+    steps: ["Such dir ein kleines Thema aus und sag einmal ehrlich deine Meinung dazu. Ruhig, ohne Streit anzufangen.", "Mach diese Woche eine Sache, die du magst, auch wenn sie zuhause nicht alle toll finden.", "Merk dir den Satz: „Ich sehe das anders, und das ist okay.“"] },
+  freunde: { name: "Freunde", wie: "Du lachst mit, obwohl du es nicht witzig findest. Du gehst zu Treffen, auf die du keine Lust hast, weil du Angst hast, sonst raus zu sein.",
+    warum: "Zugehörigkeit ist ein Grundbedürfnis. Wer früh gemerkt hat, dass er sich anpassen muss, um dabei zu sein, macht das automatisch weiter, auch bei Leuten, die ihn mögen würden, wie er ist.",
+    steps: ["Sag ein Treffen ab, auf das du keine Lust hast. Ehrlich und freundlich.", "Lach einmal nicht mit, wenn dir ein Witz auf Kosten anderer nicht gefällt.", "Schreib einer Person, bei der du ganz du selbst bist, und sag ihr das."] },
+  job: { name: "Job", wie: "Du sagst nichts, wenn du eine Entscheidung falsch findest, und übernimmst Aufgaben, die nicht deine sind, weil sich ein Nein wie ein Risiko anfühlt.",
+    warum: "Im Job hängt scheinbar viel daran, gemocht zu werden: Geld, Ruf, Zukunft. Dabei werden die Leute, die klar sagen, was geht und was nicht, oft mehr respektiert.",
+    steps: ["Sag bei der nächsten zusätzlichen Aufgabe: „Was soll ich dafür liegen lassen?“", "Bring eine ehrliche Meinung in ein Gespräch, sachlich und mit einem Vorschlag.", "Halt jede Zusage im Job ein. Zuverlässigkeit macht deine Ehrlichkeit glaubwürdig."] }
+};
+const F = window.FUNNEL || { load() { return null; } };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const q = new URLSearchParams(location.search), saved = F.load("echt-ergebnis") || {};
+let typ = TYPES[q.get("typ")] ? q.get("typ") : (TYPES[saved.typ] ? saved.typ : "halb");
+let ber = AREAS[q.get("bereich")] ? q.get("bereich") : (AREAS[saved.bereich] ? saved.bereich : "job");
+const wert = /^\d{1,3}$/.test(q.get("wert") || "") ? q.get("wert") : (saved.wert != null ? String(saved.wert) : "");
+if (wert !== "") { $("wert").textContent = wert; $("num").hidden = false; }
+if (!q.get("typ") && saved.typ == null) $("intro").textContent = "Wähl deinen Typ und deinen Bereich aus dem Test. Das ist kein Zeugnis, sondern ein Startpunkt.";
+
+function render() {
+  $("pick-typ").innerHTML = Object.keys(TYPES).map((k) => '<button type="button" class="chip" data-typ="' + k + '" aria-pressed="' + (k === typ) + '">' + esc(TYPES[k].name) + '</button>').join("");
+  $("pick-ber").innerHTML = Object.keys(AREAS).map((k) => '<button type="button" class="chip" data-ber="' + k + '" aria-pressed="' + (k === ber) + '">' + esc(AREAS[k].name) + '</button>').join("");
+  const t = TYPES[typ];
+  $("typ-box").innerHTML = '<p class="sub">Dein Typ</p><h2>' + esc(t.name) + '</h2><p class="lead">' + esc(t.kurz) + '</p>' +
+    t.parts.map((p, i) => i === 2 ? '<div class="task"><b>' + esc(p[0].toUpperCase()) + '</b><p>' + esc(p[1]) + '</p></div>' : '<div><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>').join("");
+  const a = AREAS[ber];
+  $("ber-box").innerHTML = '<p class="sub">Dein Bereich</p><h2>' + esc(a.name) + '</h2>' +
+    '<div><h3>Wie es aussieht</h3><p>' + esc(a.wie) + '</p></div><div><h3>Warum gerade hier</h3><p>' + esc(a.warum) + '</p></div>' +
+    '<div><h3>Drei kleine Schritte</h3><ol class="steps" style="margin-top:10px">' + a.steps.map((s) => '<li><p>' + esc(s) + '</p></li>').join("") + '</ol></div>';
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button.chip"); if (!b) return;
+  if (b.dataset.typ) typ = b.dataset.typ; if (b.dataset.ber) ber = b.dataset.ber; render();
+});
+render();
+}
+</script>
+</body></html>
