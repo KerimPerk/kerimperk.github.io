@@ -3,7 +3,7 @@
 window.FUNNEL = {
   brevoForm: "https://e53b6855.sibforms.com/serve/MUIFAMXxQtIXIT6slu74eMcIf27S2JzmQbyGbvvP1O4AC76ID98I8jCJ7q6-oRkZF0bY9XN-7N3Uz2vrjPkVG9bN4vnFL6Q47KzHEM2fN7DHZAhxTHkr9kEE7dHp-2axzcME_GU5J8yeZGrEcKwvl7atQsd3N02FOj9BDZPe1mAThz61j002Ys9TfSIIRJyy5_TsA_p3oHynVZTJ",
   brevoFormBuch: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/kerim.perk/",
   tiktok: ""
 };
 // Vorschau, solange die Seiten nicht auf kerimperk.github.io laufen (z. B. in der Claude-Vorschau): dann wird nichts an Brevo geschickt.
