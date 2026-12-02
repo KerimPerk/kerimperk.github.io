@@ -5,7 +5,7 @@ PICTURE: der Test selbst (eine Frage pro Bildschirm), das Ergebnis groß in Oran
 COLOUR and TYPE: Creme #F6F1EA + Weiß, Schrift #2B2622, Orange #D75E32 als Handlung, Gelb #EAB73E nur als Sternchen/Akzent; Archivo Black (Cover) + Manrope.
 LAYOUT: eine ruhige Spalte bis 600px, große Tippflächen, alles mit dem Daumen erreichbar.
 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f6f1ea,#171412);--card:light-dark(#ffffff,#221e1b);--ink:light-dark(#2b2622,#efe8df);
 --head:light-dark(#111111,#ffffff);--or:light-dark(#d75e32,#ec7a4f);--or-ink:#ffffff;--ye:#eab73e;
 --soft:light-dark(#fdf4dc,#3a3020);--soft-ink:light-dark(#8a6416,#f1cf7c);--mute:light-dark(#7d7268,#b1a598);
