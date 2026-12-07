@@ -26,13 +26,18 @@ display:flex;justify-content:space-between;align-items:center;gap:12px;min-heigh
 .share{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}
 .share img{width:130px;aspect-ratio:9/16;border-radius:12px;background:var(--bg);box-shadow:var(--shadow)}
 @media(max-width:420px){.share{grid-template-columns:1fr}.share img{width:150px}.bar{grid-template-columns:82px minmax(0,1fr) 42px}}
+.lock{list-style:none;padding:0;margin:4px 0;display:grid;gap:10px}
+.lock li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border-radius:14px;padding:12px 14px}
+.lock i{font-style:normal;font-size:18px;line-height:1.3}
+.lock b{display:block;color:var(--head);font-size:16px;line-height:1.3}
+.lock .blur{display:block;font-size:14px;color:var(--mute);filter:blur(4px);user-select:none;margin-top:4px}
 </style></head><body>
 <div class="wrap">
   <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small id="pv" hidden>Vorschau</small></div>
 
   <section class="card fade" id="s-start">
     <h1><span class="strike">Angepasst?</span><br>Wie echt bist du?</h1>
-    <p class="lead">10 Fragen, 2 Minuten. Eine ehrliche Antwort darauf, wo du dich für andere verbiegst. Auch wenn sie dir nicht gefällt.</p>
+    <p class="lead">10 Fragen, 2 Minuten. Eine ehrliche Antwort darauf, wo du dich für andere verbiegst. Auch wenn sie dir nicht gefällt. Danach bekommst du deinen 7-Tage-Plan dagegen.</p>
     <div class="chips"><span class="chip">Du selbst</span><span class="chip">Familie</span><span class="chip">Freunde</span><span class="chip">Job</span></div>
     <button class="btn block" id="go" type="button">Test starten →</button>
     <p class="quote">„People Pleasing hat nichts mit Nettsein zu tun. Nettsein ist eine Entscheidung. People Pleasing ist ein Zwang.“<span>Kerim Perk</span></p>
@@ -62,15 +67,24 @@ display:flex;justify-content:space-between;align-items:center;gap:12px;min-heigh
     <div class="task"><b>DEIN ERSTER SCHRITT DIESE WOCHE</b><p id="r-step"></p></div>
 
     <div class="card" id="mail-card">
-      <h2>Willst du die <span class="o">ganze</span> Auswertung?</h2>
-      <p>Du bekommst deinen Typ und deinen Bereich ausführlich, mit drei kleinen Schritten. Danach 7 Tage lang je eine kurze Mail von mir: eine Geschichte, ein Gedanke, eine Übung.</p>
+      <span class="area">Das war erst die Hälfte</span>
+      <h2>Deine <span class="o">ganze</span> Auswertung wartet</h2>
+      <p>Die Zahl zeigt dir, <b>wo</b> du dich verbiegst. Die ganze Auswertung zeigt dir, <b>warum</b> und <b>was du ab morgen anders sagst</b>.</p>
+      <ul class="lock">
+        <li><i>🔒</i><div><b id="l-ber">Warum du dich gerade hier verbiegst</b><span class="blur">Der Grund sitzt tiefer, als du denkst, und er hat mit</span></div></li>
+        <li><i>🔒</i><div><b id="l-saetze">Deine 3 fertigen Sätze für genau diese Situationen</b><span class="blur">„Das passt bei mir nicht.“ und zwei weitere, die</span></div></li>
+        <li><i>🔒</i><div><b>Dein 7-Tage-Plan gegen People Pleasing</b><span class="blur">Jeden Tag eine kurze Mail, eine Geschichte, eine Übung</span></div></li>
+        <li><i>🔒</i><div><b>Kapitel 1 meines Buchs, bevor es erscheint</b><span class="blur">Istanbul, die Rap-Zeit und warum ich mich selbst verloren habe</span></div></li>
+        <li><i>🔒</i><div><b>Zugang zu den 20 Testleser-Plätzen</b><span class="blur">Wer auf der Liste ist, liest das ganze Buch vor allen anderen</span></div></li>
+      </ul>
+      <p class="small">Kostet nichts. Kommt sofort nach der Bestätigung. Kein Spam, Abmelden mit einem Klick.</p>
       <form id="mail" novalidate style="display:grid;gap:14px">
         <label class="f" for="email">Deine E-Mail
           <input type="email" id="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="du@beispiel.de">
         </label>
-        <label class="check" for="consent"><input type="checkbox" id="consent"><span>Ja, schick mir die Auswertung und die Mails. Abmelden geht jederzeit mit einem Klick.</span></label>
+        <label class="check" for="consent"><input type="checkbox" id="consent"><span>Ja, schick mir die Auswertung, den 7-Tage-Plan und die Leseprobe per Mail. Abmelden geht jederzeit mit einem Klick.</span></label>
         <span class="err" id="mail-err" role="alert" hidden></span>
-        <button class="btn block" type="submit" id="send">Auswertung schicken</button>
+        <button class="btn block" type="submit" id="send">Auswertung freischalten →</button>
         <p class="note" id="pv-note" hidden>Vorschau: Es wird nichts gespeichert oder verschickt. Du landest auf der Danke-Seite.</p>
       </form>
     </div>
@@ -110,7 +124,7 @@ const OPTIONS = [
   { v: 2, l: "Oft", s: "ziemlich regelmäßig" }, { v: 3, l: "Fast immer", s: "das bin leider ich" }
 ];
 const TYPES = [
-  { key: "echt", min: 75, name: "Echt.", text: "Du gibst schon einen Fick, im besten Sinn. Du sagst, was du denkst, und hältst aus, wenn es kurz unangenehm wird. Pass nur auf, dass du nicht ins andere Extrem kippst.", step: "Halte diese Woche jede Zusage, auch die kleinen. Wer zuverlässig ist, dem nimmt man die Ehrlichkeit ab." },
+  { key: "echt", min: 75, name: "Echt.", text: "Du gibst schon einen F*ck, im besten Sinn. Du sagst, was du denkst, und hältst aus, wenn es kurz unangenehm wird. Pass nur auf, dass du nicht ins andere Extrem kippst.", step: "Halte diese Woche jede Zusage, auch die kleinen. Wer zuverlässig ist, dem nimmt man die Ehrlichkeit ab." },
   { key: "halb", min: 50, name: "Halb echt.", text: "Da, wo es sicher ist, bist du du selbst. Da, wo es zählt, spielst du noch eine Rolle. Genau hier bleiben die meisten stehen, weil es sich „eigentlich ganz okay“ anfühlt.", step: "Sag in deinem Bereich mit dem höchsten Balken diese Woche ein einziges ehrliches Nein. Ohne Begründung. „Das passt bei mir nicht“ ist ein ganzer Satz." },
   { key: "diplo", min: 25, name: "Diplomatisch verbogen.", text: "Du hältst dich für diplomatisch. In Wahrheit änderst du nicht die Verpackung, sondern den Inhalt. Am Ende sagst du etwas anderes, als du meinst.", step: "Bau dir die Pause ein. Bevor du auf eine Bitte antwortest, sag: „Lass mich kurz überlegen.“ Jedes Mal, die ganze Woche." },
   { key: "unsicht", min: 0, name: "Unsichtbar.", text: "Du hast so lange gelernt, deine Stimme leiser zu drehen, dass sie kaum noch zu hören ist. Das ist nicht schwach. Das war mal eine kluge Strategie, um dazuzugehören. Du brauchst sie nur nicht mehr.", step: "Fang klein an. Schreib heute Abend einen einzigen ungefilterten Satz auf, wie es dir wirklich geht. Nur für dich, mit Datum." }
@@ -160,6 +174,8 @@ function renderResult() {
   $("r-step").textContent = r.type.step;
   $("r-bars").innerHTML = Object.keys(AREAS).map((k) => '<div class="bar' + (k === r.bereich && r.per[k] > 0 ? " worst" : "") + '"><span>' + AREAS[k] + '</span><div class="t"><i style="width:' + r.per[k] + '%"></i></div><em>' + r.per[k] + ' %</em></div>').join("");
   $("r-worst").textContent = r.per[r.bereich] > 0 ? "Am stärksten verbiegst du dich im Bereich „" + AREAS[r.bereich] + "“. Da fängst du an." : "Kein Bereich, in dem du dich deutlich verbiegst. Respekt.";
+  $("l-ber").textContent = "Warum du dich gerade bei „" + AREAS[r.bereich] + "“ verbiegst";
+  $("l-saetze").textContent = "Deine 3 fertigen Sätze für „" + AREAS[r.bereich] + "“";
   F.save("echt-ergebnis", { wert: r.wert, typ: r.type.key, bereich: r.bereich, per: r.per });
   drawCard(r);
 }

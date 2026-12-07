@@ -14,6 +14,13 @@
 .block h3{margin-bottom:2px}.block p+p{margin-top:12px}
 .sub{font-weight:800;color:var(--or);font-size:14px;margin-bottom:4px}
 @media(max-width:420px){.hero{grid-template-columns:1fr}.num{width:92px;height:92px}}
+.plan7{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.plan7 li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;background:var(--bg);border-radius:12px;padding:10px 14px;align-items:center}
+.plan7 b{color:var(--or);font-size:14px}.plan7 span{font-weight:700;color:var(--head)}
+.satz{display:grid;gap:10px;margin-top:8px}
+.satz div{border-left:4px solid var(--or);background:var(--bg);border-radius:0 12px 12px 0;padding:12px 14px}
+.satz q{display:block;font-weight:800;font-size:18px;color:var(--head);quotes:"„" "“"}
+.satz span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 </style></head><body>
 <div class="wrap">
   <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small>Deine Auswertung</small></div>
@@ -32,15 +39,29 @@
 
   <section class="card block" id="typ-box"></section>
   <section class="card block" id="ber-box"></section>
+  <section class="card block" id="satz-box"></section>
 
   <section class="card">
-    <h2>Wie es jetzt weitergeht</h2>
-    <ol class="steps">
-      <li><p><b>Morgen kommt die erste Mail.</b> 7 Tage lang je eine kurze Mail von mir: eine Geschichte, ein Gedanke, eine Übung.</p></li>
-      <li><p><b>Mach die Übungen klein.</b> Eine pro Tag reicht. Es geht nicht um perfekt, sondern um ehrlich.</p></li>
-      <li><p><b>Mach den Test in einer Woche noch mal.</b> Dann siehst du schwarz auf weiß, was sich bewegt hat.</p></li>
+    <p class="sub">Dein 7-Tage-Plan</p>
+    <h2>Ab morgen jeden Tag <span class="o">ein Schritt</span></h2>
+    <p>Jeden Morgen kommt eine kurze Mail von mir: eine Geschichte, ein Gedanke, eine Übung. Mach die Übung klein. Eine pro Tag reicht.</p>
+    <ol class="plan7">
+      <li><b>Tag 1</b><span>Warum ich das hier mache</span></li>
+      <li><b>Tag 2</b><span>Du bist nicht nett: Nettsein vs. People Pleasing</span></li>
+      <li><b>Tag 3</b><span>Die eine Sekunde vor deinem Ja</span></li>
+      <li><b>Tag 4</b><span>Nein sagen ohne drei Begründungen</span></li>
+      <li><b>Tag 5</b><span>Echt heißt nicht rücksichtslos</span></li>
+      <li><b>Tag 6</b><span>Der Satz, den keiner liest</span></li>
+      <li><b>Tag 7</b><span>Und jetzt? Mach den Test noch mal</span></li>
     </ol>
-    <a class="btn light" href="buch.html">Mehr über das Buch →</a>
+  </section>
+
+  <section class="card">
+    <p class="sub">Exklusiv für die Liste</p>
+    <h2>Kapitel 1 meines Buchs</h2>
+    <p>Bevor das Buch erscheint, kannst du schon den Anfang lesen: wie ich mich mit sieben das erste Mal verbiegen sollte, die Rap-Zeit und der Moment, in dem alles kippte.</p>
+    <a class="btn" href="leseprobe.html">Leseprobe lesen →</a>
+    <div class="task" style="margin-top:6px"><b>20 TESTLESER-PLÄTZE</b><p>Du willst das ganze Buch vor allen anderen lesen? Antworte auf eine meiner Mails mit dem Wort <strong>TESTLESER</strong>. Die ersten 20 bekommen das Manuskript nach Weihnachten.</p></div>
   </section>
 
   <p class="foot">Kein psychologischer Test und keine Diagnose, sondern ein ehrlicher Spiegel.<br>Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“</p>
@@ -80,6 +101,20 @@ const AREAS = {
     warum: "Im Job hängt scheinbar viel daran, gemocht zu werden: Geld, Ruf, Zukunft. Dabei werden die Leute, die klar sagen, was geht und was nicht, oft mehr respektiert.",
     steps: ["Sag bei der nächsten zusätzlichen Aufgabe: „Was soll ich dafür liegen lassen?“", "Bring eine ehrliche Meinung in ein Gespräch, sachlich und mit einem Vorschlag.", "Halt jede Zusage im Job ein. Zuverlässigkeit macht deine Ehrlichkeit glaubwürdig."] }
 };
+const SAETZE = {
+  ich: [["Das passt bei mir nicht.", "Ein ganzer Satz. Keine Begründung nötig."],
+        ["Lass mich kurz überlegen.", "Die Pause vor dem Ja. In dieser Sekunde meldet sich deine echte Antwort."],
+        ["Nein, ich will nicht.", "Für alle, die nur deine Grenzen testen. Danach ist das Thema durch."]],
+  familie: [["Ich sehe das anders, und das ist okay.", "Für Familientische, an denen du sonst nickst."],
+        ["Dieses Jahr komme ich nicht. Das hat nichts mit euch zu tun.", "Ein Nein zu einer Einladung ist kein Nein zur Familie."],
+        ["Ich will das künftig anders machen. Das ist keine Kritik, nur eine Info.", "Für alte Rollen, aus denen du raus willst. Ruhig erklären statt plötzlich brechen."]],
+  freunde: [["Boah, nee, da hab ich echt keinen Bock drauf. Lass lieber … machen.", "Ein Nein mit Gegenvorschlag. Echte Freunde halten das aus."],
+        ["Da mach ich nicht mit.", "Wenn über jemanden hergezogen wird. Du musst nicht mitlachen."],
+        ["Nein, Geld verleih ich nicht.", "Ohne Ausrede. Wer daraus einen Streit macht, macht das allein."]],
+  job: [["Was soll ich dafür liegen lassen?", "Bei jeder Extra-Aufgabe. Klar, aber nicht bockig."],
+        ["Ich find das so nicht gut, aber ich fänd diese andere Lösung besser.", "Ein Nein mit Alternative. Das wird respektiert, nicht bestraft."],
+        ["Ich prüfe kurz, ob ich das schaffe, und sag dir bis morgen Bescheid.", "Lieber ein ehrliches Nein am Anfang als ein Ja, das du nicht halten kannst."]]
+};
 const F = window.FUNNEL || { load() { return null; } };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -100,6 +135,8 @@ function render() {
   $("ber-box").innerHTML = '<p class="sub">Dein Bereich</p><h2>' + esc(a.name) + '</h2>' +
     '<div><h3>Wie es aussieht</h3><p>' + esc(a.wie) + '</p></div><div><h3>Warum gerade hier</h3><p>' + esc(a.warum) + '</p></div>' +
     '<div><h3>Drei kleine Schritte</h3><ol class="steps" style="margin-top:10px">' + a.steps.map((s) => '<li><p>' + esc(s) + '</p></li>').join("") + '</ol></div>';
+  $("satz-box").innerHTML = '<p class="sub">Deine Sätze für „' + esc(a.name) + '“</p><h2>Was du ab morgen sagst</h2><p>Schreib sie dir ins Handy. Wenn die Situation kommt, musst du nicht nachdenken.</p><div class="satz">' +
+    SAETZE[ber].map((s) => '<div><q>' + esc(s[0]) + '</q><span>' + esc(s[1]) + '</span></div>').join("") + '</div>';
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button.chip"); if (!b) return;
