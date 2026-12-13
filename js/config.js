@@ -6,8 +6,8 @@ window.FUNNEL = {
   brevoFormNein: "https://e53b6855.sibforms.com/serve/MUIFAEJiCg5gQ5PjrvfWtwH-vGLY0BX6B4RchcPcCOg1jGD1hpH5mW_q4RSCtbZAJBLVQZrjLNB6Oz6zlRhxZzxN-OSQ0gDUuC4DOgT1Pcy1wavqafdo64UOM8PQ462Q4V8BKEahMkcp1gD_K5fLRHHiD76YwYzVtIZqsGcklshSFc9fxYHBPp2a4ArMaZUv-ELzMY2cHJS1gazj",
   // Bezahlprodukte (Gumroad). id = Produkt-ID (für Lizenzprüfung), url = Kauflink. Leer = noch nicht im Verkauf.
   shop: {
-    nein21:   { id: "", url: "", price: "19 €" },
-    tagebuch: { id: "", url: "", price: "12 €" },
+    nein21:   { id: "nj5uLBIaXKr8GRTQsndbcQ==", url: "https://kerimperk.gumroad.com/l/21-tage-nein", price: "19 €" },
+    tagebuch: { id: "Hz2Wibwt5TMTzPNi7Erquw==", url: "https://kerimperk.gumroad.com/l/echt-tagebuch", price: "12 €" },
     reset:    { id: "", url: "", price: "29 €" },
     bundle:   { id: "", url: "", price: "39 €" }
   },
