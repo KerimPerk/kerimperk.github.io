@@ -43,6 +43,14 @@
 <div class="wrap">
   <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small id="pv" hidden>Vorschau</small></div>
 
+  <section class="card fade" id="s-ok" hidden>
+    <span class="area">Bestätigt</span>
+    <h2>Danke! Deine <span class="o">Nein-Sätze</span> sind unterwegs.</h2>
+    <p>Schau in dein Postfach. Hier hast du sie schon mal zum Speichern:</p>
+    <div class="sheet" id="ok-sheet"></div>
+    <a class="btn block" href="test.html">Weiter: Wie echt bist du? →</a>
+  </section>
+
   <section class="card fade" id="s-start">
     <h1>Der <span class="o">Nein</span>-Trainer</h1>
     <p class="lead">8 echte Situationen. Du entscheidest, was du sagst. Am Ende weißt du, <b>wie</b> du Nein sagst, und bekommst 30 fertige Sätze für die Momente, in denen es dir schwerfällt.</p>
@@ -86,9 +94,9 @@
         <label class="f" for="email">Deine E-Mail
           <input type="email" id="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="du@beispiel.de">
         </label>
-        <label class="check" for="consent"><input type="checkbox" id="consent"><span>Ja, schick mir den 7-Tage-Plan und die Leseprobe per Mail. Abmelden geht jederzeit mit einem Klick.</span></label>
         <span class="err" id="mail-err" role="alert" hidden></span>
         <button class="btn block" type="submit" id="send">Nein-Sätze freischalten →</button>
+        <p class="small">Mit dem Klick bekommst du die Nein-Sätze und 7 Tage lang eine kurze Mail von mir. Kostenlos, kein Spam, abmelden mit einem Klick.</p>
         <p class="note" id="pv-note" hidden>Vorschau: Es wird nichts gespeichert oder verschickt.</p>
       </form>
     </div>
@@ -222,6 +230,10 @@ function drawShare(r) {
   x.fillStyle = "#ffffff"; x.font = "800 52px Manrope, sans-serif"; x.textAlign = "center"; x.fillText("Nein-Trainer → Link in Bio", 540, 1680);
   try { $("r-img").src = c.toDataURL("image/png"); } catch (e) {}
 }
+if (/bestaetigt=1/.test(location.search)) {
+  $("s-start").hidden = true; $("s-ok").hidden = false;
+  $("ok-sheet").innerHTML = SHEET.map(([h, l]) => `<h3>${h}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`).join("");
+}
 $("go").addEventListener("click", () => { idx = 0; picks = []; renderQ(); show("q"); });
 $("opts").addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b && !b.disabled) pick(b.dataset.k); });
 $("next").addEventListener("click", () => { if (idx + 1 < S.length) { idx++; renderQ(); window.scrollTo(0, 0); } else { renderR(); show("r"); } });
@@ -231,7 +243,6 @@ $("mail").addEventListener("submit", (e) => {
   e.preventDefault();
   const em = $("email").value.trim(), err = $("mail-err");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = "Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel du@beispiel.de."; err.hidden = false; $("email").focus(); return; }
-  if (!$("consent").checked) { err.textContent = "Setz bitte das Häkchen, damit ich dir schreiben darf."; err.hidden = false; return; }
   err.hidden = true; $("send").disabled = true; $("send").textContent = "Einen Moment …";
   const unlock = () => { F.save("nein-unlocked", true); $("mail-card").hidden = true; $("sheet").hidden = false; $("sheet").scrollIntoView({ behavior: "smooth" }); };
   const action = F.brevoFormNein || F.brevoForm;
