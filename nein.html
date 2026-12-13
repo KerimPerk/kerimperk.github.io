@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Der Nein-Trainer – Kerim Perk</title>
+<meta name="description" content="8 echte Situationen, 3 Minuten. Finde heraus, wie du Nein sagst, und hol dir 30 fertige Nein-Sätze.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css?v=2">
+<style>
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--or);width:0;border-radius:99px;transition:width .3s ease}
+.qmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
+.area{color:var(--or);font-weight:800;font-size:14px}
+.who{font-weight:800;color:var(--mute);font-size:15px}
+.bubble{background:var(--bg);border-radius:20px 20px 20px 6px;padding:16px 18px;font-size:clamp(20px,5.2vw,24px);font-weight:800;line-height:1.35;color:var(--head)}
+.ctx{font-size:16px;color:var(--mute)}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;text-align:left;cursor:pointer;font:700 16px/1.4 Manrope,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px 17px;min-height:58px}
+.opt:hover:not([disabled]){border-color:var(--or)}
+.opt[disabled]{cursor:default;opacity:.55}
+.opt.picked{opacity:1;border-color:var(--or);background:var(--soft)}
+.opt.best{opacity:1;border-color:#3f9a64}
+.fb{border-radius:16px;padding:16px 18px;display:grid;gap:6px;background:var(--bg)}
+.fb b{font-size:15px}.fb.good b{color:#2f8a55}.fb.meh b{color:var(--or)}
+.say{border-left:4px solid var(--ye);padding:2px 0 2px 14px;font-weight:800;color:var(--head)}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(80px,24vw,120px);line-height:.85;color:var(--or);font-variant-numeric:tabular-nums}
+.score span{color:var(--mute);font-weight:800}
+.mix{display:grid;gap:10px}
+.mix div{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:15px;font-weight:700}
+.mix .t{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.mix .t i{display:block;height:100%;border-radius:99px}
+.mix em{font-style:normal;text-align:right;color:var(--mute)}
+.lock{list-style:none;padding:0;margin:4px 0;display:grid;gap:10px}
+.lock li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--bg);border-radius:14px;padding:12px 14px}
+.lock i{font-style:normal;font-size:18px;line-height:1.3}.lock b{display:block;color:var(--head);font-size:16px;line-height:1.3}
+.lock .blur{display:block;font-size:14px;color:var(--mute);filter:blur(4px);user-select:none;margin-top:4px}
+.sheet h3{margin-top:8px}.sheet ul{margin:0;padding-left:20px;display:grid;gap:6px}.sheet li{font-weight:700}
+.share{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}
+.share img{width:130px;aspect-ratio:9/16;border-radius:12px;background:var(--bg);box-shadow:var(--shadow)}
+@media(max-width:420px){.share{grid-template-columns:1fr}.share img{width:150px}.mix div{grid-template-columns:96px minmax(0,1fr) 26px}}
+@media print{.top,.foot,#s-r>.card:not(.sheet),.task,#again{display:none!important}body{background:#fff}}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a><small id="pv" hidden>Vorschau</small></div>
+
+  <section class="card fade" id="s-start">
+    <h1>Der <span class="o">Nein</span>-Trainer</h1>
+    <p class="lead">8 echte Situationen. Du entscheidest, was du sagst. Am Ende weißt du, <b>wie</b> du Nein sagst, und bekommst 30 fertige Sätze für die Momente, in denen es dir schwerfällt.</p>
+    <div class="chips"><span class="chip">Familie</span><span class="chip">Job</span><span class="chip">Freunde</span><span class="chip">Geld</span></div>
+    <button class="btn block" id="go" type="button">Training starten →</button>
+    <p class="quote">„Jedes Ja, das eigentlich ein Nein ist, ist ein kleines Nein zu dir selbst.“<span>Kerim Perk</span></p>
+    <p class="small">Kein Psychotest, sondern ein Training. Deine Antworten bleiben auf deinem Gerät.</p>
+  </section>
+
+  <section class="card" id="s-q" hidden>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="qmeta"><span class="area" id="q-area"></span><span id="q-count"></span></div>
+    <span class="who" id="q-who"></span>
+    <p class="bubble" id="q-text"></p>
+    <p class="ctx" id="q-ctx"></p>
+    <div class="opts" id="opts" role="group" aria-label="Was sagst du?"></div>
+    <div class="fb" id="fb" hidden aria-live="polite"><b id="fb-h"></b><p id="fb-t"></p><p class="say" id="fb-say"></p></div>
+    <button class="btn block" id="next" type="button" hidden>Weiter →</button>
+  </section>
+
+  <section id="s-r" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="card">
+      <span class="area">Deine Nein-Stärke</span>
+      <div class="score"><b id="r-score">0</b><span>von 8 klar</span></div>
+      <h2 id="r-type"></h2>
+      <p id="r-text"></p>
+      <div class="mix" id="r-mix"></div>
+    </div>
+    <div class="task"><b>DEIN SATZ FÜR DIESE WOCHE</b><p id="r-step"></p></div>
+
+    <div class="card" id="mail-card">
+      <span class="area">Für den Ernstfall</span>
+      <h2>Deine <span class="o">30 Nein-Sätze</span></h2>
+      <p>Im Moment selbst fällt einem der richtige Satz nie ein. Deshalb gibt's den Spickzettel: fertige Sätze für Familie, Job, Freunde, Geld und Zeit. Zum Speichern und Ausdrucken.</p>
+      <ul class="lock">
+        <li><i>🔒</i><div><b>30 Nein-Sätze für jede Situation</b><span class="blur">„Das passt bei mir nicht.“ und 29 weitere, die</span></div></li>
+        <li><i>🔒</i><div><b>Dein 7-Tage-Plan gegen People Pleasing</b><span class="blur">Jeden Tag eine kurze Mail, eine Geschichte, eine Übung</span></div></li>
+        <li><i>🔒</i><div><b>Kapitel 1 meines Buchs, bevor es erscheint</b><span class="blur">Warum ich mich selbst verloren habe und wie</span></div></li>
+      </ul>
+      <form id="mail" novalidate style="display:grid;gap:14px">
+        <label class="f" for="email">Deine E-Mail
+          <input type="email" id="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="du@beispiel.de">
+        </label>
+        <label class="check" for="consent"><input type="checkbox" id="consent"><span>Ja, schick mir den 7-Tage-Plan und die Leseprobe per Mail. Abmelden geht jederzeit mit einem Klick.</span></label>
+        <span class="err" id="mail-err" role="alert" hidden></span>
+        <button class="btn block" type="submit" id="send">Nein-Sätze freischalten →</button>
+        <p class="note" id="pv-note" hidden>Vorschau: Es wird nichts gespeichert oder verschickt.</p>
+      </form>
+    </div>
+
+    <div class="card sheet" id="sheet" hidden>
+      <span class="area">Dein Spickzettel</span>
+      <h2>30 Nein-Sätze</h2>
+      <p class="small">Ein Nein braucht keine Begründung. Nimm den Satz, der sich nach dir anhört, und sag ihn ruhig und freundlich.</p>
+      <div id="sheet-body"></div>
+      <button class="btn light block" type="button" id="print">Als PDF speichern / drucken</button>
+      <a class="btn block" href="test.html">Weiter: Mach den Test „Wie echt bist du?“ →</a>
+    </div>
+
+    <div class="card">
+      <div class="share">
+        <img id="r-img" alt="Dein Ergebnis als Bild für die Story">
+        <div style="display:grid;gap:8px">
+          <h3>Teil dein Ergebnis</h3>
+          <p class="small">Halt das Bild gedrückt, um es zu speichern, und poste es in deiner Story. Wer aus deinem Umfeld sagt am wenigsten Nein?</p>
+        </div>
+      </div>
+    </div>
+    <button class="ghost" id="again" type="button">Training neu starten</button>
+  </section>
+
+  <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“ (erscheint bald)</p>
+</div>
+<script src="js/config.js?v=2"></script>
+<script>
+{
+// a = Ja-Sager, b = Ausweichen/Ausrede, c = klares, freundliches Nein
+const S = [
+  { area: "Familie", who: "Mama, Freitagabend am Telefon", t: "„Du kommst doch Sonntag zum Essen? Alle kommen.“", ctx: "Du hattest eine harte Woche und wolltest den Sonntag nur für dich.",
+    a: "„Klar, ich komm.“", b: "„Ich muss leider arbeiten.“", c: "„Diesen Sonntag nicht, ich brauch mal einen Tag für mich. Nächsten Sonntag bin ich dabei.“",
+    fa: "Du sitzt dann da, bist müde und gereizt, und am Ende merkt es trotzdem jeder.", fb: "Die Ausrede rettet den Abend, aber du musst sie ab jetzt pflegen. Und dein echtes Bedürfnis bleibt unsichtbar.", fc: "Ehrlich, warm und mit Angebot. Wer dich liebt, kann damit leben." },
+  { area: "Job", who: "Dein Chef, Freitag 16:50", t: "„Kannst du das eben noch fertig machen? Sind nur zwei Stunden.“", ctx: "Du hast um 18 Uhr einen Termin, auf den du dich die ganze Woche gefreut hast.",
+    a: "„Ja, kein Problem.“", b: "„Ich hab leider gleich einen Arzttermin.“", c: "„Heute schaffe ich das nicht mehr. Montag früh mache ich es als Erstes.“",
+    fa: "Wer immer verfügbar ist, wird auch immer gefragt. Dein Ja heute ist der Grund für die Frage nächsten Freitag.", fb: "Eine erfundene Begründung macht dich angreifbar. Und sie bringt deinem Chef bei, dass nur „wichtige“ Gründe zählen.", fc: "Klar begrenzt, mit Lösung. Genau so klingt jemand, den man ernst nimmt." },
+  { area: "Geld", who: "Dein Kumpel Marc", t: "„Kannst du mir 300 € leihen? Kriegst du nächsten Monat zurück.“", ctx: "Beim letzten Mal hast du acht Monate auf dein Geld gewartet.",
+    a: "„Okay, ich überweis es dir.“", b: "„Ich bin gerade selbst blank.“", c: "„Ich verleih kein Geld mehr an Freunde. Nicht wegen dir, sondern weil ich die Freundschaft nicht wieder damit belasten will.“",
+    fa: "Du kaufst dir kurz Ruhe und zahlst mit Groll. Den spürt er beim nächsten Treffen, auch wenn keiner was sagt.", fb: "Stimmt es nicht, wartet die nächste Anfrage schon, wenn du wieder „flüssig“ bist.", fc: "Eine Regel statt einer Ausrede. Die gilt für alle und muss nicht jedes Mal neu verhandelt werden." },
+  { area: "Beziehung", who: "Deine Partnerin", t: "„Komm heute Abend mit zu Jana, das wird lustig!“", ctx: "Du bist komplett leer und willst nur noch auf die Couch.",
+    a: "„Ja, okay, ich komm mit.“", b: "„Mir geht's irgendwie nicht so gut.“", c: "„Ich bin heute echt durch. Geh du und hab Spaß, ich bin morgen wieder voll da.“",
+    fa: "Du bist zwar da, aber nicht wirklich. Das merkt sie, und Jana auch.", fb: "Halb wahr ist auch halb gelogen. Und dann musst du den ganzen Abend krank spielen.", fc: "Ehrlich über deinen Zustand und kein Vorwurf an sie. So bleibt ihr beide frei." },
+  { area: "Job", who: "Deine Kollegin Lisa", t: "„Kannst du Samstag meine Schicht übernehmen? Nur dieses eine Mal!“", ctx: "Es ist das dritte Mal in diesem Monat.",
+    a: "„Na gut, mach ich.“", b: "„Muss mal schauen, ich sag dir Bescheid.“", c: "„Diesmal nicht. Ich hab die letzten zwei übernommen, jetzt brauch ich meinen Samstag.“",
+    fa: "„Nur dieses eine Mal“ war es schon zweimal. Du hast gerade die Regel bestätigt.", fb: "Hinhalten ist ein Ja auf Raten. Sie rechnet fest mit dir, und dein Nein kommt dann umso härter.", fc: "Sachlich, mit Fakten, ohne Drama. Kein Vorwurf, nur eine Grenze." },
+  { area: "Freunde", who: "Gruppenchat „Geburtstag Tim 🎉“", t: "„Wir legen alle 60 € fürs Geschenk zusammen, okay? 🙌“", ctx: "Dein Budget ist diesen Monat knapp. 60 € tun richtig weh.",
+    a: "Daumen hoch und überweisen.", b: "Gar nicht antworten und hoffen, dass es keiner merkt.", c: "„Bei mir sind 25 € drin. Wenn das zu wenig ist, schenk ich Tim was Eigenes.“",
+    fa: "Gruppendruck im Chat ist leise, aber teuer. Und Tim hätte sich auch über weniger gefreut.", fb: "Schweigen wird im Gruppenchat immer als Ja gelesen. Dann wird's peinlich, wenn du nicht überweist.", fc: "Ein klarer Betrag mit Alternative. Die meisten im Chat denken insgeheim dasselbe." },
+  { area: "Freunde", who: "Ein Bekannter aus dem Fitnessstudio", t: "„Hilfst du mir Samstag kurz beim Umzug? Dauert nicht lange.“", ctx: "„Kurz“ heißt bei Umzügen: der ganze Tag. Ihr kennt euch kaum.",
+    a: "„Klar, wann soll ich da sein?“", b: "„Samstag ist bei mir ganz schlecht, sorry.“", c: "„Den ganzen Samstag kann ich nicht. Zwei Stunden am Vormittag gehen, wenn dir das hilft.“",
+    fa: "Großzügig sein ist schön, aber nur, wenn du es auch willst. Sonst schleppst du nicht nur Kisten.", fb: "Kann passen, wenn es stimmt. Wenn nicht, merkst du selbst, dass du dich rausgewunden hast.", fc: "Du entscheidest, wie viel du gibst. Das ist ein Ja zu ihm und gleichzeitig zu dir." },
+  { area: "Grenzen", who: "Freundeskreis, Kneipenabend", t: "„Haha, du mit deinem Buch, hast du jetzt deine Philosophen-Phase?“", ctx: "Alle lachen. Der Spruch trifft dich mehr, als du zugeben willst.",
+    a: "Mitlachen und noch einen Witz über dich selbst nachlegen.", b: "Lächeln, Thema wechseln und dich innerlich ärgern.", c: "„Fand ich jetzt nicht so witzig. Mir ist das wichtig.“",
+    fa: "Wer über sich selbst lacht, obwohl es wehtut, bringt anderen bei, dass das okay ist.", fb: "Runterschlucken schützt den Abend, aber nicht dich. Der Ärger kommt später, nur woanders raus.", fc: "Ein kurzer, ruhiger Satz reicht. Echte Freunde merken sich das, und die anderen zeigen dir, wer sie sind." }
+];
+const SHEET = [
+  ["Allgemein", ["„Das passt bei mir nicht.“", "„Nein, danke.“", "„Lass mich kurz überlegen, ich melde mich.“", "„Da bin ich raus.“", "„Ich hab mich dagegen entschieden.“", "„Das möchte ich nicht.“"]],
+  ["Familie", ["„Diesmal nicht, aber nächstes Mal gern.“", "„Ich hab dich lieb und trotzdem sage ich Nein.“", "„Ich verstehe, dass dich das enttäuscht. Meine Antwort bleibt Nein.“", "„Darüber möchte ich heute nicht reden.“", "„Das entscheide ich selbst.“", "„Ich komme, aber ich gehe um acht.“"]],
+  ["Job", ["„Heute schaffe ich das nicht mehr. Morgen früh als Erstes.“", "„Wenn ich das übernehme, was soll dafür liegen bleiben?“", "„Das gehört nicht zu meinen Aufgaben. Wer ist dafür zuständig?“", "„Dafür brauche ich mehr Zeit, als du denkst.“", "„In meiner Freizeit bin ich nicht erreichbar.“", "„Ich sehe das anders und möchte das kurz erklären.“"]],
+  ["Freunde", ["„Heute bin ich raus, nächstes Mal wieder.“", "„Fand ich nicht witzig.“", "„Den ganzen Tag nicht, zwei Stunden gehen.“", "„Ich hab keine Energie mehr für heute.“", "„Ich mach das lieber nicht mit.“", "„Ich bin nicht sauer, ich will nur nicht.“"]],
+  ["Geld & Zeit", ["„Ich verleih kein Geld an Freunde, das ist eine Regel für mich.“", "„Bei mir sind X Euro drin.“", "„Das ist gerade nicht in meinem Budget.“", "„Mein Kalender ist diese Woche voll, auch mit Zeit für mich.“", "„Ich hab für Samstag schon was mit mir selbst ausgemacht.“", "„Lass uns das verschieben, gerade passt es nicht.“"]]
+];
+const TYPES = [
+  { key: "klar", min: 7, name: "Klares Nein.", text: "Du sagst Nein, ohne dich zu rechtfertigen und ohne jemanden zu verletzen. Das ist selten. Achte nur darauf, dass du nicht hart wirst, wenn es jemand wirklich schwer hat." },
+  { key: "weg", min: 4, name: "Auf dem Weg.", text: "In manchen Situationen stehst du für dich ein, in anderen knickst du ein. Meistens dort, wo dir die Person am nächsten ist. Genau da lohnt sich das Üben am meisten." },
+  { key: "ausrede", min: 0, name: "Ausreden-Profi.", text: "Du sagst selten Ja, wenn du Nein meinst, aber dein Nein versteckt sich hinter Ausreden. Das fühlt sich sicher an, kostet aber Ehrlichkeit. Und du musst dir merken, was du wem erzählt hast." },
+  { key: "ja", min: 0, name: "Ja-Sager.", text: "Für dich fühlt sich ein Nein an wie ein Risiko, dass jemand dich weniger mag. Das ist kein Charakterfehler, sondern eine alte Schutzstrategie. Die gute Nachricht: Ein Nein ist trainierbar wie ein Muskel." }
+];
+const $ = (id) => document.getElementById(id);
+const F = window.FUNNEL || { preview: true, save() {}, load() { return null; }, send(a, f, n) { location.href = n; } };
+if (F.preview) { $("pv").hidden = false; $("pv-note").hidden = false; }
+const screens = { start: $("s-start"), q: $("s-q"), r: $("s-r") };
+let idx = 0, picks = [];
+const ORDERS = [["c","a","b"],["a","c","b"],["b","a","c"],["a","b","c"],["c","b","a"],["b","c","a"],["a","c","b"],["b","a","c"]];
+
+function show(n) { for (const k in screens) screens[k].hidden = k !== n; const s = screens[n]; s.classList.remove("fade"); void s.offsetWidth; s.classList.add("fade"); window.scrollTo(0, 0); }
+function renderQ() {
+  const q = S[idx];
+  $("bar").style.width = (idx / S.length * 100) + "%";
+  $("q-area").textContent = q.area; $("q-count").textContent = (idx + 1) + " / " + S.length;
+  $("q-who").textContent = q.who; $("q-text").textContent = q.t; $("q-ctx").textContent = q.ctx;
+  const o = $("opts"); o.innerHTML = "";
+  ORDERS[idx % ORDERS.length].forEach((k) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.dataset.k = k; b.textContent = q[k]; o.appendChild(b); });
+  $("fb").hidden = true; $("next").hidden = true;
+}
+function pick(k) {
+  const q = S[idx]; picks[idx] = k;
+  document.querySelectorAll(".opt").forEach((b) => { b.disabled = true; if (b.dataset.k === k) b.classList.add("picked"); if (b.dataset.k === "c" && k !== "c") b.classList.add("best"); });
+  const good = k === "c";
+  $("fb").className = "fb " + (good ? "good" : "meh");
+  $("fb-h").textContent = good ? "Klares Nein. Stark." : (k === "a" ? "Ein Ja, das eigentlich ein Nein ist." : "Ausgewichen.");
+  $("fb-t").textContent = q["f" + k];
+  $("fb-say").textContent = good ? "" : "Ehrlicher wäre: " + q.c;
+  $("fb-say").hidden = good;
+  $("fb").hidden = false; $("next").hidden = false;
+  $("next").textContent = idx + 1 < S.length ? "Nächste Situation →" : "Zu meinem Ergebnis →";
+  $("next").focus();
+}
+function result() {
+  const n = { a: 0, b: 0, c: 0 }; picks.forEach((k) => n[k]++);
+  let type = n.c >= 7 ? TYPES[0] : n.c >= 4 ? TYPES[1] : (n.b > n.a ? TYPES[2] : TYPES[3]);
+  return { n, type, worst: S.map((s, i) => picks[i] !== "c" ? s.area : null).filter(Boolean) };
+}
+function renderR() {
+  const r = result(); F.save("nein-result", { c: r.n.c, type: r.type.key });
+  $("r-score").textContent = r.n.c; $("r-type").textContent = r.type.name; $("r-text").textContent = r.type.text;
+  const rows = [["Klares Nein", r.n.c, "#3f9a64"], ["Ausgewichen", r.n.b, "var(--ye)"], ["Ja gesagt", r.n.a, "var(--or)"]];
+  $("r-mix").innerHTML = rows.map(([l, v, c]) => `<div><span>${l}</span><span class="t"><i style="width:${v / 8 * 100}%;background:${c}"></i></span><em>${v}</em></div>`).join("");
+  const firstWeak = S.findIndex((s, i) => picks[i] !== "c");
+  $("r-step").textContent = firstWeak < 0 ? "Bleib dabei und probier diese Woche das schwerste Nein: bei der Person, die dir am nächsten ist." : `${S[firstWeak].area}: Sag diese Woche einmal ${S[firstWeak].c}`;
+  $("sheet-body").innerHTML = SHEET.map(([h, l]) => `<h3>${h}</h3><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`).join("");
+  if (F.load && F.load("nein-unlocked")) { $("sheet").hidden = false; $("mail-card").hidden = true; }
+  drawShare(r);
+}
+function wrap(x, t, w) { const out = []; let line = ""; for (const word of t.split(" ")) { const tt = line ? line + " " + word : word; if (x.measureText(tt).width > w && line) { out.push(line); line = word; } else line = tt; } if (line) out.push(line); return out; }
+function drawShare(r) {
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+  x.fillStyle = "#f6f1ea"; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(60, 60, 960, 1420, 48); x.fill();
+  x.fillStyle = "#111111"; x.font = "400 54px 'Archivo Black', sans-serif"; x.fillText("Kerim ", 130, 190);
+  const kw = x.measureText("Kerim ").width; x.fillStyle = "#d75e32"; x.fillText("Perk", 130 + kw, 190);
+  x.fillStyle = "#eab73e"; x.fillText("*", 130 + x.measureText("Kerim Perk").width + 4, 182);
+  x.fillStyle = "#7d7268"; x.font = "800 44px Manrope, sans-serif"; x.fillText("Meine Nein-Stärke", 130, 330);
+  x.fillStyle = "#d75e32"; x.font = "400 400px 'Archivo Black', sans-serif"; x.fillText(String(r.n.c), 110, 740);
+  x.fillStyle = "#7d7268"; x.font = "800 52px Manrope, sans-serif"; x.fillText("von 8 klar", 130, 840);
+  x.fillStyle = "#111111"; x.font = "400 96px 'Archivo Black', sans-serif"; wrap(x, r.type.name, 820).forEach((l, i) => x.fillText(l, 130, 1010 + i * 108));
+  x.fillStyle = "#2b2622"; x.font = "700 46px Manrope, sans-serif"; x.fillText(`${r.n.a}× Ja gesagt · ${r.n.b}× ausgewichen`, 130, 1300);
+  x.fillStyle = "#d75e32"; x.beginPath(); x.roundRect(60, 1560, 960, 200, 100); x.fill();
+  x.fillStyle = "#ffffff"; x.font = "800 52px Manrope, sans-serif"; x.textAlign = "center"; x.fillText("Nein-Trainer → Link in Bio", 540, 1680);
+  try { $("r-img").src = c.toDataURL("image/png"); } catch (e) {}
+}
+$("go").addEventListener("click", () => { idx = 0; picks = []; renderQ(); show("q"); });
+$("opts").addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (b && !b.disabled) pick(b.dataset.k); });
+$("next").addEventListener("click", () => { if (idx + 1 < S.length) { idx++; renderQ(); window.scrollTo(0, 0); } else { renderR(); show("r"); } });
+$("again").addEventListener("click", () => show("start"));
+$("print").addEventListener("click", () => window.print());
+$("mail").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const em = $("email").value.trim(), err = $("mail-err");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = "Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel du@beispiel.de."; err.hidden = false; $("email").focus(); return; }
+  if (!$("consent").checked) { err.textContent = "Setz bitte das Häkchen, damit ich dir schreiben darf."; err.hidden = false; return; }
+  err.hidden = true; $("send").disabled = true; $("send").textContent = "Einen Moment …";
+  const unlock = () => { F.save("nein-unlocked", true); $("mail-card").hidden = true; $("sheet").hidden = false; $("sheet").scrollIntoView({ behavior: "smooth" }); };
+  const action = F.brevoFormNein || F.brevoForm;
+  if (!action || F.preview) { unlock(); return; }
+  // Formular unsichtbar an Brevo schicken, dann Spickzettel direkt freischalten (ohne Seitenwechsel)
+  const fr = document.createElement("iframe"), f = document.createElement("form");
+  fr.name = "brevo-sink"; fr.hidden = true; document.body.appendChild(fr);
+  f.method = "POST"; f.action = action; f.target = "brevo-sink"; f.hidden = true;
+  Object.entries({ EMAIL: em, email_address_check: "", locale: "de", html_type: "simple" }).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
+  document.body.appendChild(f); f.submit(); setTimeout(unlock, 900);
+});
+}
+</script>
+</body></html>
