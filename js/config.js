@@ -4,6 +4,13 @@ window.FUNNEL = {
   brevoForm: "https://e53b6855.sibforms.com/serve/MUIFAMXxQtIXIT6slu74eMcIf27S2JzmQbyGbvvP1O4AC76ID98I8jCJ7q6-oRkZF0bY9XN-7N3Uz2vrjPkVG9bN4vnFL6Q47KzHEM2fN7DHZAhxTHkr9kEE7dHp-2axzcME_GU5J8yeZGrEcKwvl7atQsd3N02FOj9BDZPe1mAThz61j002Ys9TfSIIRJyy5_TsA_p3oHynVZTJ",
   brevoFormBuch: "",
   brevoFormNein: "https://e53b6855.sibforms.com/serve/MUIFAEJiCg5gQ5PjrvfWtwH-vGLY0BX6B4RchcPcCOg1jGD1hpH5mW_q4RSCtbZAJBLVQZrjLNB6Oz6zlRhxZzxN-OSQ0gDUuC4DOgT1Pcy1wavqafdo64UOM8PQ462Q4V8BKEahMkcp1gD_K5fLRHHiD76YwYzVtIZqsGcklshSFc9fxYHBPp2a4ArMaZUv-ELzMY2cHJS1gazj",
+  // Bezahlprodukte (Gumroad). id = Produkt-ID (für Lizenzprüfung), url = Kauflink. Leer = noch nicht im Verkauf.
+  shop: {
+    nein21:   { id: "", url: "", price: "19 €" },
+    tagebuch: { id: "", url: "", price: "12 €" },
+    reset:    { id: "", url: "", price: "29 €" },
+    bundle:   { id: "", url: "", price: "39 €" }
+  },
   instagram: "https://www.instagram.com/kerim.perk/",
   tiktok: ""
 };

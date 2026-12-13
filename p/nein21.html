@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>21 Tage Nein – Kerim Perk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/site.css?v=2">
+<style>
+.area{color:var(--or);font-weight:800;font-size:14px}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .3s}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.d{appearance:none;border:2px solid var(--line);background:var(--card);border-radius:12px;aspect-ratio:1;font:800 16px Manrope,sans-serif;color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative}
+.d.done{background:var(--or);border-color:var(--or);color:#fff}.d.now{border-color:var(--or)}.d.lock{color:var(--mute);background:var(--bg);cursor:pointer}
+.d.lock::after{content:"🔒";position:absolute;font-size:10px;right:3px;top:1px}
+.wk{font-weight:800;color:var(--mute);font-size:13px;margin:6px 0 -4px}
+.blk{background:var(--bg);border-radius:16px;padding:16px 18px;display:grid;gap:6px}.blk b{font-size:13px;color:var(--mute);letter-spacing:.03em}
+.say{border-left:4px solid var(--ye);padding:2px 0 2px 14px;font-weight:800;color:var(--head);font-size:18px}
+textarea{font:600 16px/1.5 Manrope,sans-serif;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:110px;resize:vertical}
+textarea:focus{border-color:var(--or);outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="mark" href="../link.html">Kerim <span>Perk</span><i>*</i></a><small id="pv" hidden>Vorschau</small></div>
+
+  <section class="card">
+    <span class="area">21 Tage Nein</span>
+    <h1>Jeden Tag ein <span class="o">ehrliches</span> Nein.</h1>
+    <p class="lead">Drei Wochen, jeden Tag 5 Minuten: erkennen, wo du Ja sagst und Nein meinst. Üben, es anders zu sagen. Dranbleiben, wenn es unbequem wird.</p>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <p class="small" id="stat"></p>
+    <div id="grid"></div>
+  </section>
+
+  <section class="card" id="day"></section>
+
+  <section class="card" id="lock" hidden>
+    <span class="area">Tag 4 bis 21</span>
+    <h2>Die Tage 1–3 sind gratis. <span class="o">Der Rest</span> wartet auf dich.</h2>
+    <p>Mit dem vollen Zugang bekommst du alle 21 Tage, dein Tagebuch zu jeder Übung und deinen Fortschritt auf diesem Gerät.</p>
+    <a class="btn block" id="buy" href="../shop.html">21 Tage Nein freischalten →</a>
+    <form id="keyform" style="display:grid;gap:10px">
+      <label class="f" for="key">Schon gekauft? Dein Schlüssel aus der Kaufbestätigung
+        <input type="text" id="key" autocomplete="off" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+      </label>
+      <span class="err" id="kerr" role="alert" hidden></span>
+      <button class="btn light block" type="submit" id="kbtn">Freischalten</button>
+    </form>
+  </section>
+
+  <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“ (erscheint bald)<br><a href="../shop.html">Shop</a></p>
+</div>
+<script src="../js/config.js?v=3"></script>
+<script src="../js/lizenz.js?v=1"></script>
+<script>
+{
+const D = [
+// Woche 1 – Erkennen
+{w:1,t:"Das Ja, das keins war",i:"Bevor du anders Nein sagen kannst, musst du merken, wann du Ja sagst und Nein meinst. Meistens passiert das in Sekunden, ohne dass du es mitbekommst.",u:"Achte heute auf jedes Ja. Mach nach jedem einen Strich auf deinem Handy oder Handrücken, wenn es sich eigentlich wie ein Nein angefühlt hat.",s:"„Lass mich kurz überlegen.“",f:"Wie viele Striche hattest du heute, und bei wem?"},
+{w:1,t:"Dein Körper sagt es zuerst",i:"Ein falsches Ja spürst du, bevor du es denkst: der Magen zieht, die Schultern gehen hoch, du atmest flach. Das ist dein Frühwarnsystem.",u:"Wenn dich heute jemand um etwas bittet: erst einatmen, kurz in den Körper horchen, dann antworten.",s:"„Gib mir eine Sekunde.“",f:"Wo in deinem Körper merkst du ein falsches Ja am deutlichsten?"},
+{w:1,t:"Wem sagst du am schwersten Nein?",i:"Es gibt fast immer eine Person, bei der dein Nein komplett verschwindet. Oft ist es jemand, dessen Liebe oder Anerkennung dir am meisten bedeutet.",u:"Schreib die drei Menschen auf, bei denen dir Nein am schwersten fällt. Neben jeden Namen: Was befürchtest du, passiert, wenn du Nein sagst?",s:"„Ich hab dich gern und trotzdem passt mir das nicht.“",f:"Was ist die schlimmste Folge, die du dir bei der ersten Person ausmalst? Wie wahrscheinlich ist sie wirklich?"},
+{w:1,t:"Die Ausrede-Falle",i:"Viele sagen gar nicht Ja, sondern weichen aus: „Ich muss leider arbeiten.“ Das fühlt sich sicher an, aber du bringst anderen bei, dass nur Ausreden zählen. Und du musst dir merken, was du wem erzählt hast.",u:"Ertappe dich heute bei einer Ausrede, auch einer kleinen. Formuliere im Kopf, wie die ehrliche Version geklungen hätte.",s:"„Ich hab keine Lust, und das ist okay.“",f:"Welche Ausrede benutzt du am häufigsten? Wovor schützt sie dich?"},
+{w:1,t:"Der Preis deiner Jas",i:"Jedes falsche Ja kostet etwas: Zeit, Geld, Energie, manchmal Selbstachtung. Weil die Rechnung nie direkt kommt, unterschätzen wir sie.",u:"Rechne die letzte Woche zusammen: Wie viele Stunden hast du mit Dingen verbracht, zu denen du eigentlich Nein sagen wolltest?",s:"„Meine Zeit ist gerade schon verplant.“",f:"Was hättest du mit dieser Zeit gemacht, wenn sie dir gehört hätte?"},
+{w:1,t:"Woher kommt das?",i:"People Pleasing ist kein Charakterfehler. Meistens war es mal eine kluge Strategie: Wer gefällt, wird gemocht, wer Ärger macht, steht allein. Nur bist du heute nicht mehr das Kind von damals.",u:"Schreib eine Situation aus deiner Kindheit oder Jugend auf, in der du gelernt hast, dass es sicherer ist, Ja zu sagen.",s:"„Das war damals. Heute entscheide ich.“",f:"Welche Regel hast du damals gelernt? Gilt sie heute noch?"},
+{w:1,t:"Die Woche im Rückspiegel",i:"Eine Woche lang hast du nur beobachtet. Das ist mehr, als die meisten je tun. Wer seine Muster sieht, kann sie ändern.",u:"Lies deine Notizen der letzten 6 Tage. Markier das Muster, das am häufigsten auftaucht: eine Person, eine Situation oder ein Gefühl.",s:"„Ich hab mich entschieden, ehrlicher zu sein.“",f:"Welches Muster willst du in Woche 2 als Erstes angehen?"},
+// Woche 2 – Üben
+{w:2,t:"Das Mini-Nein",i:"Nein ist ein Muskel. Du fängst nicht mit dem schwersten Gewicht an. Heute trainierst du dort, wo fast nichts auf dem Spiel steht.",u:"Sag heute bei einer Kleinigkeit Nein, ohne Begründung: zum Kassenbon, zur Tüte, zur Extra-Soße, zum Newsletter beim Bezahlen.",s:"„Nein, danke.“",f:"Wie hat sich das kleine Nein angefühlt? Was ist danach passiert, nämlich nichts?"},
+{w:2,t:"Ohne Begründung",i:"Je mehr Gründe du nennst, desto mehr Angriffsfläche bietest du. Wer drei Gründe hört, sucht den schwächsten und diskutiert.",u:"Sag heute ein Nein mit höchstens einem Satz und ohne „weil“. Danach: Mund zu und aushalten.",s:"„Das passt bei mir nicht.“",f:"Was war der Drang danach? Wolltest du doch noch etwas erklären?"},
+{w:2,t:"Die Pause",i:"Die meisten falschen Jas passieren, weil wir sofort antworten. Eine Pause ist kein Nein, aber sie gibt dir die Freiheit, eins zu sagen.",u:"Antworte heute auf jede Bitte zuerst mit Zeit statt mit Ja. Entscheide erst danach.",s:"„Ich melde mich heute Abend dazu.“",f:"Bei welcher Bitte hat dir die Pause am meisten geholfen?"},
+{w:2,t:"Nein plus Angebot",i:"Ein Nein muss nicht hart sein. Du kannst Nein sagen und trotzdem zeigen, was geht. So bleibt die Beziehung warm und die Grenze klar.",u:"Formuliere heute ein Nein mit Gegenangebot: „Nicht den ganzen Tag, aber zwei Stunden“ oder „Nicht heute, aber Donnerstag“.",s:"„Das nicht, aber das hier geht.“",f:"Wie hat die andere Person reagiert? Anders, als du befürchtet hast?"},
+{w:2,t:"Das Nein bei der Arbeit",i:"Im Job fühlt sich Nein wie ein Risiko an. Dabei werden Menschen, die klar priorisieren, oft ernster genommen als die, die alles nehmen.",u:"Wenn heute eine zusätzliche Aufgabe kommt, frag nach der Priorität statt Ja zu sagen.",s:"„Wenn ich das übernehme, was soll dafür liegen bleiben?“",f:"Was hat sich verändert, als du die Verantwortung für die Priorität zurückgegeben hast?"},
+{w:2,t:"Das Nein in der Familie",i:"Familie ist das Level mit dem höchsten Schwierigkeitsgrad. Alte Rollen kommen sofort zurück, sobald du die Tür reinkommst. Genau deshalb lohnt es sich hier am meisten.",u:"Sag heute in der Familie ein ehrliches, freundliches Nein. Fang mit etwas Kleinem an.",s:"„Ich weiß, dass du es gut meinst. Ich mach es trotzdem anders.“",f:"Welche alte Rolle hast du gespürt, als du es gesagt hast?"},
+{w:2,t:"Die Enttäuschung aushalten",i:"Ein ehrliches Nein enttäuscht manchmal. Das ist kein Beweis, dass du falsch gehandelt hast. Die Enttäuschung des anderen gehört dem anderen. Du musst sie nicht reparieren.",u:"Wenn heute jemand enttäuscht reagiert: nicht sofort nachgeben, nicht relativieren. Einfach freundlich da bleiben.",s:"„Ich verstehe, dass dich das enttäuscht. Meine Antwort bleibt.“",f:"Wie lange hat das unangenehme Gefühl gedauert? Was ist danach passiert?"},
+// Woche 3 – Halten
+{w:3,t:"Grenzen statt einzelne Neins",i:"Ein Nein gilt für einen Moment. Eine Grenze gilt immer. Statt jedes Mal neu zu verhandeln, kannst du Regeln für dich festlegen.",u:"Leg heute eine persönliche Regel fest, zum Beispiel: kein Geld verleihen, nach 20 Uhr keine Arbeitsnachrichten, sonntags ist frei. Schreib sie auf.",s:"„Das ist eine Regel für mich, das hat nichts mit dir zu tun.“",f:"Welche Regel hättest du schon vor Jahren gebraucht?"},
+{w:3,t:"Wenn jemand drückt",i:"Manche Menschen testen dein Nein: „Ach komm, nur dieses eine Mal.“ Das ist normal. Dein Nein ist erst dann stabil, wenn es auch beim zweiten Mal Nein bleibt.",u:"Wenn heute jemand nachhakt, wiederhole dein Nein im gleichen ruhigen Ton. Keine neuen Gründe, keine Lautstärke.",s:"„Ich hab's gehört. Meine Antwort bleibt Nein.“",f:"Wie oft hast du wiederholen müssen? Was hat es mit dir gemacht?"},
+{w:3,t:"Das schlechte Gewissen",i:"Nach einem Nein meldet sich oft das schlechte Gewissen. Es ist kein Kompass, sondern eine alte Gewohnheit. Es wird mit jedem Mal leiser.",u:"Wenn heute das schlechte Gewissen kommt: Schreib den Satz auf, den es dir sagt. Darunter, was du einer guten Freundin in derselben Lage sagen würdest.",s:"„Ich darf auf mich achten, ohne mich zu entschuldigen.“",f:"Was sagt dein schlechtes Gewissen am häufigsten? Ist es wahr?"},
+{w:3,t:"Ja sagen, weil du willst",i:"Es geht nicht darum, nur noch Nein zu sagen. Es geht darum, dass dein Ja wieder etwas bedeutet. Ein echtes Ja ist ein Geschenk, ein falsches ein Kredit.",u:"Sag heute bewusst Ja zu etwas, das du wirklich willst, und spür den Unterschied zu einem Pflicht-Ja.",s:"„Ja, sehr gern.“ (und es auch meinen)",f:"Wie fühlt sich ein echtes Ja im Vergleich an?"},
+{w:3,t:"Das schwerste Nein",i:"Jetzt bist du bereit für die Person auf Platz 1 deiner Liste von Tag 3. Du musst nicht alles auf einmal klären. Ein einziges ehrliches Nein reicht.",u:"Sag heute oder in den nächsten Tagen der schwierigsten Person ein ehrliches, freundliches Nein. Bereite deinen Satz vorher vor.",s:"„Das ist mir wichtig, deshalb sage ich es dir ehrlich: Nein.“",f:"Was hast du gesagt? Was ist passiert, und wie geht es dir jetzt?"},
+{w:3,t:"Wer bist du ohne das falsche Ja?",i:"Wenn du aufhörst, allen zu gefallen, bleibt Platz für die Frage, was du eigentlich willst. Am Anfang fühlt sich das leer an. Dann wird es frei.",u:"Schreib auf, was du mit der Zeit und Energie machen willst, die du durch deine Neins zurückbekommst.",s:"„Ich entscheide, wofür ich meine Zeit gebe.“",f:"Worauf freust du dich, jetzt wo du mehr Raum hast?"},
+{w:3,t:"Dein Nein-Vertrag",i:"21 Tage. Du hast beobachtet, geübt und gehalten. Jetzt geht es darum, es nicht wieder zu verlieren, wenn der Alltag zurückkommt.",u:"Schreib dir einen kurzen Vertrag mit dir selbst: deine 3 wichtigsten Regeln, dein Lieblingssatz und eine Person, die dich erinnern darf. Mach einen Screenshot davon.",s:"„Ich bin nicht mehr der, der zu allem Ja sagt.“",f:"Was ist die größte Veränderung, die du in diesen 21 Tagen an dir bemerkt hast?"}
+];
+const FREE = 3, NAME = "nein21";
+const $ = (id) => document.getElementById(id);
+const L = window.LIZENZ, F = window.FUNNEL || {};
+const st = (() => { try { return JSON.parse(localStorage.getItem("n21") || "{}"); } catch (e) { return {}; } })();
+st.done = st.done || {}; st.notes = st.notes || {};
+const save = () => { try { localStorage.setItem("n21", JSON.stringify(st)); } catch (e) {} };
+const unlocked = () => L.isUnlocked(NAME);
+if (L.isPreview(NAME)) $("pv").hidden = false;
+$("buy").href = L.buyUrl(NAME);
+let cur = Math.min(D.length - 1, Object.keys(st.done).length);
+
+function grid() {
+  const n = Object.keys(st.done).length;
+  $("bar").style.width = (n / 21 * 100) + "%";
+  $("stat").textContent = n === 21 ? "Alle 21 Tage geschafft. Stark." : `${n} von 21 Tagen geschafft`;
+  let h = "";
+  for (let w = 1; w <= 3; w++) {
+    h += `<p class="wk">Woche ${w} · ${["Erkennen", "Üben", "Halten"][w - 1]}</p><div class="days">`;
+    D.forEach((d, i) => { if (d.w !== w) return; const lk = i >= FREE && !unlocked();
+      h += `<button class="d${st.done[i] ? " done" : ""}${i === cur ? " now" : ""}${lk ? " lock" : ""}" data-i="${i}" aria-label="Tag ${i + 1}">${i + 1}</button>`; });
+    h += `</div>`;
+  }
+  $("grid").innerHTML = h;
+}
+function show(i) {
+  cur = i; grid();
+  const lk = i >= FREE && !unlocked();
+  $("lock").hidden = !lk; $("day").hidden = lk;
+  if (lk) { $("lock").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const d = D[i];
+  $("day").innerHTML = `<span class="area">Tag ${i + 1} · Woche ${d.w}</span><h2>${d.t}</h2><p>${d.i}</p>
+    <div class="blk"><b>DEINE ÜBUNG HEUTE</b><p>${d.u}</p></div>
+    <p class="say">${d.s}</p>
+    <label class="f" for="note">${d.f}<textarea id="note" placeholder="Nur für dich. Bleibt auf deinem Gerät.">${(st.notes[i] || "").replace(/</g, "&lt;")}</textarea></label>
+    <div class="row"><button class="btn" id="done">${st.done[i] ? "Erledigt ✓" : "Tag abschließen"}</button>${i + 1 < 21 ? `<button class="btn light" id="nxt">Tag ${i + 2} →</button>` : ""}</div>`;
+  $("note").addEventListener("input", (e) => { st.notes[i] = e.target.value; save(); });
+  $("done").addEventListener("click", () => { st.done[i] = new Date().toISOString().slice(0, 10); save(); if (i + 1 < 21) show(i + 1); else show(i); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  const nx = $("nxt"); if (nx) nx.addEventListener("click", () => { show(i + 1); window.scrollTo({ top: 0, behavior: "smooth" }); });
+}
+$("grid").addEventListener("click", (e) => { const b = e.target.closest(".d"); if (b) show(Number(b.dataset.i)); });
+$("keyform").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("kbtn").disabled = true; $("kbtn").textContent = "Prüfe …";
+  const r = await L.unlock(NAME, $("key").value);
+  $("kbtn").disabled = false; $("kbtn").textContent = "Freischalten";
+  if (r.ok) { $("kerr").hidden = true; show(cur); } else { $("kerr").textContent = r.msg; $("kerr").hidden = false; }
+});
+show(cur);
+}
+</script>
+</body></html>

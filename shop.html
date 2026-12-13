@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop – Kerim Perk</title>
+<meta name="description" content="Interaktive Tools gegen People Pleasing: 21 Tage Nein, das Echt-Tagebuch und der People-Pleasing-Reset.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css?v=2">
+<style>
+.area{color:var(--or);font-weight:800;font-size:14px}
+.prod{display:grid;gap:12px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price{font-family:"Archivo Black",sans-serif;font-size:28px;color:var(--or);white-space:nowrap}
+.inc{list-style:none;padding:0;margin:0;display:grid;gap:6px}.inc li{padding-left:24px;position:relative;font-weight:600}
+.inc li::before{content:"✓";position:absolute;left:0;color:#3f9a64;font-weight:800}
+.best{border:3px solid var(--or)}
+.free{display:grid;gap:10px}.free a{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.soon{background:var(--bg);color:var(--mute);border-radius:999px;padding:14px;text-align:center;font-weight:800}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><a class="mark" href="link.html">Kerim <span>Perk</span><i>*</i></a></div>
+
+  <section class="card">
+    <h1>Werkzeuge gegen <span class="o">People Pleasing</span>.</h1>
+    <p class="lead">Kein Kurs zum Durchklicken, sondern Tools, mit denen du jeden Tag etwas machst. Direkt im Browser, auf Handy und Laptop. Deine Einträge bleiben auf deinem Gerät.</p>
+  </section>
+
+  <section class="card prod best" id="p-bundle">
+    <span class="area">Alles zusammen · am günstigsten</span>
+    <div class="ph"><h2>Das Echt-Paket</h2><span class="price" data-p="bundle"></span></div>
+    <p>21 Tage Nein, das Echt-Tagebuch und der People-Pleasing-Reset in einem Paket.</p>
+    <div data-buy="bundle"></div>
+  </section>
+
+  <section class="card prod" id="p-nein21">
+    <span class="area">Das Training</span>
+    <div class="ph"><h2>21 Tage Nein</h2><span class="price" data-p="nein21"></span></div>
+    <p>Drei Wochen, jeden Tag 5 Minuten: erkennen, wo du Ja sagst und Nein meinst. Üben, es anders zu sagen. Dranbleiben, wenn es unbequem wird.</p>
+    <ul class="inc"><li>21 Tagesaufgaben in 3 Wochen: Erkennen, Üben, Halten</li><li>Ein fertiger Satz pro Tag für den Ernstfall</li><li>Tagebuch zu jeder Übung und dein Fortschritt</li></ul>
+    <a class="btn light block" href="p/nein21.html">Tag 1–3 gratis ausprobieren</a>
+    <div data-buy="nein21"></div>
+  </section>
+
+  <section class="card prod" id="p-tagebuch">
+    <span class="area">Zum Schreiben</span>
+    <div class="ph"><h2>Das Echt-Tagebuch</h2><span class="price" data-p="tagebuch"></span></div>
+    <p>30 Fragen, die du dir sonst nie stellst. Über Masken, Grenzen, deine Vergangenheit und wer du sein willst.</p>
+    <ul class="inc"><li>30 geführte Fragen in 8 Themen</li><li>Stimmung pro Tag festhalten</li><li>Alle Einträge als Datei speichern</li></ul>
+    <a class="btn light block" href="p/tagebuch.html">Die ersten 3 Fragen gratis</a>
+    <div data-buy="tagebuch"></div>
+  </section>
+
+  <section class="card prod" id="p-reset">
+    <span class="area">Der Mini-Kurs</span>
+    <div class="ph"><h2>People-Pleasing-Reset</h2><span class="price" data-p="reset"></span></div>
+    <p>7 kurze Lektionen als animierte Videos: warum du es allen recht machen willst, und wie du da rauskommst. Mit einer Übung pro Lektion.</p>
+    <ul class="inc"><li>7 Video-Lektionen, je 2–3 Minuten</li><li>Eine Übung pro Lektion</li><li>Schauen, wann und wo du willst</li></ul>
+    <div data-buy="reset"></div>
+  </section>
+
+  <section class="card">
+    <h3>Kostenlos</h3>
+    <div class="free"><a href="test.html">Test: Wie echt bist du? <span>→</span></a><a href="nein.html">Der Nein-Trainer + 30 Nein-Sätze <span>→</span></a></div>
+  </section>
+
+  <p class="small" style="text-align:center">Bezahlung sicher über Gumroad. Nach dem Kauf bekommst du per Mail deinen Schlüssel, mit dem du das Tool auf jedem Gerät freischaltest.</p>
+  <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“ (erscheint bald)</p>
+</div>
+<script src="js/config.js?v=3"></script>
+<script>
+{
+const S = (window.FUNNEL || {}).shop || {};
+document.querySelectorAll("[data-p]").forEach((el) => { el.textContent = (S[el.dataset.p] || {}).price || ""; });
+document.querySelectorAll("[data-buy]").forEach((el) => {
+  const p = S[el.dataset.buy] || {};
+  el.innerHTML = p.url ? `<a class="btn block" href="${p.url}">Jetzt kaufen · ${p.price} →</a>` : `<div class="soon">Bald verfügbar</div>`;
+});
+}
+</script>
+</body></html>
