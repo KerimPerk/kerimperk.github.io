@@ -1,46 +1,296 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kerim Perk</title>
+<title>Kerim Perk – Hör auf, es allen recht zu machen</title>
+<meta name="description" content="Kostenloser Test, Nein-Trainer und Werkzeuge gegen People Pleasing. Von Kerim Perk, Autor von „Wie man einen F*ck gibt“.">
+<meta property="og:title" content="Hör auf, es allen recht zu machen.">
+<meta property="og:description" content="Mach den kostenlosen Test: Wie echt bist du? 10 Fragen, 2 Minuten.">
+<meta property="og:image" content="https://kerimperk.github.io/img/kerim.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/site.css?v=2">
 <style>
-.me{display:grid;justify-items:center;text-align:center;gap:12px;padding-top:12px}
-.ava{width:112px;height:112px;border-radius:50%;background:var(--soft);display:grid;place-items:center;position:relative;border:4px solid var(--card);box-shadow:var(--shadow)}
-.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.ava b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:38px;color:var(--or)}
-.ava i{position:absolute;right:-4px;top:-6px;font-style:normal;color:var(--ye);font-family:"Archivo Black",sans-serif;font-size:40px;line-height:1}
-.links{display:grid;gap:12px}
-.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;text-decoration:none;background:var(--card);color:var(--head);border-radius:18px;padding:16px 20px;min-height:64px;box-shadow:var(--shadow);border:2px solid transparent}
-.lk:hover{border-color:var(--or)}
-.lk b{display:block;font-size:17px}.lk span{display:block;font-size:14px;color:var(--mute);font-weight:600}
-.lk em{font-style:normal;color:var(--or);font-weight:800;font-size:20px}
-.lk.main{background:var(--or);color:#fff}.lk.main span{color:rgba(255,255,255,.85)}.lk.main em{color:#fff}
-.cover{display:grid;grid-template-columns:64px minmax(0,1fr) auto}
-.cover img{width:64px;border-radius:6px;display:block}
+body{padding-left:0;padding-right:0}
+.sec{max-width:1040px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 8px}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav a.t{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav a.t:hover{background:var(--card)}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:15px}
+@media(max-width:560px){.nav a.t{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,56px);align-items:center;padding:clamp(28px,6vw,64px) 0 clamp(20px,4vw,40px)}
+.hero h1{font-size:clamp(44px,8.6vw,92px);line-height:.98;letter-spacing:-.02em}
+.hero h1 .s{color:var(--mute);text-decoration:line-through;text-decoration-thickness:.08em;text-decoration-color:var(--or)}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);max-width:34em;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.cta small{color:var(--mute);font-weight:700}
+.me{position:relative;justify-self:center;width:min(360px,100%)}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block;box-shadow:0 24px 60px -24px rgba(60,30,10,.45)}
+.me i{position:absolute;right:-10px;top:-26px;font-style:normal;font-family:"Archivo Black",sans-serif;color:var(--ye);font-size:96px;line-height:1}
+.me .tag{position:absolute;left:-14px;bottom:22px;background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px -12px rgba(60,30,10,.35);font-weight:800;font-size:14px;line-height:1.35;max-width:220px}
+.me .tag span{display:block;color:var(--or)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.me{width:min(280px,80%);order:-1}.me i{font-size:72px;top:-18px}}
+
+.capture{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:18px;max-width:520px}
+.capture input{min-height:56px}
+.capture .btn{min-height:56px}
+.capture + .small{margin-top:8px}
+@media(max-width:480px){.capture{grid-template-columns:1fr}}
+.ok{background:var(--soft);border-radius:16px;padding:14px 16px;font-weight:700;color:var(--soft-ink);max-width:520px;margin-top:18px}
+
+.h2{font-size:clamp(30px,5.4vw,52px);line-height:1.02;letter-spacing:-.015em}
+.kicker{color:var(--or);font-weight:800;font-size:15px;margin-bottom:10px;display:block}
+section.block{padding:clamp(40px,7vw,84px) 0}
+
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:26px}
+.know p{background:var(--card);border-radius:18px;padding:18px 20px;font-weight:700;color:var(--head);box-shadow:var(--shadow);font-size:17px;line-height:1.45}
+.know p::before{content:"„";color:var(--or);font-family:"Archivo Black",sans-serif;margin-right:2px}
+
+.free{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:26px}
+.fcard{background:var(--card);border-radius:24px;padding:clamp(22px,4vw,32px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.fcard:hover{border-color:var(--or)}
+.fcard .big{font-family:"Archivo Black",sans-serif;font-size:clamp(26px,4vw,34px);line-height:1.05;color:var(--head)}
+.fcard .meta{display:flex;gap:8px;flex-wrap:wrap}
+.fcard .go{margin-top:auto;color:var(--or);font-weight:800}
+.badge{background:var(--soft);color:var(--soft-ink);font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
+
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:26px}
+.prod{background:var(--card);border-radius:24px;padding:clamp(22px,4vw,32px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.prod .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.prod h3{font-size:26px}
+.price{font-family:"Archivo Black",sans-serif;font-size:30px;color:var(--or);white-space:nowrap}
+.inc{list-style:none;padding:0;margin:0;display:grid;gap:6px}.inc li{padding-left:24px;position:relative;font-weight:600}
+.inc li::before{content:"✓";position:absolute;left:0;color:#3f9a64;font-weight:800}
+.prod .btns{display:grid;gap:10px;margin-top:auto}
+.prod.hl{border:3px solid var(--or)}
+.soon{background:var(--bg);color:var(--mute);border-radius:999px;padding:16px;text-align:center;font-weight:800}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,56px);align-items:center}
+.about .book{width:min(240px,70%);border-radius:6px 10px 10px 6px;box-shadow:0 24px 50px -20px rgba(40,20,10,.5);transform:rotate(-3deg);justify-self:center}
+.about p{font-size:18px;margin-top:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+.faq{margin-top:22px;display:grid;gap:10px}
+.faq details{background:var(--card);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+.faq summary{font-weight:800;cursor:pointer;color:var(--head);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--or);font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px}
+
+.final{background:var(--head);color:#fff;border-radius:32px;padding:clamp(28px,6vw,64px);display:grid;gap:14px}
+.final h2{color:#fff}.final .lead{color:rgba(255,255,255,.82)}
+.final input{background:#fff;color:#111;border-color:#fff}
+.final .small{color:rgba(255,255,255,.7)}
+
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:none}
+.bar a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--or);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 20px;box-shadow:0 12px 30px -10px rgba(120,40,10,.55)}
+@media(max-width:760px){.bar.on{display:block}}
+
+dialog{border:0;border-radius:24px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(20,14,10,.55)}
+.dlg{padding:clamp(22px,5vw,32px);display:grid;gap:12px}
+.dlg .x{justify-self:end;margin:-8px -8px 0 0}
 </style></head><body>
-<div class="wrap" style="max-width:520px">
-  <div class="me">
-    <div class="ava"><img src="img/kerim.jpg" alt="Kerim Perk" width="112" height="112"></div>
-    <h1 style="font-size:32px">Kerim <span style="color:var(--or)">Perk</span><span style="color:var(--ye)">*</span></h1>
-    <p class="lead">Komm zu dir selbst.<br><span class="mute" style="font-size:16px">Über Authentizität, Nein sagen und den Mut, nicht allen zu gefallen.</span></p>
-  </div>
-  <div class="links">
-    <a class="lk main" href="test.html"><div><b>Mach den Test: Wie echt bist du?</b><span>10 Fragen, 2 Minuten, ehrliches Ergebnis</span></div><em>→</em></a>
-    <a class="lk" href="https://www.youtube.com/@kerim_perk" target="_blank" rel="noopener"><div><b>ECHT. auf YouTube</b><span>Geschichten über Menschen, die zu sich finden</span></div><em>→</em></a>
-    <a class="lk cover" href="buch.html"><img src="img/cover.jpg" alt=""><div><b>Das Buch</b><span>Wie man einen F*ck gibt · erscheint bald</span></div><em>→</em></a>
-    <a class="lk" id="ig" href="#"><div><b>Instagram</b><span>Ein Gedanke pro Woche</span></div><em>→</em></a>
-    <a class="lk" id="tt" href="#"><div><b>TikTok</b><span>Kurz, ehrlich, ohne Floskeln</span></div><em>→</em></a>
-  </div>
-  <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“</p>
+
+<div class="sec">
+  <header class="nav">
+    <a class="mark" href="#">Kerim <span>Perk</span><i>*</i></a>
+    <nav><a class="t" href="#gratis">Gratis</a><a class="t" href="#shop">Shop</a><a class="t" href="#ueber">Über mich</a><a class="btn" href="test.html">Test starten</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Hör auf, es <span class="s">allen</span> recht zu machen.</h1>
+      <p class="lead">Du sagst Ja und meinst Nein. Du lachst mit, obwohl du's nicht witzig findest. Du erklärst jede Absage dreimal. Hier lernst du, wieder <b>du selbst</b> zu sein, ohne dabei zum Arschloch zu werden.</p>
+      <div class="cta"><a class="btn" href="test.html">Mach den Test: Wie echt bist du? →</a><small>Kostenlos · 2 Minuten</small></div>
+      <form class="capture" data-cap="hero" novalidate>
+        <input type="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="Deine E-Mail" aria-label="Deine E-Mail">
+        <button class="btn light" type="submit">30 Nein-Sätze gratis</button>
+      </form>
+      <p class="small">Sofort auf der Seite, plus 7 Tage lang eine kurze Mail. Abmelden mit einem Klick.</p>
+    </div>
+    <div class="me">
+      <img src="img/kerim.jpg" alt="Kerim Perk" width="400" height="500">
+      <i aria-hidden="true">*</i>
+      <div class="tag">Kerim Perk<span>Autor von „Wie man einen F*ck gibt“</span></div>
+    </div>
+  </section>
 </div>
-<script src="js/config.js?v=2"></script>
+
+<section class="block" style="padding-top:clamp(20px,4vw,40px)">
+  <div class="sec">
+    <span class="kicker">Kennst du das?</span>
+    <h2 class="h2">Jedes Ja, das eigentlich ein Nein ist,<br>ist ein Nein zu dir selbst.</h2>
+    <div class="know">
+      <p>Passt schon.“ Obwohl gar nichts passt.</p>
+      <p>Klar, ich komm.“ Und du ärgerst dich den ganzen Abend.</p>
+      <p>Ich muss leider arbeiten.“ Weil ein ehrliches Nein sich zu hart anfühlt.</p>
+      <p>Warum hab ich das jetzt gesagt?“ Drei Sekunden nach dem Ja.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="gratis" style="background:var(--card)">
+  <div class="sec">
+    <span class="kicker">Kostenlos starten</span>
+    <h2 class="h2">Finde raus, wo du dich verbiegst.</h2>
+    <div class="free">
+      <a class="fcard" href="test.html" style="background:var(--bg)">
+        <div class="meta"><span class="badge">10 Fragen</span><span class="badge">2 Minuten</span></div>
+        <span class="big">Test: Wie echt bist du?</span>
+        <p>Ein ehrlicher Spiegel: dein Echt-Wert von 0 bis 100 und der Bereich, in dem du dich am meisten verbiegst. Die komplette Auswertung bekommst du per Mail.</p>
+        <span class="go">Test starten →</span>
+      </a>
+      <a class="fcard" href="nein.html" style="background:var(--bg)">
+        <div class="meta"><span class="badge">8 Situationen</span><span class="badge">3 Minuten</span></div>
+        <span class="big">Der Nein-Trainer</span>
+        <p>Mama am Telefon, der Chef um 16:50, der Kumpel mit den 300 €. Du entscheidest, was du sagst, und bekommst deine Nein-Stärke plus 30 fertige Sätze.</p>
+        <span class="go">Training starten →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="shop">
+  <div class="sec">
+    <span class="kicker">Werkzeuge für jeden Tag</span>
+    <h2 class="h2">Nicht nur verstehen. Üben.</h2>
+    <p class="lead" style="margin-top:14px;max-width:38em">Keine Kurse zum Durchklicken, sondern Tools, mit denen du jeden Tag etwas machst. Direkt im Browser, auf Handy und Laptop. Deine Einträge bleiben auf deinem Gerät. Die ersten Tage sind gratis.</p>
+    <div class="shop">
+      <article class="prod hl">
+        <span class="kicker" style="margin:0">Der Einstieg</span>
+        <div class="ph"><h3>21 Tage Nein</h3><span class="price" data-p="nein21"></span></div>
+        <p>Drei Wochen, jeden Tag 5 Minuten: erkennen, wo du Ja sagst und Nein meinst. Üben, es anders zu sagen. Dranbleiben, wenn es unbequem wird.</p>
+        <ul class="inc"><li>21 Tagesaufgaben: Erkennen, Üben, Halten</li><li>Ein fertiger Satz pro Tag für den Ernstfall</li><li>Notizen und Fortschritt auf deinem Gerät</li></ul>
+        <div class="btns"><div data-buy="nein21"></div><a class="btn light block" href="p/nein21.html">Tag 1–3 gratis ausprobieren</a></div>
+      </article>
+      <article class="prod">
+        <span class="kicker" style="margin:0">Zum Schreiben</span>
+        <div class="ph"><h3>Das Echt-Tagebuch</h3><span class="price" data-p="tagebuch"></span></div>
+        <p>30 Fragen, die du dir sonst nie stellst. Über Masken, Grenzen, deine Vergangenheit und wer du sein willst.</p>
+        <ul class="inc"><li>30 geführte Fragen in 8 Themen</li><li>Stimmung pro Tag festhalten</li><li>Alle Einträge als Datei speichern</li></ul>
+        <div class="btns"><div data-buy="tagebuch"></div><a class="btn light block" href="p/tagebuch.html">Die ersten 3 Fragen gratis</a></div>
+      </article>
+      <article class="prod" id="p-reset">
+        <span class="kicker" style="margin:0">Mini-Kurs</span>
+        <div class="ph"><h3>People-Pleasing-Reset</h3><span class="price" data-p="reset"></span></div>
+        <p>7 kurze Video-Lektionen: warum du es allen recht machen willst, und wie du da rauskommst. Mit einer Übung pro Lektion.</p>
+        <ul class="inc"><li>7 animierte Lektionen, je 2–3 Minuten</li><li>Eine Übung pro Lektion</li><li>Schauen, wann und wo du willst</li></ul>
+        <div class="btns"><div data-buy="reset"></div></div>
+      </article>
+    </div>
+    <p class="small" style="margin-top:16px">Sichere Bezahlung über Gumroad (Karte, PayPal, Apple Pay, je nach Land). Nach dem Kauf bekommst du sofort deinen Schlüssel per Mail.</p>
+  </div>
+</section>
+
+<section class="block" id="ueber" style="background:var(--card)">
+  <div class="sec about">
+    <img class="book" src="img/cover.jpg" alt="Buchcover: Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität" width="240" height="385">
+    <div>
+      <span class="kicker">Wer hier schreibt</span>
+      <h2 class="h2">Ich war jahrelang der, der zu allem Ja gesagt hat.</h2>
+      <p>Ich bin Kerim. Ich hab lange so gelebt, wie andere es gut fanden, und mich dabei selbst verloren. Mein Buch <b>„Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“</b> erzählt, wie ich da rausgekommen bin, und wie du es auch schaffst.</p>
+      <p>Das Buch erscheint bald. Wer sich einträgt, bekommt vorher Kapitel 1 als Leseprobe.</p>
+      <div class="cta"><a class="btn" href="buch.html">Mehr zum Buch →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="sec">
+    <span class="kicker">Fragen</span>
+    <h2 class="h2">Gut zu wissen.</h2>
+    <div class="faq">
+      <details><summary>Ist das eine Therapie?</summary><p>Nein. Das hier sind Trainings und Denkanstöße, kein Ersatz für Therapie. Wenn es dir gerade richtig schlecht geht: TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222, kostenlos, anonym, rund um die Uhr.</p></details>
+      <details><summary>Wie funktioniert die Bezahlung?</summary><p>Über Gumroad, eine große Plattform für digitale Produkte. Du bezahlst mit Karte oder anderen Zahlarten, die Gumroad in deinem Land anbietet. Danach bekommst du einen Schlüssel per Mail, mit dem du das Tool freischaltest.</p></details>
+      <details><summary>Brauche ich eine App?</summary><p>Nein. Alles läuft im Browser, auf dem Handy genauso wie am Laptop. Am besten speicherst du die Seite als Lesezeichen oder auf dem Home-Bildschirm.</p></details>
+      <details><summary>Wer sieht meine Einträge?</summary><p>Niemand. Deine Antworten und Notizen bleiben auf deinem Gerät. Ich bekomme sie nie zu sehen.</p></details>
+      <details><summary>Und wenn ich das Gerät wechsle?</summary><p>Einfach denselben Schlüssel auf dem neuen Gerät eingeben. Deine Notizen kannst du im Tagebuch als Datei speichern und mitnehmen.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="sec">
+    <div class="final">
+      <h2 class="h2">Fang heute an. Mit einem Satz.</h2>
+      <p class="lead">Trag dich ein und hol dir die 30 Nein-Sätze für Familie, Job, Freunde und Geld. Dazu 7 Tage lang eine kurze Mail: eine Geschichte, eine Übung.</p>
+      <form class="capture" data-cap="final" novalidate>
+        <input type="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="Deine E-Mail" aria-label="Deine E-Mail">
+        <button class="btn" type="submit">Gratis holen →</button>
+      </form>
+      <p class="small">Kein Spam. Abmelden mit einem Klick.</p>
+    </div>
+  </div>
+</section>
+
+<p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“ (erscheint bald)<br><a href="link.html">Alle Links</a> · <a href="https://www.instagram.com/kerim.perk/">Instagram</a> · <a href="https://www.youtube.com/@kerim_perk">YouTube</a></p>
+
+<div class="bar" id="bar"><a href="#" id="bar-a"><span>🎁 30 Nein-Sätze gratis</span><span>→</span></a></div>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <button class="ghost x" type="button" id="dlg-x" aria-label="Schließen">✕</button>
+    <span class="kicker" style="margin:0">Bevor du gehst</span>
+    <h2>Die 30 Sätze für Momente, in denen dir <span class="o">Nein</span> nicht über die Lippen kommt.</h2>
+    <p>Für Familie, Job, Freunde und Geld. Sofort hier auf der Seite, plus 7 kurze Mails mit je einer Übung.</p>
+    <form class="capture" data-cap="popup" novalidate style="grid-template-columns:1fr">
+      <input type="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="Deine E-Mail" aria-label="Deine E-Mail">
+      <button class="btn block" type="submit">Schick sie mir →</button>
+    </form>
+    <p class="small">Kostenlos. Abmelden mit einem Klick.</p>
+  </div>
+</dialog>
+
+<script src="js/config.js?v=4"></script>
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 <script>
 {
-const F = window.FUNNEL || {};
-if (F.instagram) document.getElementById("ig").href = F.instagram; else document.getElementById("ig").hidden = true;
-if (F.tiktok) document.getElementById("tt").href = F.tiktok; else document.getElementById("tt").hidden = true;
+const F = window.FUNNEL || {}, S = F.shop || {};
+// Preise und Kaufknöpfe (Gumroad-Overlay: Kauf passiert direkt auf dieser Seite)
+document.querySelectorAll("[data-p]").forEach((el) => { el.textContent = (S[el.dataset.p] || {}).price || ""; });
+document.querySelectorAll("[data-buy]").forEach((el) => {
+  const p = S[el.dataset.buy] || {};
+  el.innerHTML = p.url ? `<a class="btn block" href="${p.url}?wanted=true" data-gumroad-overlay-checkout="true">Jetzt kaufen · ${p.price}</a>` : `<div class="soon">Kommt bald</div>`;
+});
+if (!(S.reset || {}).url) { const r = document.getElementById("p-reset"); r.querySelector("p").insertAdjacentHTML("beforeend", " <b>Erscheint in Kürze.</b>"); }
+
+// E-Mail eintragen: unsichtbar an Brevo (Nein-Trainer-Liste), dann sofort Zugang zu den Nein-Sätzen
+const done = () => { try { return localStorage.getItem("lead") === "1"; } catch (e) { return false; } };
+function send(email) {
+  const action = F.brevoFormNein || F.brevoForm;
+  try { localStorage.setItem("lead", "1"); } catch (e) {}
+  if (!action || location.hostname !== "kerimperk.github.io") return;
+  const fr = document.createElement("iframe"), f = document.createElement("form");
+  fr.name = "brevo-sink"; fr.hidden = true; document.body.appendChild(fr);
+  f.method = "POST"; f.action = action; f.target = "brevo-sink"; f.hidden = true;
+  Object.entries({ EMAIL: email, email_address_check: "", locale: "de", html_type: "simple" }).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
+  document.body.appendChild(f); f.submit();
+}
+document.querySelectorAll("form.capture").forEach((form) => form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = form.querySelector("input"), em = inp.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { inp.focus(); inp.setCustomValidity("Bitte gib eine gültige E-Mail ein."); inp.reportValidity(); setTimeout(() => inp.setCustomValidity(""), 2000); return; }
+  send(em);
+  form.outerHTML = `<div class="ok">Danke! Bestätig kurz die Mail in deinem Postfach. Deine Sätze gibt's schon jetzt: <a href="nein.html?bestaetigt=1">30 Nein-Sätze ansehen →</a></div>`;
+  document.getElementById("bar").classList.remove("on");
+  const d = document.getElementById("dlg"); if (d.open) setTimeout(() => d.close(), 3500);
+}));
+
+// Mobile Leiste unten (nach dem Hero) und einmaliges Pop-up (Verlassen am Desktop / 55 % gescrollt am Handy)
+const bar = document.getElementById("bar"), dlg = document.getElementById("dlg");
+let shown = false; try { shown = sessionStorage.getItem("pop") === "1"; } catch (e) {}
+function pop() { if (shown || done() || !dlg.showModal) return; shown = true; try { sessionStorage.setItem("pop", "1"); } catch (e) {} dlg.showModal(); }
+document.getElementById("bar-a").addEventListener("click", (e) => { e.preventDefault(); shown = false; pop(); });
+document.getElementById("dlg-x").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+addEventListener("scroll", () => {
+  const y = scrollY, h = document.body.scrollHeight - innerHeight;
+  bar.classList.toggle("on", y > 520 && !done());
+  if (innerWidth < 760 && y / h > 0.55) pop();
+}, { passive: true });
+document.addEventListener("mouseout", (e) => { if (!e.relatedTarget && e.clientY < 8 && innerWidth >= 760) pop(); });
 }
 </script>
 </body></html>

@@ -66,7 +66,8 @@
   <p class="small" style="text-align:center">Bezahlung sicher über Gumroad. Nach dem Kauf bekommst du per Mail deinen Schlüssel, mit dem du das Tool auf jedem Gerät freischaltest.</p>
   <p class="foot">Kerim Perk · Autor von „Wie man einen F*ck gibt – Die Anleitung zu radikaler Authentizität“ (erscheint bald)</p>
 </div>
-<script src="js/config.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 <script>
 {
 const S = (window.FUNNEL || {}).shop || {};
@@ -74,7 +75,7 @@ if (!(S.bundle || {}).url) document.getElementById("p-bundle").hidden = true;
 document.querySelectorAll("[data-p]").forEach((el) => { el.textContent = (S[el.dataset.p] || {}).price || ""; });
 document.querySelectorAll("[data-buy]").forEach((el) => {
   const p = S[el.dataset.buy] || {};
-  el.innerHTML = p.url ? `<a class="btn block" href="${p.url}">Jetzt kaufen · ${p.price} →</a>` : `<div class="soon">Bald verfügbar</div>`;
+  el.innerHTML = p.url ? `<a class="btn block" href="${p.url}?wanted=true" data-gumroad-overlay-checkout="true">Jetzt kaufen · ${p.price} →</a>` : `<div class="soon">Bald verfügbar</div>`;
 });
 }
 </script>
