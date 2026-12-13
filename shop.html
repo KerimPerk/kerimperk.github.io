@@ -70,6 +70,7 @@
 <script>
 {
 const S = (window.FUNNEL || {}).shop || {};
+if (!(S.bundle || {}).url) document.getElementById("p-bundle").hidden = true;
 document.querySelectorAll("[data-p]").forEach((el) => { el.textContent = (S[el.dataset.p] || {}).price || ""; });
 document.querySelectorAll("[data-buy]").forEach((el) => {
   const p = S[el.dataset.buy] || {};
