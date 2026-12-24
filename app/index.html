@@ -224,6 +224,8 @@ nav{padding:8px 12px max(24px,env(safe-area-inset-bottom))}
 .aul{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35}
 .aul span{opacity:.9}.aul b{color:var(--lime);font-weight:600}
 .aul a{flex:none;color:#fff;font-weight:600;font-size:13.5px}
+.aum{height:10px;margin-top:2px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.aum i{display:block;height:100%;border-radius:99px;background:var(--lime)}
+.aul{align-items:center}.aub{flex:none;min-height:34px;padding:0 13px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:13.5px;font-weight:600}.aub:disabled{opacity:.6}
 /* Fragen vor dem Extra-Training */
 .xq{display:grid;gap:10px;margin-top:6px}.xq .xf{font-weight:600;font-size:16px;margin-top:4px}
 .xq .topics{flex-wrap:wrap;gap:6px}.xq .topics button{flex:0 0 auto;max-width:none;min-height:40px;padding:0 14px;font-size:15px}
@@ -598,7 +600,7 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   const so=solo();if(!so)o+='<section><h2 class="h2">Nachrichten</h2>'+tiles("nf",NKAT,nk)+(nl.length?'<div class="rows">'+nl.map(newsRow).join("")+"</div>":'<p class="sub">'+(F.busy?"Lädt …":f&&f.n.length?"Dazu gibt es heute keine Meldung.":"Noch nicht geladen.")+"</p>")+"</section>";
   const ln=Object.keys(S.links).filter(id=>!S.links[id].deleted).map(id=>S.links[id]).sort((x,y)=>x.t-y.t);
   o+='<section><h2 class="h2">Schnellzugriff</h2><div class="sugg"><button data-a="sub" data-v="coach">Coach fragen</button>'+ln.slice(0,12).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+"</a>").join("")+"</div>"+'<button class="link" data-a="sub" data-v="links">Links bearbeiten</button></section>';
-  o+=so?'<p class="sub">Das ist die Fassung ohne Claude. Nachrichten, Kalender und Coach fehlen hier, und deine Einträge bleiben auf diesem Gerät. Das Wetter kommt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="'+VOLL+'" target="_blank" rel="noopener">Volle Fassung in Claude öffnen</a></p>':'<button class="btn block" data-a="feedre"'+(F.busy?" disabled":"")+">"+(F.busy?"Lädt …":"Aktualisieren")+'</button><p class="sub">'+(f&&f.at?"Stand "+pad(new Date(f.at).getHours())+":"+pad(new Date(f.at).getMinutes())+" Uhr. ":"")+"Wetter und Nachrichten holt Claude einmal am Tag aus dem Web, wenn du die App öffnest. Das kann Fehler enthalten.</p>";
+  o+=so?'<p class="sub">Nachrichten, Kalender und Coach gibt es nur in der Claude-Fassung. Deine Einträge bleiben auf diesem Gerät. Das Wetter kommt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="'+VOLL+'" target="_blank" rel="noopener">Claude-Fassung öffnen</a></p>':'<button class="btn block" data-a="feedre"'+(F.busy?" disabled":"")+">"+(F.busy?"Lädt …":"Aktualisieren")+'</button><p class="sub">'+(f&&f.at?"Stand "+pad(new Date(f.at).getHours())+":"+pad(new Date(f.at).getMinutes())+" Uhr. ":"")+"Wetter und Nachrichten holt Claude einmal am Tag aus dem Web, wenn du die App öffnest. Das kann Fehler enthalten.</p>";
   return o;}
 
 const msgs=()=>Object.keys(S.chat).filter(id=>!S.chat[id].deleted).map(id=>({id,...S.chat[id]})).sort((a,b)=>a.t-b.t);
@@ -675,10 +677,21 @@ function vPlanen(){const p=ui.pid&&S.projekte[ui.pid]&&!S.projekte[ui.pid].delet
 /* Übliche Auslastung im Studio je Stunde (0 bis 23 Uhr), im Verhältnis zur vollsten Stunde des Tages = 100. Aus einem Bildschirmfoto der Studio-App vom 24.12.2026 ausgemessen, kein Live-Wert. Schlüssel: Wochentag wie bei getDay(), 0 = Sonntag. Den Live-Wert zeigt die verlinkte Seite des App-Anbieters. */
 const GYM="Köln-Buchheim",GYMLIVE="https://api.myfitapp.de/metric/display/160174",AUSL={4:[11,5,5,3,5,9,12,17,24,34,31,35,40,41,41,47,60,84,94,100,81,58,38,24]},WTAG=["sonntags","montags","dienstags","mittwochs","donnerstags","freitags","samstags"],WTAGN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 const auslTxt=v=>v>=75?"voll":v>=45?"mittel voll":"ruhig";
-function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),a=AUSL[wd],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>';
-  if(!a)return'<p class="aul"><span>Auslastung '+GYM+": Für "+WTAGN[wd]+" fehlen noch die üblichen Zeiten.</span>"+lv+"</p>";
-  const pk=a.indexOf(Math.max(...a));
-  return'<div class="aus" role="img" aria-label="Übliche Auslastung '+WTAG[wd]+" in "+GYM+": am vollsten um "+pk+" Uhr, jetzt um "+h+" Uhr meist "+auslTxt(a[h])+'">'+a.map((v,i)=>"<i"+(i===h?' class="now"':"")+' style="height:'+Math.max(6,v)+'%"></i>').join("")+'</div><div class="aux" aria-hidden="true">'+[0,3,6,9,12,15,18,21].map(x=>"<span>"+x+"</span>").join("")+'</div><p class="aul"><span>'+GYM+" · "+WTAG[wd]+" um "+h+" Uhr meist <b>"+auslTxt(a[h])+"</b></span>"+lv+"</p>";}
+/* Live-Auslastung: der Wert steht auf der Anzeige-Seite des App-Anbieters (GYMLIVE). Die App liest ihn beim Öffnen von Sport (höchstens alle 5 Minuten) und auf „Aktualisieren“. Klappt der Abruf nicht, bleibt der Link zur Anzeige-Seite. */
+const AL={v:null,n:null,max:null,at:0,busy:false,ok:null};
+async function auslLive(force){if(AL.busy||(!force&&AL.at&&Date.now()-AL.at<3e5)||typeof fetch!=="function")return;AL.busy=true;if(force&&ui.tab==="sport"&&!ui.swo){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}
+  try{const r=await fetch(GYMLIVE,{cache:"no-store"}),h=r.ok?await r.text():"",pick=re=>{const m=re.exec(h);return m?Number(m[1]):null;};let v=pick(/data-display-percentage="(\d{1,3})"/);if(v===null)v=pick(/data-percentage="(\d{1,3})"/);if(v===null)v=pick(/>\s*(\d{1,3})\s*(?:<[^>]*>\s*){0,3}%/);
+    if(v!==null&&v>=0&&v<=100){AL.v=v;AL.n=pick(/data-display-val="(\d+)"/);AL.max=pick(/data-max="(\d+)"/);AL.ok=true;}else AL.ok=false;
+  }catch(e){AL.ok=false;}
+  AL.at=Date.now();AL.busy=false;if(ui.tab==="sport"&&!ui.swo){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&view.contains(ae))){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}}}
+function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),a=AUSL[wd],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>',re='<button class="aub" data-a="auslre"'+(AL.busy?" disabled":"")+">"+(AL.busy?"Lädt …":"Aktualisieren")+"</button>";
+  let o="";
+  if(a){const pk=a.indexOf(Math.max(...a));o+='<div class="aus" role="img" aria-label="Übliche Auslastung '+WTAG[wd]+" in "+GYM+": am vollsten um "+pk+" Uhr, jetzt um "+h+" Uhr meist "+auslTxt(a[h])+'">'+a.map((v,i)=>"<i"+(i===h?' class="now"':"")+' style="height:'+Math.max(6,v)+'%"></i>').join("")+'</div><div class="aux" aria-hidden="true">'+[0,3,6,9,12,15,18,21].map(x=>"<span>"+x+"</span>").join("")+"</div>";}
+  if(AL.ok){const t=new Date(AL.at);o+='<div class="aum" role="img" aria-label="Jetzt '+AL.v+' Prozent ausgelastet"><i style="width:'+Math.max(2,AL.v)+'%"></i></div><p class="aul"><span>'+GYM+" jetzt: <b>"+AL.v+" %</b> ausgelastet · "+pad(t.getHours())+":"+pad(t.getMinutes())+" Uhr</span>"+re+"</p>";}
+  else if(AL.ok===false)o+='<p class="aul"><span>Der Live-Wert für '+GYM+" lässt sich hier nicht abrufen."+(a?" Die Balken zeigen, wie voll es "+WTAG[wd]+" üblich ist.":"")+"</span>"+lv+"</p>";
+  else o+='<p class="aul"><span>Auslastung '+GYM+(AL.busy?" wird geladen …":"")+"</span>"+re+"</p>";
+  return o;}
+
 /* Extra-Tag (Tag 4): kein fester Plan. Nur am 24.12.2026 gilt noch die feste Liste aus DAYS[4]. Danach fragt die App kurz nach der Lage und den schon trainierten Muskelgruppen und baut daraus den Plan für den Tag; er steht dann in der Trainingseinheit unter x. XPOOL in Reihenfolge des Vorrangs: [Übung, Gruppe, Sätze], höchstens zwei Übungen je Gruppe. */
 const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],XG=[["R","Rücken"],["B","Brust"],["S","Schultern"],["A","Arme"],["L","Beine"],["C","Bauch"]],
  XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["bauch","C",3],["latzug-eng","R",3],["plank","C",3],["schraegbank","B",3],["rudern-kabel","R",3],["beinbeuger","L",2],["beinpresse","L",2]],
@@ -939,11 +952,21 @@ let BAR=(()=>{try{const a=JSON.parse(localStorage.getItem("plc-leiste")||"null")
 const barSave=()=>{try{localStorage.setItem("plc-leiste",JSON.stringify(BAR));}catch(e){}},berOf=id=>BER.find(x=>x[0]===id);
 const navBtn=(id,l,p,on)=>'<button data-a="tab" data-v="'+id+'"'+(on?' aria-current="page"':"")+'><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+"</button>";
 const navHtml=cur=>BAR.map(id=>{const b=berOf(id);return navBtn(id,b[1],b[3],id===cur);}).join("")+navBtn("alles","Alles",HUBI,!BAR.includes(cur));
+/* Daten mitnehmen: alle Einträge als Text zum Kopieren und zum Einfügen auf einem anderen Gerät oder in einer anderen Fassung. Beim Einfügen prüft merge() jeden Eintrag und behält pro Eintrag den neueren. */
+const DCOL=()=>COLS.filter(n=>n!=="feed"),dataText=()=>{const o={plc:1,at:Date.now()};for(const n of DCOL())o[n]=S[n];return JSON.stringify(o);};
+function dataIn(txt){let o=null;try{o=JSON.parse(String(txt||"").trim());}catch(e){}if(!o||typeof o!=="object"||o.plc!==1)return null;const d={};for(const n of DCOL())if(o[n]&&typeof o[n]==="object"&&!Array.isArray(o[n]))d[n]=o[n];merge(d);saveL();
+  for(const n of Object.keys(d))for(const id of Object.keys(d[n]))if(S[n][id]&&dirty[n])dirty[n].add(id);clearTimeout(ft);ft=setTimeout(flush,600);
+  const z=n=>d[n]?Object.keys(d[n]).filter(id=>S[n][id]&&!S[n][id].deleted).length:0;return{tr:z("sessions"),no:z("notizen"),jo:z("tagebuch"),pr:z("projekte"),er:z("dinge")};}
+function vDaten(){let o='<section><h2 class="h2">Daten mitnehmen</h2><p class="sub">Deine Einträge liegen auf diesem Gerät. So holst du sie in eine andere Fassung der App oder auf ein anderes Gerät: hier kopieren, dort einfügen.</p>';
+  if(ui.dx==="out")o+='<textarea class="ta" id="dout" readonly aria-label="Deine Daten als Text">'+esc(dataText())+'</textarea><p class="note" role="status">'+(ui.dnote||"Markiere den ganzen Text und kopiere ihn.")+"</p>";
+  if(ui.dx==="in")o+='<textarea class="ta" id="din" aria-label="Kopierte Daten" placeholder="Kopierten Text hier einfügen"></textarea><button class="btn fill block" data-a="dinok">Übernehmen</button>';
+  if(ui.dx!=="out"&&ui.dnote)o+='<p class="note'+(ui.dbad?" bad":"")+'" role="status">'+ui.dnote+"</p>";
+  return o+'<div class="two"><button class="btn" data-a="dout">Daten kopieren</button><button class="btn" data-a="din">Daten einfügen</button></div></section>';}
 function vAlles(){const ed=!!ui.edit;
   let o='<section class="hi hero"><p class="eyebrow">Alle Bereiche</p><h1 class="h2">Alles</h1></section>';
   if(ed)o+='<section class="hi"><h2 class="h2">Leiste unten</h2><p class="sub">Tippe an, was unten stehen soll: höchstens vier, in der Reihenfolge, in der du tippst. Noch einmal tippen nimmt es wieder raus. „Alles“ bleibt immer ganz rechts.</p>'+(ui.bnote?'<p class="note bad" role="status">'+ui.bnote+"</p>":"")+'<div class="two"><button class="btn fill" data-a="baredit">Fertig</button><button class="btn" data-a="barreset">Zurücksetzen</button></div></section>';
   o+='<div class="kgrid'+(ed?" wahl":"")+'">'+BER.map(b=>{const n=BAR.indexOf(b[0])+1;return'<button class="kach'+(ed&&n?" on":"")+'" data-a="'+(ed?"pin":"tab")+'" data-v="'+b[0]+'"'+(ed?' aria-pressed="'+!!n+'"':"")+">"+(ed&&n?'<i class="nr">'+n+"</i>":"")+'<b><svg viewBox="0 0 24 24" aria-hidden="true">'+b[3]+"</svg>"+b[1]+"</b><span>"+b[2]+"</span></button>";}).join("")+"</div>";
-  if(!ed)o+='<button class="btn block" data-a="baredit">Leiste unten ändern</button><p class="sub">Unten stehen gerade: '+BAR.map(id=>berOf(id)[1]).concat("Alles").join(", ")+".</p>";
+  if(!ed)o+='<button class="btn block" data-a="baredit">Leiste unten ändern</button><p class="sub">Unten stehen gerade: '+BAR.map(id=>berOf(id)[1]).concat("Alles").join(", ")+".</p>"+vDaten();
   return o;}
 
 /* Beruf: Fragen zur Orientierung (die Antwort wird eine eigene Notiz) und offizielle Seiten (Links im Web geprüft am 24.12.2026, Texte in eigenen Worten). */
@@ -1009,10 +1032,10 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   $("#comp").hidden=!chat;$("#send").disabled=busy;
   const V={journal:vJournalTab,sport:vSport,style:vStyle,geld:vGeld,notizen:vNotizen,beruf:vBeruf,alles:vAlles},U={coach:vChat,planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
-  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo())wetterSolo();}}
+  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo())wetterSolo();}if(ui.tab==="sport"&&!remote)auslLive(false);}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
-  if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
+  if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.dx=null;ui.dnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
   else if(a==="mood"){const d=theDay();if(d.mood===Number(v))delete d.mood;else d.mood=Number(v);touch("days",today());render();}
   else if(a==="talk"){const m=(S.days[today()]||{}).mood;ui.tab="start";ui.sub="coach";send("Lass uns kurz über meinen Tag schreiben.");}
   else if(a==="quick"){const x=QUICK[Number(v)];addThing({name:x[0],area:x[1],every:x[2],due:today()});render();}
@@ -1032,6 +1055,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="xg"){if(!XG.some(x=>x[0]===v))return;const g=ui.xg||(ui.xg=[]),i=g.indexOf(v);if(i>=0)g.splice(i,1);else g.push(v);ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="xgo"){if(!ui.xl)return;const t=today(),p=xPlan(ui.xl,ui.xg||[]);if(!p.length){ui.xnote="Du hast schon alles trainiert. Heute ist eine Pause die bessere Wahl.";render();return;}let s=sess(t);if(!s)s=S.sessions[t]={day:4,log:{},u:0};s.day=4;s.x=p;ui.day=4;ui.mini=false;ui.pick=null;ui.xnote="";touch("sessions",t);render();$("#main").scrollTop=0;}
   else if(a==="xredo"){const t=today(),s=sess(t);if(s&&!cnt(s)){delete s.x;delete s.fin;delete s.done;touch("sessions",t);}ui.xT=null;render();}
+  else if(a==="auslre")auslLive(true);
+  else if(a==="dout"){ui.dx="out";ui.dbad=false;ui.dnote="";const tx=dataText();render();const x=$("#dout");if(x){x.focus();x.select();}try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(()=>{ui.dnote="Kopiert. Öffne jetzt die andere Seite, geh auf Alles und tippe auf „Daten einfügen“.";if(ui.tab==="alles"&&ui.dx==="out"){const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}},()=>{});}catch(e){}}
+  else if(a==="din"){ui.dx="in";ui.dbad=false;ui.dnote="";render();const x=$("#din");if(x)x.focus();}
+  else if(a==="dinok"){const x=$("#din"),r=dataIn(x?x.value:"");if(!r){ui.dbad=true;ui.dnote="Das ist kein vollständiger Daten-Text. Kopiere ihn auf der anderen Seite noch einmal ganz.";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;const z=$("#din");if(z&&x)z.value=x.value;return;}ui.dx=null;ui.dbad=false;ui.dnote="Übernommen: "+r.tr+(r.tr===1?" Training, ":" Trainings, ")+r.no+(r.no===1?" Notiz, ":" Notizen, ")+r.jo+(r.jo===1?" Journal-Tag, ":" Journal-Tage, ")+r.pr+(r.pr===1?" Projekt, ":" Projekte, ")+r.er+(r.er===1?" Erinnerung.":" Erinnerungen.");render();}
   else if(a==="baredit"){ui.edit=!ui.edit;ui.bnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="barreset"){BAR=BAR0.slice();barSave();ui.bnote="";render();}
   else if(a==="pin"){const i=BAR.indexOf(v);ui.bnote="";if(i>=0)BAR.splice(i,1);else if(BERID.includes(v)){if(BAR.length<4)BAR.push(v);else ui.bnote="Unten ist Platz für vier. Nimm erst eins raus.";}barSave();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
