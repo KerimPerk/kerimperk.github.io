@@ -325,7 +325,7 @@ function snap(n,s){const seen={};let ch=false;for(const d of s.docs){if(!okId(n,
 async function init(){try{db=window.claude&&window.claude.use?await window.claude.use("db"):null;}catch(e){db=null;}tried=true;if(!db){render(true);return;}
   const t=setTimeout(()=>{if(!allReady()){slow=true;render(true);}},10000);
   for(const n of COLS)try{db.collection(n).onSnapshot(s=>{snap(n,s);if(allReady()){clearTimeout(t);slow=false;}sync();},()=>{clearTimeout(t);err=true;sync();});}catch(e){err=true;}sync();}
-function sync(){const p=COLS.reduce((a,n)=>a+dirty[n].size,0)+Object.values(wr).filter(Boolean).length;const tx=!tried?"":!db?(lsOk?"Nur auf diesem Gerät":"Speichern nicht möglich"):err?"Nicht synchron":!allReady()?(slow?"Daten nicht erreichbar":"Lädt …"):p?"Speichert …":"Gespeichert";const sy=$("#sync");sy.lastChild.textContent=tx;sy.dataset.s=tx==="Gespeichert"?"ok":"";sy.hidden=!tx;}
+function sync(){const p=COLS.reduce((a,n)=>a+dirty[n].size,0)+Object.values(wr).filter(Boolean).length;const tx=!tried?"":!db?(lsOk?"Nur auf diesem Gerät":"Speichern nicht möglich"):err?"Nicht synchron":!allReady()?(slow?"Daten nicht erreichbar":"Lädt …"):p?"Speichert …":"Gespeichert";const sy=$("#sync");sy.lastChild.textContent=tx;sy.dataset.s=tx==="Gespeichert"?"ok":"";sy.hidden=!tx||(tx==="Nur auf diesem Gerät"&&!(window.claude&&window.claude.use));}
 
 const cnt=s=>s&&s.log?Object.values(s.log).reduce((n,a)=>n+a.length,0):0;
 const live=()=>Object.keys(S.sessions).filter(id=>!S.sessions[id].deleted&&cnt(S.sessions[id])).sort();
