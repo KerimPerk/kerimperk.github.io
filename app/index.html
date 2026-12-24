@@ -226,6 +226,7 @@ nav{padding:8px 12px max(24px,env(safe-area-inset-bottom))}
 .aul a{flex:none;color:#fff;font-weight:600;font-size:13.5px}
 .aum{height:10px;margin-top:2px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.aum i{display:block;height:100%;border-radius:99px;background:var(--lime)}
 .aul{align-items:center}.aub{flex:none;min-height:34px;padding:0 13px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:13.5px;font-weight:600}.aub:disabled{opacity:.6}
+.ger{font-size:14px;font-weight:600;color:var(--muted);margin-top:-2px}
 /* Fragen vor dem Extra-Training */
 .xq{display:grid;gap:10px;margin-top:6px}.xq .xf{font-weight:600;font-size:16px;margin-top:4px}
 .xq .topics{flex-wrap:wrap;gap:6px}.xq .topics button{flex:0 0 auto;max-width:none;min-height:40px;padding:0 14px;font-size:15px}
@@ -375,7 +376,7 @@ function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList
   const isF=k=>!!(s&&s.fin&&s.fin[k]),open=list.filter(x=>!isF(x[0])),fins=list.filter(x=>isF(x[0]));
   if(open.length)h+='<div class="exs">';
   for(const[k,n]of open){const e=EX[k],a=s&&s.log[k]||[],l=last(k),r=rec(k,n),p=ui.pick&&ui.pick.k===k?ui.pick.i:-1;
-    h+='<div class="ex" data-x="'+k+'"><div class="hd"><button class="tick'+(a.length>=n?" go":"")+'" data-a="fin" data-k="'+k+'" aria-label="'+e.n+' abhaken"><i>✓</i></button><span class="name">'+e.n+'</span><span class="goal">'+n+" × "+e.lo+"–"+e.hi+"</span></div>";
+    h+='<div class="ex" data-x="'+k+'"><div class="hd"><button class="tick'+(a.length>=n?" go":"")+'" data-a="fin" data-k="'+k+'" aria-label="'+e.n+' abhaken"><i>✓</i></button><span class="name">'+e.n+'</span><span class="goal">'+n+" × "+e.lo+"–"+e.hi+"</span></div>"+(GER[k]?'<p class="ger">'+GER[k]+"</p>":"");
     if(l)h+='<p class="last">Letztes Mal '+esc(setsTxt(l))+(r.t?". <b>"+esc(r.t)+"</b>":"")+"</p>";
     h+='<div class="ctl"><div class="stp"><button data-a="step" data-k="'+k+'" data-n="'+n+'" data-v="-1" aria-label="Weniger Gewicht">−</button><label class="val"><input id="w-'+k+'" data-k="'+k+'" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Gewicht '+e.n+' in kg" value="'+esc(weight(k,n))+'">kg</label><button data-a="step" data-k="'+k+'" data-n="'+n+'" data-v="1" aria-label="Mehr Gewicht">+</button></div><div class="sets">';
     for(let i=0;i<Math.max(n,a.length);i++)h+='<button class="set'+(a[i]?" on":"")+(p===i?" sel":"")+'" data-a="pick" data-k="'+k+'" data-v="'+Math.min(i,a.length)+'" aria-label="Satz '+(i+1)+(a[i]?": "+(a[i].r===null?"geschafft":a[i].r+" Wiederholungen")+(a[i].w?" mit "+fmt(a[i].w)+" kg":""):" eintragen")+'">'+(a[i]?"<span>"+(a[i].r===null?"✓":a[i].r)+"</span>"+(a[i].w?"<small>"+fmt(a[i].w)+" kg</small>":""):"–")+"</button>";
@@ -692,6 +693,8 @@ function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),a=AUSL[wd],lv='<
   else o+='<p class="aul"><span>Auslastung '+GYM+(AL.busy?" wird geladen …":"")+"</span>"+re+"</p>";
   return o;}
 
+/* Gerätenummern im Studio, so wie Kerim sie genannt hat (24.12.2026). Stehen unter dem Übungsnamen, damit er das Gerät findet. */
+const GER={"bizeps":"Gerät 29 · Curl-Maschine 49 und 50","latzug-breit":"Gerät 39 bis 43","latzug-eng":"Gerät 39 bis 43"};
 /* Extra-Tag (Tag 4): kein fester Plan. Nur am 24.12.2026 gilt noch die feste Liste aus DAYS[4]. Danach fragt die App kurz nach der Lage und den schon trainierten Muskelgruppen und baut daraus den Plan für den Tag; er steht dann in der Trainingseinheit unter x. XPOOL in Reihenfolge des Vorrangs: [Übung, Gruppe, Sätze], höchstens zwei Übungen je Gruppe. */
 const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],XG=[["R","Rücken"],["B","Brust"],["S","Schultern"],["A","Arme"],["L","Beine"],["C","Bauch"]],
  XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["bauch","C",3],["latzug-eng","R",3],["plank","C",3],["schraegbank","B",3],["rudern-kabel","R",3],["beinbeuger","L",2],["beinpresse","L",2]],
