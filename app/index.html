@@ -216,6 +216,17 @@ nav{padding:8px 12px max(24px,env(safe-area-inset-bottom))}
 .tabs button{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:20px;font-weight:600;font-size:11px;color:#fff}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current="page"]{background:var(--lime);color:var(--ink)}
+/* Auslastung des Studios im Sport-Kasten: 24 Balken, die aktuelle Stunde in Limette */
+.aus{display:flex;align-items:flex-end;gap:3px;height:66px;margin-top:4px}
+.aus i{flex:1;min-width:0;border-radius:99px;background:rgba(255,255,255,.3)}
+.aus i.now{background:var(--lime)}
+.aux{display:grid;grid-template-columns:repeat(8,1fr);margin-top:-2px;font-size:11px;line-height:1;opacity:.6;font-variant-numeric:tabular-nums}
+.aul{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35}
+.aul span{opacity:.9}.aul b{color:var(--lime);font-weight:600}
+.aul a{flex:none;color:#fff;font-weight:600;font-size:13.5px}
+/* Fragen vor dem Extra-Training */
+.xq{display:grid;gap:10px;margin-top:6px}.xq .xf{font-weight:600;font-size:16px;margin-top:4px}
+.xq .topics{flex-wrap:wrap;gap:6px}.xq .topics button{flex:0 0 auto;max-width:none;min-height:40px;padding:0 14px;font-size:15px}
 /* Übersicht Alles: Raster mit allen Bereichen */
 .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:calc(100% - 3px)}
 .kach{position:relative;display:grid;gap:4px;align-content:start;min-height:78px;padding:13px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh2);text-align:left}
@@ -249,7 +260,7 @@ const DAYS = {
   3:[["latzug-breit",4],["seitheben",4],["schraegbank",3],["hintere-schulter",3],["beinpresse",2]],
   4:[["seitheben",4],["hintere-schulter",3],["bizeps",3],["bauch",3]]
 };
-const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Tag 4"};
+const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
 const MINI = [["latzug-breit",3],["seitheben",3]];
 const FOOD = [["3 Eier",19],["Dose Hering",22],["Dose Thunfisch",25],["150 g Hähnchen",35],["100 g Linsen, trocken",24],["200 g Tofu",26],["2 Hummusbrote",12],["Shake mit Sojadrink",22]];
 const TABS = ["start","journal","sport","style","geld","notizen","beruf","alles"],SUBS=["coach","planen","links"],SPORT=["training","essen"];
@@ -286,7 +297,7 @@ const clean = {
       if(Array.isArray(v))a=v.filter(x=>x&&typeof x==="object").slice(0,10).map(x=>({w:fin(x.w)?x.w:0,r:fin(x.r)?x.r:null}));
       else if(fin(v))a=Array.from({length:Math.min(10,Math.max(0,Math.round(v)))},()=>({w:o.w&&fin(o.w[k])?o.w[k]:0,r:null}));
       if(a.length)log[k]=a; }
-    const q={day,log,u};if(o.done)q.done=true;if(o.fin&&typeof o.fin==="object")for(const k of Object.keys(o.fin))if(EX[k]&&o.fin[k]===true)(q.fin||(q.fin={}))[k]=true;return q;
+    const q={day,log,u};if(o.done)q.done=true;if(Array.isArray(o.x)){const x=o.x.filter(p=>Array.isArray(p)&&EX[p[0]]&&fin(p[1])&&p[1]>=1&&p[1]<=6).slice(0,6).map(p=>[p[0],Math.round(p[1])]);if(x.length)q.x=x;}if(o.fin&&typeof o.fin==="object")for(const k of Object.keys(o.fin))if(EX[k]&&o.fin[k]===true)(q.fin||(q.fin={}))[k]=true;return q;
   },
   days(o){
     if(!o||typeof o!=="object")return null;
@@ -330,7 +341,7 @@ function sync(){const p=COLS.reduce((a,n)=>a+dirty[n].size,0)+Object.values(wr).
 const cnt=s=>s&&s.log?Object.values(s.log).reduce((n,a)=>n+a.length,0):0;
 const live=()=>Object.keys(S.sessions).filter(id=>!S.sessions[id].deleted&&cnt(S.sessions[id])).sort();
 const sess=id=>{const s=S.sessions[id];return s&&!s.deleted?s:null;};
-function suggest(t){const s=sess(t);if(s&&(cnt(s)||s.fin))return s.day;if(t==="2026-12-24")return 4;const a=live().filter(id=>id<t&&S.sessions[id].day<4),l=a[a.length-1];if(l)return S.sessions[l].day%3+1;return 1;}
+function suggest(t){const s=sess(t);if(s&&(cnt(s)||s.fin||s.x))return s.day;if(t==="2026-12-24")return 4;const a=live().filter(id=>id<t&&S.sessions[id].day<4),l=a[a.length-1];if(l)return S.sessions[l].day%3+1;return 1;}
 const day=()=>ui.day||suggest(today());
 function last(ex){const t=today(),a=live().filter(id=>id<t&&S.sessions[id].log[ex]);return a.length?S.sessions[a[a.length-1]].log[ex]:null;}
 /* Erst mehr Wiederholungen, dann mehr Gewicht. */
@@ -344,7 +355,7 @@ const setsTxt=a=>{const g=[];for(const x of a){const q=g[g.length-1];if(q&&q.w==
 function weight(k,sets){if(typeof ui.w[k]==="string")return ui.w[k];const s=sess(today()),a=s&&s.log[k];if(a&&a.length)return a[a.length-1].w?fmt(a[a.length-1].w):"";const r=rec(k,sets).w;return r?fmt(r):"";}
 
 function logSet(k,i,r,total){const e=EX[k],t=today(),w=num(weight(k,total));if(w===null||w<=0){ui.note={k,bad:true,t:"Stell zuerst das Gewicht ein."};render();return;}
-  let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};
+  let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};else if(!cnt(s)&&!s.fin&&!s.x)s.day=day();
   const a=s.log[k]||(s.log[k]=[]),neu=i>=a.length;if(neu)a.push({w,r});else a[i]={w:a[i].w,r};
   ui.pick=null;delete ui.w[k];
   ui.note={k,t:r>e.hi+2?"Zu leicht. Nimm beim nächsten Satz etwas mehr.":r<e.lo?"Etwas schwer. Geh beim nächsten Satz runter.":"Passt genau. Bleib dabei."};
@@ -353,10 +364,12 @@ function logSet(k,i,r,total){const e=EX[k],t=today(),w=num(weight(k,total));if(w
 function dropSet(k,i){const t=today(),s=sess(t);if(!s||!s.log[k])return;s.log[k].splice(i,1);if(!s.log[k].length)delete s.log[k];ui.pick=null;ui.note=null;touch("sessions",t);render();}
 const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
-function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:DAYS[d];
-  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+(x===4?" 😏":"")+"</button>").join("")+"</div>";
+function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList(d,s,t);
+  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"</button>").join("")+"</div>";
   if(s&&s.done)h+='<p class="rub" role="status">✓ Heutiges Training erledigt</p>';
 
+  if(!list)return h+xAsk(t)+"</section>";
+  if(d===4&&t!==XFIX&&s&&s.x&&!cnt(s))h+='<button class="link" data-a="xredo">Extra-Plan neu erstellen</button>';
   const isF=k=>!!(s&&s.fin&&s.fin[k]),open=list.filter(x=>!isF(x[0])),fins=list.filter(x=>isF(x[0]));
   if(open.length)h+='<div class="exs">';
   for(const[k,n]of open){const e=EX[k],a=s&&s.log[k]||[],l=last(k),r=rec(k,n),p=ui.pick&&ui.pick.k===k?ui.pick.i:-1;
@@ -659,8 +672,24 @@ function vPlanen(){const p=ui.pid&&S.projekte[ui.pid]&&!S.projekte[ui.pid].delet
   o+=ui.padd?'<div class="form"><label>Wie heißt das Projekt?<input class="sel" id="p-name" maxlength="120" autocomplete="off" placeholder="z. B. Führerschein machen"></label><label>Bereich<select class="sel" id="p-area">'+AREAS.map(a=>"<option"+(a==="Projekt"?" selected":"")+">"+a+"</option>").join("")+'</select></label><div class="two"><button class="btn fill" data-a="paddok">Anlegen</button><button class="btn" data-a="paddno">Abbrechen</button></div></div>':'<button class="btn block" data-a="padd"'+(lp?"":" disabled")+">Neues Projekt</button>";
   return o+"</section>";}
 
+/* Übliche Auslastung im Studio je Stunde (0 bis 23 Uhr), im Verhältnis zur vollsten Stunde des Tages = 100. Aus einem Bildschirmfoto der Studio-App vom 24.12.2026 ausgemessen, kein Live-Wert. Schlüssel: Wochentag wie bei getDay(), 0 = Sonntag. Den Live-Wert zeigt die verlinkte Seite des App-Anbieters. */
+const GYM="Köln-Buchheim",GYMLIVE="https://api.myfitapp.de/metric/display/160174",AUSL={4:[11,5,5,3,5,9,12,17,24,34,31,35,40,41,41,47,60,84,94,100,81,58,38,24]},WTAG=["sonntags","montags","dienstags","mittwochs","donnerstags","freitags","samstags"],WTAGN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const auslTxt=v=>v>=75?"voll":v>=45?"mittel voll":"ruhig";
+function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),a=AUSL[wd],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>';
+  if(!a)return'<p class="aul"><span>Auslastung '+GYM+": Für "+WTAGN[wd]+" fehlen noch die üblichen Zeiten.</span>"+lv+"</p>";
+  const pk=a.indexOf(Math.max(...a));
+  return'<div class="aus" role="img" aria-label="Übliche Auslastung '+WTAG[wd]+" in "+GYM+": am vollsten um "+pk+" Uhr, jetzt um "+h+" Uhr meist "+auslTxt(a[h])+'">'+a.map((v,i)=>"<i"+(i===h?' class="now"':"")+' style="height:'+Math.max(6,v)+'%"></i>').join("")+'</div><div class="aux" aria-hidden="true">'+[0,3,6,9,12,15,18,21].map(x=>"<span>"+x+"</span>").join("")+'</div><p class="aul"><span>'+GYM+" · "+WTAG[wd]+" um "+h+" Uhr meist <b>"+auslTxt(a[h])+"</b></span>"+lv+"</p>";}
+/* Extra-Tag (Tag 4): kein fester Plan. Nur am 24.12.2026 gilt noch die feste Liste aus DAYS[4]. Danach fragt die App kurz nach der Lage und den schon trainierten Muskelgruppen und baut daraus den Plan für den Tag; er steht dann in der Trainingseinheit unter x. XPOOL in Reihenfolge des Vorrangs: [Übung, Gruppe, Sätze], höchstens zwei Übungen je Gruppe. */
+const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],XG=[["R","Rücken"],["B","Brust"],["S","Schultern"],["A","Arme"],["L","Beine"],["C","Bauch"]],
+ XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["bauch","C",3],["latzug-eng","R",3],["plank","C",3],["schraegbank","B",3],["rudern-kabel","R",3],["beinbeuger","L",2],["beinpresse","L",2]],
+ XGRP={"latzug-breit":"R","latzug-eng":"R","rudern":"R","rudern-kabel":"R","facepulls":"S","hintere-schulter":"S","seitheben":"S","schulterdruecken":"S","brustpresse":"B","schraegbank":"B","bizeps":"A","beinpresse":"L","beinbeuger":"L","rdl":"L","bauch":"C","plank":"C"};
+const dayList=(d,s,t)=>d!==4?DAYS[d]:t===XFIX?DAYS[4]:s&&s.x?s.x:null;
+function xPlan(l,done){const n=l==="fit"?4:l==="platt"?2:3,per={},o=[];for(const[k,g,z]of XPOOL){if(done.includes(g)||(per[g]||0)>=2||o.length>=n)continue;per[g]=(per[g]||0)+1;o.push([k,l==="platt"?2:l==="ok"?Math.min(3,z):z]);}return o;}
+const xDone=t=>{const g=[];for(const id of[add(t,-1),t]){const s=sess(id);if(s)for(const k of Object.keys(s.log))if(XGRP[k]&&!g.includes(XGRP[k]))g.push(XGRP[k]);}return g;};
+function xAsk(t){if(ui.xT!==t){ui.xT=t;ui.xl=null;ui.xg=xDone(t);ui.xpre=ui.xg.length>0;ui.xnote="";}
+  return'<div class="xq"><h2 class="h2">Extra-Training</h2><p class="sub">Zwei kurze Fragen, dann steht dein Plan für heute.</p><p class="xf">Wie ist die Lage?</p><div class="topics" role="group" aria-label="Wie ist die Lage?">'+XL.map(x=>'<button data-a="xl" data-v="'+x[0]+'" aria-pressed="'+(ui.xl===x[0])+'">'+x[1]+"</button>").join("")+'</div><p class="xf">Was hast du gestern oder heute schon trainiert?</p><div class="topics" role="group" aria-label="Schon trainiert">'+XG.map(x=>'<button data-a="xg" data-v="'+x[0]+'" aria-pressed="'+ui.xg.includes(x[0])+'">'+x[1]+"</button>").join("")+"</div>"+(ui.xpre?'<p class="sub">Vorausgewählt ist, was in der App eingetragen ist. Tipp an, was fehlt.</p>':'<p class="sub">Nichts antippen heißt: nichts trainiert.</p>')+(ui.xnote?'<p class="note" role="status">'+ui.xnote+"</p>":"")+'<button class="btn fill block" data-a="xgo"'+(ui.xl?"":" disabled")+">Plan erstellen</button></div>";}
 function vSport(){const t=today(),m=mon(t),n=Math.min(3,live().filter(id=>id>=m&&id<=add(m,6)).length),tx=n+" von 3 Trainings diese Woche";if(ui.sport!=="essen")ui.sport="training";
-  return'<div class="seg" role="group" aria-label="Bereich">'+[["training","Training"],["essen","Essen"]].map(x=>'<button data-a="sport" data-v="'+x[0]+'" aria-pressed="'+(ui.sport===x[0])+'">'+x[1]+'</button>').join("")+'</div><section class="hi hero fit">'+(ui.swo?swBig():'<div class="fr"><h1 class="st">Sport · diese Woche</h1><b class="wk" aria-hidden="true">'+n+'<small>/3</small></b></div><div class="blocks" role="img" aria-label="'+tx+'">'+[0,1,2].map(i=>"<i"+(i<n?' class="on"':"")+"></i>").join("")+'</div><button class="swb" data-a="swopen">'+ic("clock")+"<span>"+(SW.t?"Stoppuhr läuft":swMs()?"Stoppuhr · "+swTxt():"Stoppuhr")+"</span></button>")+"</section>"+(ui.sport==="essen"?vEssen():vTraining());}
+  return'<div class="seg" role="group" aria-label="Bereich">'+[["training","Training"],["essen","Essen"]].map(x=>'<button data-a="sport" data-v="'+x[0]+'" aria-pressed="'+(ui.sport===x[0])+'">'+x[1]+'</button>').join("")+'</div><section class="hi hero fit">'+(ui.swo?swBig():'<div class="fr"><h1 class="st">Sport · diese Woche</h1><b class="wk" role="img" aria-label="'+tx+'">'+n+"<small>/3</small></b></div>"+ausl()+'<button class="swb" data-a="swopen">'+ic("clock")+"<span>"+(SW.t?"Stoppuhr läuft":swMs()?"Stoppuhr · "+swTxt():"Stoppuhr")+"</span></button>")+"</section>"+(ui.sport==="essen"?vEssen():vTraining());}
 
 /* Pflege und Styling: feste Tipps (eigene Texte, Herkunft der Idee als Etikett), dazu Neuheiten aus dem Web auf Knopfdruck und die eigene Routine. */
 /* Pflege und Styling: nur Tipps, die eine echte Quelle belegt (im Web geprüft am 24.12.2026). Text in eigenen Worten, Quelle zum Antippen. [Kategorie, Titel, Text, Icon, Quelle, Land der Quelle, Link] */
@@ -999,6 +1028,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="chatdel"){ui.del="chat";render();down();}
   else if(a==="chatyes"){for(const x of msgs()){S.chat[x.id]={deleted:true,u:0};touch("chat",x.id);}ui.del=null;bErr="";render();}
   else if(a==="sub"){if(!v&&ui.from==="alles"){ui.tab="alles";ui.sub=null;}else{ui.tab="start";ui.sub=SUBS.includes(v)?v:null;}ui.from=null;ui.add=false;ui.padd=false;ui.del=null;render();$("#main").scrollTop=ui.sub==="coach"?1e9:0;}
+  else if(a==="xl"){ui.xl=XL.some(x=>x[0]===v)?v:null;ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="xg"){if(!XG.some(x=>x[0]===v))return;const g=ui.xg||(ui.xg=[]),i=g.indexOf(v);if(i>=0)g.splice(i,1);else g.push(v);ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="xgo"){if(!ui.xl)return;const t=today(),p=xPlan(ui.xl,ui.xg||[]);if(!p.length){ui.xnote="Du hast schon alles trainiert. Heute ist eine Pause die bessere Wahl.";render();return;}let s=sess(t);if(!s)s=S.sessions[t]={day:4,log:{},u:0};s.day=4;s.x=p;ui.day=4;ui.mini=false;ui.pick=null;ui.xnote="";touch("sessions",t);render();$("#main").scrollTop=0;}
+  else if(a==="xredo"){const t=today(),s=sess(t);if(s&&!cnt(s)){delete s.x;delete s.fin;delete s.done;touch("sessions",t);}ui.xT=null;render();}
   else if(a==="baredit"){ui.edit=!ui.edit;ui.bnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="barreset"){BAR=BAR0.slice();barSave();ui.bnote="";render();}
   else if(a==="pin"){const i=BAR.indexOf(v);ui.bnote="";if(i>=0)BAR.splice(i,1);else if(BERID.includes(v)){if(BAR.length<4)BAR.push(v);else ui.bnote="Unten ist Platz für vier. Nimm erst eins raus.";}barSave();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
@@ -1056,8 +1089,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="reps")logSet(k,Number(b.dataset.i),Number(v),Number(b.dataset.n));
   else if(a==="drop")dropSet(k,Number(b.dataset.i));
   else if(a==="step"){const inp=$("#w-"+k),x=Math.max(0,(num(inp.value)||0)+Number(v)*EX[k].st);inp.value=ui.w[k]=x?fmt(x):"";}
-  else if(a==="fin"){const t=today();let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};const f=s.fin||(s.fin={});
-    if(f[k]){delete f[k];delete s.done;if(!Object.keys(f).length)delete s.fin;}else{f[k]=true;if(cnt(s)&&(ui.mini?MINI:DAYS[day()]).every(x=>f[x[0]])){s.done=true;ui.rest=null;}}
+  else if(a==="fin"){const t=today();let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};else if(!cnt(s)&&!s.fin&&!s.x)s.day=day();const f=s.fin||(s.fin={});
+    if(f[k]){delete f[k];delete s.done;if(!Object.keys(f).length)delete s.fin;}else{f[k]=true;if(cnt(s)&&(ui.mini?MINI:dayList(day(),s,t)||DAYS[4]).every(x=>f[x[0]])){s.done=true;ui.rest=null;}}
     ui.pick=null;ui.note=null;touch("sessions",t);const pos={};view.querySelectorAll("[data-x]").forEach(x=>pos[x.dataset.x]=x.getBoundingClientRect().top);render();slide(pos);}
   else if(a==="done"){const s=sess(today());if(!cnt(s)){ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();}else{s.done=true;ui.rest=null;ui.pick=null;ui.note=null;touch("sessions",today());render();$("#main").scrollTop=0;}}
   else if(a==="undone"){const s=sess(today());if(s){delete s.done;touch("sessions",today());render();}}
