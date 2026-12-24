@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f4f4ef">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
-<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Stoppuhr; Care mit Tipps zu Pflege und Styling samt Quellen; Mental mit Gedanken und Journal; Notizen; Wissen mit Fakten; Coach als KI-Begleiter; Projekte; Beruf zur Berufsorientierung; Links. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
+<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Care mit Tipps zu Pflege und Styling samt Quellen; Mental mit Gedanken und Journal; Notizen; Wissen mit Fakten; Coach als KI-Begleiter; Projekte; Beruf zur Berufsorientierung; Links. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -180,17 +180,16 @@ section.fact{gap:6px;padding:14px 16px;background:var(--lime)}.fact .srcl{color:
 /* Quellen-Link wie die Quelle bei den Nachrichten: klein, grau, ohne Unterstreichung. Die ganze Zeile ist der Link. */
 .srcl{align-self:flex-start;justify-self:start;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}a.tipr{color:inherit;text-decoration:none}
 .rub.lm{padding:1px 8px;border-radius:6px;background:var(--lime)}
-/* Stoppuhr im schwarzen Sport-Kasten: ein Knopf öffnet sie, dann läuft die Zeit groß über den ganzen Kasten. */
 .fit .fr{align-items:center}.hero h1.st{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.02em}
 .wk{font-family:var(--display);font-weight:800;font-style:italic;font-size:26px;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}.wk small{font-size:.62em;opacity:.75}
 .fit .blocks{padding:0 4px}.fit .blocks i{height:18px}
-.swb{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:6px;padding:0 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:15px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.swb .ic{display:block;width:18px;height:18px}
+
 /* Gedanke im schwarzen Kasten auf Start */
 .zen{gap:5px}.zt{font-family:var(--display);font-weight:800;font-size:clamp(24px,6.8vw,29px);line-height:1.08;letter-spacing:-.03em}.zx{font-size:15.5px;line-height:1.45;opacity:.9}.zq{font-size:15.5px;line-height:1.4;font-weight:600;color:var(--lime)}
 .znext{align-self:flex-end;min-height:32px;margin:-2px -4px -8px 0;padding:0 4px;font-size:13px;font-weight:600;color:#fff;opacity:.75}
-.swbig{font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(46px,15.5vw,72px);line-height:1;letter-spacing:-.03em;color:var(--lime);font-variant-numeric:tabular-nums}
-.swc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.swc button{min-height:40px;padding:0 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:14px;font-weight:600}
-.swc button[data-a="swgo"]{border-color:var(--lime);background:var(--lime);color:var(--ink)}.swc button:disabled{opacity:.4}
+
+
+
 /* Etiketten der Kategorien bleiben einfarbig in Limette, wie alle anderen Etiketten. */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats.two2{grid-template-columns:1fr 1fr}
 .stat{display:grid;gap:2px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:16px;background:var(--tint)}
@@ -680,11 +679,11 @@ const GYM="Köln-Buchheim",GYMLIVE="https://api.myfitapp.de/metric/display/16017
 const auslTxt=v=>v>=75?"voll":v>=45?"mittel voll":"ruhig";
 /* Live-Auslastung: der Wert steht auf der Anzeige-Seite des App-Anbieters (GYMLIVE). Die App liest ihn beim Öffnen von Sport (höchstens alle 5 Minuten) und auf „Aktualisieren“. Klappt der Abruf nicht, bleibt der Link zur Anzeige-Seite. */
 const AL={v:null,n:null,max:null,at:0,busy:false,ok:null};
-async function auslLive(force){if(AL.busy||(!force&&AL.at&&Date.now()-AL.at<3e5)||typeof fetch!=="function")return;AL.busy=true;if(force&&ui.tab==="sport"&&!ui.swo){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}
+async function auslLive(force){if(AL.busy||(!force&&AL.at&&Date.now()-AL.at<3e5)||typeof fetch!=="function")return;AL.busy=true;if(force&&ui.tab==="sport"){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}
   try{const r=await fetch(GYMLIVE,{cache:"no-store"}),h=r.ok?await r.text():"",pick=re=>{const m=re.exec(h);return m?Number(m[1]):null;};let v=pick(/data-display-percentage="(\d{1,3})"/);if(v===null)v=pick(/data-percentage="(\d{1,3})"/);if(v===null)v=pick(/>\s*(\d{1,3})\s*(?:<[^>]*>\s*){0,3}%/);
     if(v!==null&&v>=0&&v<=100){AL.v=v;AL.n=pick(/data-display-val="(\d+)"/);AL.max=pick(/data-max="(\d+)"/);AL.ok=true;}else AL.ok=false;
   }catch(e){AL.ok=false;}
-  AL.at=Date.now();AL.busy=false;if(ui.tab==="sport"&&!ui.swo){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&view.contains(ae))){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}}}
+  AL.at=Date.now();AL.busy=false;if(ui.tab==="sport"){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&view.contains(ae))){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}}}
 function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),a=AUSL[wd],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>',re='<button class="aub" data-a="auslre"'+(AL.busy?" disabled":"")+">"+(AL.busy?"Lädt …":"Aktualisieren")+"</button>";
   let o="";
   if(a){const pk=a.indexOf(Math.max(...a));o+='<div class="aus" role="img" aria-label="Übliche Auslastung '+WTAG[wd]+" in "+GYM+": am vollsten um "+pk+" Uhr, jetzt um "+h+" Uhr meist "+auslTxt(a[h])+'">'+a.map((v,i)=>"<i"+(i===h?' class="now"':"")+' style="height:'+Math.max(6,v)+'%"></i>').join("")+'</div><div class="aux" aria-hidden="true">'+[0,3,6,9,12,15,18,21].map(x=>"<span>"+x+"</span>").join("")+"</div>";}
@@ -704,8 +703,9 @@ function xPlan(l,done){const n=l==="fit"?4:l==="platt"?2:3,per={},o=[];for(const
 const xDone=t=>{const g=[];for(const id of[add(t,-1),t]){const s=sess(id);if(s)for(const k of Object.keys(s.log))if(XGRP[k]&&!g.includes(XGRP[k]))g.push(XGRP[k]);}return g;};
 function xAsk(t){if(ui.xT!==t){ui.xT=t;ui.xl=null;ui.xg=xDone(t);ui.xpre=ui.xg.length>0;ui.xnote="";}
   return'<div class="xq"><h2 class="h2">Extra-Training</h2><p class="sub">Zwei kurze Fragen, dann steht dein Plan für heute.</p><p class="xf">Wie ist die Lage?</p><div class="topics" role="group" aria-label="Wie ist die Lage?">'+XL.map(x=>'<button data-a="xl" data-v="'+x[0]+'" aria-pressed="'+(ui.xl===x[0])+'">'+x[1]+"</button>").join("")+'</div><p class="xf">Was hast du gestern oder heute schon trainiert?</p><div class="topics" role="group" aria-label="Schon trainiert">'+XG.map(x=>'<button data-a="xg" data-v="'+x[0]+'" aria-pressed="'+ui.xg.includes(x[0])+'">'+x[1]+"</button>").join("")+"</div>"+(ui.xpre?'<p class="sub">Vorausgewählt ist, was in der App eingetragen ist. Tipp an, was fehlt.</p>':'<p class="sub">Nichts antippen heißt: nichts trainiert.</p>')+(ui.xnote?'<p class="note" role="status">'+ui.xnote+"</p>":"")+'<button class="btn fill block" data-a="xgo"'+(ui.xl?"":" disabled")+">Plan erstellen</button></div>";}
+try{localStorage.removeItem("plc-stoppuhr");}catch(e){}
 function vSport(){const t=today(),m=mon(t),n=Math.min(3,live().filter(id=>id>=m&&id<=add(m,6)).length),tx=n+" von 3 Trainings diese Woche";if(ui.sport!=="essen")ui.sport="training";
-  return'<div class="seg" role="group" aria-label="Bereich">'+[["training","Training"],["essen","Essen"]].map(x=>'<button data-a="sport" data-v="'+x[0]+'" aria-pressed="'+(ui.sport===x[0])+'">'+x[1]+'</button>').join("")+'</div><section class="hi hero fit">'+(ui.swo?swBig():'<div class="fr"><h1 class="st">Sport · diese Woche</h1><b class="wk" role="img" aria-label="'+tx+'">'+n+"<small>/3</small></b></div>"+ausl()+'<button class="swb" data-a="swopen">'+ic("clock")+"<span>"+(SW.t?"Stoppuhr läuft":swMs()?"Stoppuhr · "+swTxt():"Stoppuhr")+"</span></button>")+"</section>"+(ui.sport==="essen"?vEssen():vTraining());}
+  return'<div class="seg" role="group" aria-label="Bereich">'+[["training","Training"],["essen","Essen"]].map(x=>'<button data-a="sport" data-v="'+x[0]+'" aria-pressed="'+(ui.sport===x[0])+'">'+x[1]+'</button>').join("")+'</div><section class="hi hero fit">'+'<div class="fr"><h1 class="st">Sport · diese Woche</h1><b class="wk" role="img" aria-label="'+tx+'">'+n+"<small>/3</small></b></div>"+ausl()+"</section>"+(ui.sport==="essen"?vEssen():vTraining());}
 
 /* Pflege und Styling: feste Tipps (eigene Texte, Herkunft der Idee als Etikett), dazu Neuheiten aus dem Web auf Knopfdruck und die eigene Routine. */
 /* Pflege und Styling: nur Tipps, die eine echte Quelle belegt (im Web geprüft am 24.12.2026). Text in eigenen Worten, Quelle zum Antippen. [Kategorie, Titel, Text, Icon, Quelle, Land der Quelle, Link] */
@@ -765,13 +765,6 @@ const THEMEN=[["","Alle","all"],["pflege","Pflege","drop"],["styling","Styling",
 const TL=k=>(THEMEN.find(x=>x[0]===k)||[])[1]||"";
 const tiles=(a,L,cur)=>'<div class="topics" role="group" aria-label="Kategorie">'+L.map(x=>'<button data-a="'+a+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+ic(x[2])+x[1]+"</button>").join("")+"</div>";
 const wrow=(k,l,land,icn,ti,tx,url,sl)=>(url?'<a class="tipr" href="'+url+'" target="_blank" rel="noopener">':'<div class="tipr">')+'<span class="tagrow"><i class="rub k-'+k+'">'+ic(icn)+l+"</i>"+(land?'<span class="meta">'+land+"</span>":"")+"</span><b>"+ti+"</b><p>"+tx+"</p>"+(url?'<span class="srcl">'+sl+" ↗</span></a>":"</div>");
-/* Stoppuhr im Training: rechnet mit Zeitstempeln, läuft also weiter, wenn die App kurz weg war. Nur eine Bequemlichkeit, deshalb im Gerätespeicher. */
-const SW=(()=>{try{const o=JSON.parse(localStorage.getItem("plc-stoppuhr")||"null");if(o&&Number.isFinite(o.a)&&o.a>=0&&(o.t===null||(Number.isFinite(o.t)&&Date.now()-o.t<864e5&&o.t<=Date.now())))return{a:o.a,t:o.t};}catch(e){}return{a:0,t:null};})();
-ui.swo=!!SW.t;
-const swMs=()=>SW.a+(SW.t?Date.now()-SW.t:0),swTxt=()=>{const m=swMs(),s=Math.floor(m/1000);return Math.floor(s/60)+":"+pad(s%60)+","+String(Math.floor(m%1000/10)).padStart(2,"0");},swSave=()=>{try{localStorage.setItem("plc-stoppuhr",JSON.stringify(SW));}catch(e){}};
-let swOn=false;const swLoop=()=>{const e=$("#swt");if(!SW.t||!e){swOn=false;return;}const x=swTxt();if(e.textContent!==x)e.textContent=x;requestAnimationFrame(swLoop);};
-const swTick=()=>{const e=$("#swt");if(!e)return;const x=swTxt();if(e.textContent!==x)e.textContent=x;if(SW.t&&!swOn){swOn=true;requestAnimationFrame(swLoop);}};
-const swBig=()=>'<h1 class="st">Stoppuhr</h1><b class="swbig" id="swt" role="timer">'+swTxt()+'</b><div class="swc"><button data-a="swgo" aria-pressed="'+!!SW.t+'">'+(SW.t?"Stopp":"Start")+'</button><button data-a="swnull"'+(SW.t||swMs()?"":" disabled")+'>Null</button><button data-a="swclose">Zurück</button></div>';
 const NKAT=[["Lokal","Lokal","pin"],["Politik","Politik","landmark"],["Finanzen","Finanzen","chart"],["Klatsch","Klatsch","bubble"]];
 /* Geld: allgemeines Wissen, keine eigenen Finanzen. [Kategorie, Titel, Text, Icon] */
 const GKAT=[["","Alle","all"],["fakten","Fakten","bulb"],["begriffe","Begriffe","book"],["sparen","Sparen","coins"]];
@@ -942,7 +935,7 @@ function vGeld(){const k=Math.floor(dt(today()).getTime()/864e5),n=WALL.length;
 
 /* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. coach, planen und links sind Unterseiten von Start. */
 const BER=[["start","Start","Dein Tag auf einen Blick","<path d=\"M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z\"/>"],
-["sport","Sport","Training, Essen, Stoppuhr","<path d=\"M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5\"/>"],
+["sport","Sport","Training, Essen, Auslastung","<path d=\"M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5\"/>"],
 ["style","Care","Pflege und Styling","<path d=\"M12 3.5c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5 4.6-.7 7.8-3.9 8.5-8.5z\"/>"],
 ["journal","Mental","Gedanken und Journal","<path d=\"M17.2 5.3A8.5 8.5 0 1 0 20.3 10.1\"/>"],
 ["notizen","Notizen","Ideen, Listen, To-dos","<path d=\"M6 3.5h9l3.5 3.5v13.5H6z\"/><path d=\"M9 11h6M9 14.5h6M9 18h3.5\"/>"],
@@ -1072,10 +1065,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="tf"){ui.tf=v;ui.tall=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="tall"){ui.tall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="spnext"){ui.sp=(ui.sp||0)+1;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
-  else if(a==="swopen"){ui.swo=true;if(!SW.t&&!swMs()){SW.t=Date.now();swSave();}const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
-  else if(a==="swclose"){ui.swo=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
-  else if(a==="swgo"){if(SW.t){SW.a=swMs();SW.t=null;}else SW.t=Date.now();swSave();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
-  else if(a==="swnull"){SW.a=0;SW.t=null;swSave();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="nf"){ui.nf=v;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="wf"){ui.wf=v;ui.wall=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="wall"){ui.wall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
@@ -1151,7 +1140,7 @@ view.addEventListener("paste",e=>{const ed=e.target.closest&&e.target.closest("#
 view.addEventListener("change",e=>{if(e.target.id==="chart"&&EX[e.target.value]){ui.chart=e.target.value;render();}});
 view.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(pend)render(true);},60);});
 function start(h){loadL();if(h&&typeof h==="object"){merge(h);const u=h.ui;if(u&&typeof u.msg==="string")$("#msg").value=u.msg;if(u&&typeof u==="object"){if(TABS.includes(u.tab))ui.tab=u.tab;if(SUBS.includes(u.sub))ui.sub=u.sub;if(SPORT.includes(u.sport))ui.sport=u.sport;if(typeof u.nid==="string")ui.nid=u.nid;if(typeof u.pid==="string")ui.pid=u.pid;if(DAYS[u.day])ui.day=u.day;ui.mini=!!u.mini;if(EX[u.chart])ui.chart=u.chart;if(typeof u.kg==="string")ui.kg=u.kg;if(u.w&&typeof u.w==="object")for(const k of Object.keys(u.w))if(EX[k]&&typeof u.w[k]==="string")ui.w[k]=u.w[k];if(u.rest&&fin(u.rest.end))ui.rest={end:u.rest.end,b:!!u.rest.b};}}
-  render();init();initS();initM();setInterval(()=>{rest();swTick();if(shown!==today()){const ae=document.activeElement;if(!(ae&&(/INPUT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))){watch();ui.day=null;ui.mini=false;ui.pick=null;ui.w={};render();}}},250);}
+  render();init();initS();initM();setInterval(()=>{rest();if(shown!==today()){const ae=document.activeElement;if(!(ae&&(/INPUT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))){watch();ui.day=null;ui.mini=false;ui.pick=null;ui.w={};render();}}},250);}
 const hot=window.claude&&window.claude.hot;
 try{if(hot&&hot.snapshot)hot.snapshot(()=>({...S,ui:{msg:$("#msg").value,tab:ui.tab,sub:ui.sub,jseg:ui.jseg,sport:ui.sport,nid:ui.nid,pid:ui.pid,day:ui.day,mini:ui.mini,chart:ui.chart,kg:ui.kg,w:ui.w,rest:ui.rest}}));}catch(e){}
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
