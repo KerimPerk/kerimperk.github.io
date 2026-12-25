@@ -243,6 +243,12 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .fk .ic{margin-top:.1em}.fk b{flex:1;min-width:0;font-weight:600}
 .fk .fz{flex:none;width:1.1em;text-align:center;font-style:normal;font-weight:700;color:var(--muted)}
 .fm{display:grid;gap:7px;padding:0 0 15px calc(1.15em + 9px)}.fm p{font-size:15px;line-height:1.45}
+.zen .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zs{display:flex;align-items:center;min-height:4.56em;font-family:var(--display);font-weight:800;font-size:clamp(23px,6.6vw,28px);line-height:1.14;letter-spacing:-.03em}
+.zen .bnav{margin-top:4px}.zpn{display:flex;align-items:center;gap:16px}.znext:disabled{opacity:.3;cursor:default}
+.zf .eyebrow,.zf .zs{animation:zf .45s ease both}@keyframes zf{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zf .eyebrow,.zf .zs{animation:none}}
+.facts>*{align-content:start}.facts p.fau{gap:4px;margin-top:1px;font-size:13px}.facts p.fau b{font:inherit;font-weight:700;letter-spacing:0;color:var(--ink)}.facts p[hidden]{display:none}
 .aun{font-size:12.5px;line-height:1.3;opacity:.72}
 .auk{display:flex;align-items:center;gap:10px}
 .aup{flex:none;display:grid;place-items:center;min-width:60px;height:42px;padding:0 9px;border-radius:12px;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -531,7 +537,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798210078";
+const APPV="1798210609";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -594,66 +600,76 @@ const DAYL={"12-24":"Heiligabend. Heute darf es ruhig sein.","12-25":"Erster Wei
 const WDL=["Sonntag. Plan kurz die Woche, dann mach Pause.","Montag. Neue Woche, fang mit dem Kleinsten an.","Dienstag. Heute zählt Dranbleiben.","Mittwoch. Halbzeit, du bist mittendrin.","Donnerstag. Ein Schritt heute spart dir zwei am Freitag.","Freitag. Mach die Woche sauber zu.","Samstag. Zeit für das, wofür sonst keine Zeit ist."];
 const dayLine=t=>DAYL[t.slice(5)]||WDL[dt(t).getDay()];
 const spruchNow=(f,k,h)=>{const b=Math.floor(h/4)%3;return b===0&&f&&f.v>=3&&f.g?f.g:SPRUCH[(k*3+b)%SPRUCH.length];};
-/* Schwarzer Kasten auf Start (im Journal seit 25.12.2026 nicht mehr): Gedanken aus Japan, dem Zen und dem Buddhismus (ZEN) und aus der Philosophie von Stoa, Griechenland, China, Kant und Nietzsche (PHI), abwechselnd gemischt, in eigenen Worten erklärt, mit einer Frage für den Tag. Wechselt viermal am Tag, per Knopf auch sofort. [Herkunft, Schrift, Begriff, Erklärung, Frage] */
-const ZEN=[["Japan","改善","Kaizen","Ständige Verbesserung in kleinen Schritten. Nicht der große Sprung zählt, sondern dass es jeden Tag ein Stück besser wird.","Was ist heute dein einer kleiner Schritt?"],
-["Buddhismus","","Der zweite Pfeil","Der erste Pfeil ist der Schmerz, den das Leben schickt. Den zweiten schießen wir selbst: das Grübeln und Ärgern darüber.","Welchen zweiten Pfeil lässt du heute stecken?"],
-["Japan","七転び八起き","Nana korobi ya oki","Sieben Mal hinfallen, acht Mal aufstehen. Ein altes Sprichwort: Es zählt nicht, wie oft du fällst.","Wo stehst du gerade wieder auf?"],
-["Japan","初心","Shoshin","Anfängergeist aus dem Zen: an etwas herangehen, als sähe man es zum ersten Mal, offen und ohne fertige Meinung.","Was würdest du lernen, wenn du nichts beweisen müsstest?"],
-["Zen","","Holz hacken, Wasser tragen","Vor der Erleuchtung: Holz hacken, Wasser tragen. Nach der Erleuchtung: Holz hacken, Wasser tragen.","Die Arbeit bleibt dieselbe. Du nicht."],
-["Japan","金継ぎ","Kintsugi","Zerbrochene Keramik wird mit Gold geflickt. Die Bruchstellen werden nicht versteckt, sie machen das Stück wertvoller.","Welcher Umweg in deinem Leben gehört heute zu deiner Stärke?"],
-["Japan","桜梅桃李","Oubaitori","Vier Obstbäume, und jeder blüht zu seiner Zeit und auf seine Art. Vergleichen bringt keinem etwas.","Dein Fachabi kommt zu deiner Zeit. Das ist nicht zu spät."],
-["Buddhismus","","Anicca","Alles verändert sich. Gute Phasen gehen vorbei, schlechte auch.","Was dich heute stresst, ist in einem Jahr eine Geschichte."],
-["Japan","無心","Mushin","Geist ohne Gedanken: Der Kopf ist still, und der Körper weiß, was zu tun ist. Kampfkünstler üben das ein Leben lang.","Bei welcher Sache vergisst du die Zeit?"],
-["Japan","一期一会","Ichi-go ichi-e","Ein Mal, eine Begegnung. Jeder Moment mit einem Menschen kommt genau so nie wieder.","Wem schenkst du heute deine volle Aufmerksamkeit?"],
-["Buddhismus","","Der mittlere Weg","Weder sich quälen noch sich gehen lassen. Die Saite einer Laute klingt nur, wenn sie nicht zu straff und nicht zu locker ist.","Wo ziehst du gerade zu fest an, wo zu wenig?"],
-["Japan","生き甲斐","Ikigai","Das, wofür es sich lohnt, morgens aufzustehen. Oft ist es nichts Großes, sondern etwas ganz Alltägliches.","Wofür bist du heute gern aufgestanden?"],
-["Japan","侘寂","Wabi-Sabi","Schönheit im Unperfekten und Vergänglichen. Etwas darf Macken haben und unfertig sein.","Was darf heute gut genug sein?"],
-["Buddhismus","","Mudita","Mitfreude: sich über das Glück anderer freuen. Das Gegenmittel gegen Neid und Vergleichen.","Wem gönnst du heute seinen Erfolg?"],
-["Japan","我慢","Gaman","Schweres mit Geduld und Würde aushalten. Nicht jammern, nicht aufgeben, weitermachen.","Was hältst du gerade aus, das dich später stolz macht?"],
-["Japan","間","Ma","Der Zwischenraum: die Pause zwischen zwei Tönen, die Stille zwischen zwei Sätzen. Ohne sie gäbe es keine Musik.","Wo lässt du heute bewusst Luft?"],
-["Buddhismus","","Das Floß","Eine Lehre ist wie ein Floß: gut, um den Fluss zu überqueren. Am anderen Ufer trägt man es nicht auf dem Rücken weiter.","Welche alte Regel brauchst du nicht mehr?"],
-["Japan","守破離","Shu-Ha-Ri","Drei Stufen des Lernens: erst die Regeln befolgen, dann sie brechen, dann den eigenen Weg gehen.","Auf welcher Stufe bist du beim Training, auf welcher bei deinen Projekten?"],
-["Japan","残心","Zanshin","Der wache Geist nach der Handlung. Der Bogenschütze bleibt aufmerksam, auch wenn der Pfeil schon fliegt.","Bring heute eine Sache sauber zu Ende."],
-["Zen","","Kōan","Zwei Hände klatschen. Wie klingt eine Hand? Eine Frage ohne Lösung, die den Kopf aus dem Gewohnten holt.","Nicht jede Frage braucht heute eine Antwort."],
-["Japan","仕方がない","Shikata ga nai","Es lässt sich nicht ändern. Das ist kein Aufgeben, sondern Kraft sparen für das, was man ändern kann.","Was kannst du heute loslassen?"],
-["Japan","頑張る","Ganbaru","Dranbleiben und sein Bestes geben, auch wenn es zäh wird. In Japan ruft man sich das zu: Ganbatte!","Ganbatte, Kerim."],
-["Buddhismus","","Metta","Wohlwollen, auch dir selbst gegenüber. Die Übung beginnt mit dem Satz: Möge es mir gut gehen.","Sprich heute mit dir wie mit einem guten Freund."],
-["Japan","物の哀れ","Mono no aware","Das leise Ziehen, wenn etwas Schönes vergeht, wie die Kirschblüte. Weil es endet, ist es kostbar.","Was ganz Alltägliches wirst du später vermissen?"],
-["Japan","作務","Samu","Arbeit als Übung. Im Zen-Kloster ist Fegen, Kochen und Spülen genauso Meditation wie das Sitzen.","Mach heute eine einfache Arbeit ganz bewusst."],
-["Buddhismus","","Sati","Achtsamkeit heißt wörtlich sich erinnern: daran, wo du gerade bist und was du gerade tust.","Drei Atemzüge. Dann weiter."],
-["Japan","不動心","Fudōshin","Der unbewegte Geist: ruhig bleiben, wenn es um dich herum laut wird.","Was bringt dich heute nicht aus der Ruhe?"],
-["Japan","円相","Ensō","Ein Kreis, mit einem einzigen Pinselstrich gemalt. Er wird nie perfekt, und genau deshalb ist er fertig.","Fang an, bevor du dich bereit fühlst."],
-["Japan","腹八分","Hara hachi bu","Iss, bis du zu acht Teilen satt bist. Eine Regel aus Okinawa: aufhören, bevor es zu viel ist.","Wovon reicht dir heute etwas weniger?"],
-["Zen","","Zazen","Einfach sitzen. Nichts erreichen wollen, nichts wegmachen wollen, nur da sein.","Zwei Minuten ohne Handy zählen schon."],
-["Japan","こだわり","Kodawari","Die Hingabe ans Detail, auch wenn es keiner merkt. Man macht es gut, weil man es selbst so will.","Welches Detail machst du heute richtig gut?"],
-["Buddhismus","","Upekkha","Gleichmut: Lob und Kritik, Gewinn und Verlust kommen und gehen. Du musst nicht bei jedem mitschwingen.","Was lässt du heute einfach vorbeiziehen?"],
-["Japan","勿体無い","Mottainai","Zu schade zum Verschwenden. Gemeint sind Dinge, aber auch Zeit und Talent.","Welches Talent von dir liegt gerade ungenutzt herum?"]];
-const PHI=[["Stoa · Epiktet","","Was in deiner Macht liegt","Epiktet teilt alles in zwei Haufen: was von dir abhängt, also dein Urteil und dein Handeln, und alles andere. Kraft gehört nur auf den ersten Haufen.","Was von dem, was dich gerade stresst, liegt wirklich bei dir?"],
-["Stoa · Marc Aurel","","Das Hindernis wird zum Weg","Der Kaiser schrieb sich auf: Was dem Handeln im Weg steht, bringt das Handeln voran. Jedes Hindernis ist auch Übungsmaterial.","Was übst du gerade, ohne es geplant zu haben?"],
-["Griechenland · Sokrates","","Wissen, was man nicht weiß","In Platons Verteidigungsrede sagt Sokrates sinngemäß: Ich bilde mir wenigstens nicht ein, etwas zu wissen, das ich nicht weiß. Damit fängt Lernen an.","Wo tust du so, als wüsstest du es schon?"],
-["Stoa · Seneca","","Mehr Angst als Anlass","Seneca schrieb an einen Freund: Wir leiden öfter in der Vorstellung als in der Wirklichkeit. Vieles, was uns Angst macht, tritt nie ein.","Welche Sorge von letzter Woche ist nie eingetreten?"],
-["Griechenland · Delphi","γνῶθι σεαυτόν","Erkenne dich selbst","Der Satz stand am Apollon-Tempel in Delphi. Sokrates nahm ihn ernst: Erst wollte er sich selbst verstehen, dann alles andere.","Was würde ein guter Freund über dich sagen, das du selbst kaum siehst?"],
-["Stoa · Marc Aurel","","Die Farbe der Gedanken","Die Seele nimmt die Farbe ihrer Gedanken an, notierte Marc Aurel. Woran du oft denkst, das prägt dich.","Womit fütterst du deinen Kopf heute?"],
-["Griechenland · Aristoteles","","Charakter ist Übung","Gerecht wird man, indem man gerecht handelt, und mutig, indem man mutig handelt. Für Aristoteles entsteht Charakter durch Tun, nicht durch Vorsätze.","Was wirst du durch das, was du heute tust?"],
-["Stoa · Epiktet","","Nicht die Dinge, sondern das Urteil","Nicht die Dinge selbst beunruhigen die Menschen, lehrte Epiktet, sondern ihre Meinungen über die Dinge.","Welche Geschichte erzählst du dir gerade über dein Problem?"],
-["China · Laotse","千里之行，始於足下","Tausend Meilen","Auch die längste Reise beginnt unter dem eigenen Fuß, heißt es im Daodejing. Der erste Schritt ist klein und trotzdem der wichtigste.","Welcher Schritt liegt heute direkt vor deinem Fuß?"],
-["Stoa · Seneca","","Von der Kürze des Lebens","Wir haben nicht zu wenig Zeit, meint Seneca, wir verschwenden nur viel davon. Das Leben ist lang genug, wenn man es nutzt.","Welche Stunde von heute gehörte wirklich dir?"],
-["Griechenland · Heraklit","πάντα ῥεῖ","Alles fließt","Man steigt nicht zweimal in denselben Fluss, soll Heraklit gesagt haben. Das Wasser ist ein anderes, und du bist es auch.","Was an dir ist heute anders als vor einem Jahr?"],
-["Stoa · Marc Aurel","","Sei einer","Hör auf, darüber zu reden, wie ein guter Mensch sein sollte, schrieb Marc Aurel an sich selbst. Sei einer.","Was machst du heute einfach, statt darüber zu reden?"],
-["Griechenland · Epikur","","Genug","Wem genug zu wenig ist, dem ist nichts genug, heißt es bei Epikur. Ein gutes Leben brauchte für ihn wenig: Freunde, Ruhe und einfaches Essen.","Wovon hast du schon genug?"],
-["Nietzsche","","Das Warum","Wer ein Warum zum Leben hat, erträgt fast jedes Wie. So lässt sich ein Satz von Nietzsche zusammenfassen.","Was ist dein Warum fürs Fachabi?"],
-["Griechenland · Platon","","Die Höhle","In Platons Gleichnis sitzen Menschen in einer Höhle und halten Schatten an der Wand für die Wirklichkeit. Wer hinausgeht, ist erst geblendet und sieht dann mehr.","Welchen Schatten hältst du vielleicht für die ganze Wahrheit?"],
-["Stoa · Marc Aurel","","Aufstehen","Wenn er morgens nicht aus dem Bett kam, sagte sich der Kaiser: Ich stehe auf, um die Arbeit eines Menschen zu tun. Dafür bin ich da, nicht für die warme Decke.","Wofür stehst du morgen auf?"],
-["Aufklärung · Kant","","Sapere aude","Habe Mut, dich deines eigenen Verstandes zu bedienen. So deutete Kant 1784 den alten lateinischen Spruch und machte ihn zum Wahlspruch der Aufklärung.","Wo übernimmst du gerade eine Meinung, ohne selbst nachzudenken?"],
-["Griechenland · Diogenes","","Geh mir aus der Sonne","Der Legende nach bot Alexander der Große dem Philosophen Diogenes an, ihm jeden Wunsch zu erfüllen. Der antwortete nur: Geh mir aus der Sonne.","Was brauchst du wirklich, und was nur, um andere zu beeindrucken?"],
-["China · Daoismus","無為","Wu wei","Handeln, ohne zu erzwingen. Wie Wasser, das um den Stein herumfließt und trotzdem ankommt.","Wo drückst du gerade gegen eine Tür, die nach innen aufgeht?"],
-["Stoa · Seneca","","Leben lernen","Solange du lebst, lerne, wie man lebt, schrieb Seneca. Fertig wird man damit nie, und das ist in Ordnung.","Was hast du diese Woche übers Leben gelernt?"],
-["Griechenland · Aristoteles","εὐδαιμονία","Eudaimonia","Glück ist für Aristoteles kein Gefühl, sondern ein gelungenes Leben: das tun, was man gut kann, und es gut tun.","Was hast du heute gut gemacht?"],
-["Stoa · Marc Aurel","","Die beste Rache","Die beste Art, sich zu rächen, ist, nicht so zu werden wie der andere. Auch das steht in den Selbstbetrachtungen.","Wem musst du heute nichts heimzahlen?"],
-["Nietzsche","","Amor fati","Liebe zum Schicksal: nicht nur ertragen, was sich nicht ändern lässt, sondern Ja dazu sagen. Für Nietzsche war das die Formel für menschliche Größe.","Wozu in deinem Leben kannst du heute Ja sagen?"],
-["Griechenland · Sokrates","","Das geprüfte Leben","Ein Leben, das man nie hinterfragt, ist für Sokrates nicht lebenswert. Er meinte: immer wieder prüfen, warum man tut, was man tut.","Welche Gewohnheit hast du noch nie hinterfragt?"]];
-const DENK=(()=>{const o=[];for(let i=0;i<Math.max(ZEN.length,PHI.length);i++){if(ZEN[i])o.push(ZEN[i]);if(PHI[i])o.push(PHI[i]);}return o;})(),zLang=h=>/^Griech/.test(h)?"grc":/^China/.test(h)?"zh":"ja";
-const zenBox=(k,h,top)=>{const z=DENK[(((k*4+Math.floor(h/6)+(ui.sp||0))%DENK.length)+DENK.length)%DENK.length];return'<section class="hi hero zen"><p class="eyebrow">'+z[0]+(z[1]?' · <span lang="'+zLang(z[0])+'">'+z[1]+"</span>":"")+'</p><'+(top?"h1":"h2")+' class="zt">'+z[2]+"</"+(top?"h1":"h2")+'><p class="zx">'+z[3]+'</p><p class="zq">'+z[4]+'</p><div class="bnav"><button class="znext" data-a="bp" data-v="b">‹ Tagesbriefing</button><button class="znext" data-a="spnext">Nächster ›</button></div></section>';};
+/* Schwarzer Kasten auf Start, Seite „Gedanke“ (Kerims Wunsch vom 25.12.2026: Es stand zu viel auf einmal da). Oben eine Zeile „Herkunft · Begriff“ (bei den Philosophen „Schule · Name“), darunter genau ein kurzer Satz in der großen Schrift: eine Aussage, eine Frage oder ein Fakt, höchstens 74 Zeichen, damit er in vier Zeilen passt und der Kasten beim Wechsel seine Höhe behält. Bei jedem Öffnen von Start steht ein anderer da, alle ZSEC Sekunden wechselt er von selbst (nur solange Start und diese Seite zu sehen sind; beim Tagesbriefing wechselt nichts), mit „Zurück“ und „Nächster“ blättert Kerim selbst. Die Reihenfolge ist zufällig und wiederholt die zuletzt gezeigten nicht; die letzten 20 merkt sich das Gerät (plc-zen), damit „Zurück“ auch nach dem Neuöffnen zu den vorigen führt. Die längeren Erklärungen und Fragen von vorher stehen in views-vor-kasten.js. [Herkunft, Begriff, Satz] */
+const ZEN=[["Japan", "Kaizen", "Jeden Tag ein kleines Stück besser, das reicht."],
+["Buddhismus", "Der zweite Pfeil", "Den Schmerz schickt das Leben, das Grübeln darüber schießt du selbst."],
+["Japan", "Nana korobi ya oki", "Sieben Mal hinfallen, acht Mal aufstehen."],
+["Japan", "Shoshin", "Geh an eine Sache heran, als sähest du sie zum ersten Mal."],
+["Zen", "Holz hacken, Wasser tragen", "Auch nach der Erleuchtung wird Holz gehackt und Wasser getragen."],
+["Japan", "Kintsugi", "Zerbrochenes wird mit Gold geflickt und ist danach mehr wert."],
+["Japan", "Oubaitori", "Jeder Baum blüht zu seiner Zeit. Du auch."],
+["Buddhismus", "Anicca", "Alles geht vorbei, die schlechten Phasen auch."],
+["Japan", "Mushin", "Bei welcher Sache wird dein Kopf still und du vergisst die Zeit?"],
+["Japan", "Ichi-go ichi-e", "Dieser Moment mit diesem Menschen kommt genau so nie wieder."],
+["Buddhismus", "Der mittlere Weg", "Eine Saite klingt nur, wenn sie nicht zu straff und nicht zu locker ist."],
+["Japan", "Ikigai", "Wofür bist du heute gern aufgestanden?"],
+["Japan", "Wabi-Sabi", "Schön ist auch, was Macken hat und unfertig ist."],
+["Buddhismus", "Mudita", "Mitfreude: Wem gönnst du heute seinen Erfolg?"],
+["Japan", "Gaman", "Was hältst du gerade aus, das dich später stolz macht?"],
+["Japan", "Ma", "Ohne die Pause zwischen zwei Tönen gäbe es keine Musik."],
+["Buddhismus", "Das Floß", "Ein Floß trägt man am anderen Ufer nicht auf dem Rücken weiter."],
+["Japan", "Shu-Ha-Ri", "Erst die Regeln lernen, dann sie brechen, dann den eigenen Weg gehen."],
+["Japan", "Zanshin", "Bleib aufmerksam, auch wenn der Pfeil schon fliegt."],
+["Zen", "Kōan", "Nicht jede Frage braucht heute eine Antwort."],
+["Japan", "Shikata ga nai", "Was sich nicht ändern lässt, darfst du loslassen."],
+["Japan", "Ganbaru", "Dranbleiben, auch wenn es zäh wird. Ganbatte, Kerim."],
+["Buddhismus", "Metta", "Sprich heute mit dir wie mit einem guten Freund."],
+["Japan", "Mono no aware", "Weil es endet, ist es kostbar."],
+["Japan", "Samu", "Im Zen-Kloster ist Fegen genauso Meditation wie Sitzen."],
+["Buddhismus", "Sati", "Achtsamkeit heißt wörtlich: sich erinnern, wo du gerade bist."],
+["Japan", "Fudōshin", "Ruhig bleiben, wenn es um dich herum laut wird."],
+["Japan", "Ensō", "Ein Kreis aus einem einzigen Pinselstrich wird nie perfekt, aber fertig."],
+["Japan", "Hara hachi bu", "Hör auf zu essen, wenn du zu acht Teilen satt bist."],
+["Zen", "Zazen", "Zwei Minuten einfach sitzen, ohne Handy, zählen schon."],
+["Japan", "Kodawari", "Mach es gut, auch wenn es keiner merkt."],
+["Buddhismus", "Upekkha", "Lob und Kritik kommen und gehen. Du musst nicht bei jedem mitschwingen."],
+["Japan", "Mottainai", "Zu schade zum Verschwenden: Dinge, Zeit und Talent."]];
+const PHI=[["Stoa · Epiktet", "Was in deiner Macht liegt", "Kraft gehört nur auf das, was von dir abhängt."],
+["Stoa · Marc Aurel", "Das Hindernis wird zum Weg", "Was dem Handeln im Weg steht, bringt das Handeln voran."],
+["Griechenland · Sokrates", "Wissen, was man nicht weiß", "Lernen fängt damit an, zu wissen, was man nicht weiß."],
+["Stoa · Seneca", "Mehr Angst als Anlass", "Wir leiden öfter in der Vorstellung als in der Wirklichkeit."],
+["Griechenland · Delphi", "Erkenne dich selbst", "Am Tempel von Delphi stand: Erkenne dich selbst."],
+["Stoa · Marc Aurel", "Die Farbe der Gedanken", "Die Seele nimmt die Farbe ihrer Gedanken an."],
+["Griechenland · Aristoteles", "Charakter ist Übung", "Mutig wird man, indem man mutig handelt."],
+["Stoa · Epiktet", "Nicht die Dinge, sondern das Urteil", "Nicht die Dinge beunruhigen uns, sondern unsere Meinung über sie."],
+["China · Laotse", "Tausend Meilen", "Auch die längste Reise beginnt unter dem eigenen Fuß."],
+["Stoa · Seneca", "Von der Kürze des Lebens", "Wir haben nicht zu wenig Zeit, wir verschwenden nur viel davon."],
+["Griechenland · Heraklit", "Alles fließt", "Man steigt nicht zweimal in denselben Fluss."],
+["Stoa · Marc Aurel", "Sei einer", "Rede nicht darüber, wie ein guter Mensch sein sollte. Sei einer."],
+["Griechenland · Epikur", "Genug", "Wem genug zu wenig ist, dem ist nichts genug."],
+["Nietzsche", "Das Warum", "Wer ein Warum hat, erträgt fast jedes Wie."],
+["Griechenland · Platon", "Die Höhle", "Wer aus der Höhle geht, ist erst geblendet und sieht dann mehr."],
+["Stoa · Marc Aurel", "Aufstehen", "Ich stehe auf, um die Arbeit eines Menschen zu tun."],
+["Aufklärung · Kant", "Sapere aude", "Habe Mut, dich deines eigenen Verstandes zu bedienen."],
+["Griechenland · Diogenes", "Geh mir aus der Sonne", "Diogenes zu Alexander dem Großen, so die Legende: Geh mir aus der Sonne."],
+["China · Daoismus", "Wu wei", "Wu wei: Wasser fließt um den Stein herum und kommt trotzdem an."],
+["Stoa · Seneca", "Leben lernen", "Solange du lebst, lerne, wie man lebt."],
+["Griechenland · Aristoteles", "Eudaimonia", "Glück ist kein Gefühl, sondern etwas gut zu tun, das man gut kann."],
+["Stoa · Marc Aurel", "Die beste Rache", "Die beste Rache ist, nicht so zu werden wie der andere."],
+["Nietzsche", "Amor fati", "Nicht nur ertragen, was sich nicht ändern lässt, sondern Ja dazu sagen."],
+["Griechenland · Sokrates", "Das geprüfte Leben", "Welche Gewohnheit hast du noch nie hinterfragt?"]];
+const DENK=(()=>{const o=[];for(let i=0;i<Math.max(ZEN.length,PHI.length);i++){if(ZEN[i])o.push(ZEN[i]);if(PHI[i])o.push(PHI[i]);}return o;})();
+const ZKEY="plc-zen",ZSEC=12,ZS={h:null,p:-1,at:0};
+function zStep(d){if(!ZS.h){ZS.h=[];try{const a=JSON.parse(localStorage.getItem(ZKEY)||"[]");if(Array.isArray(a))ZS.h=a.filter(i=>Number.isInteger(i)&&i>=0&&i<DENK.length).slice(-20);}catch(e){}ZS.p=ZS.h.length-1;d=1;}
+  if(d<0){if(ZS.p>0)ZS.p--;}
+  else if(ZS.p<ZS.h.length-1)ZS.p++;
+  else{const n=DENK.length,ban=ZS.h.slice(-Math.min(n-1,24));let i=0,c=0;do{i=Math.floor(Math.random()*n);}while(ban.includes(i)&&++c<400);ZS.h.push(i);if(ZS.h.length>60)ZS.h.shift();ZS.p=ZS.h.length-1;try{localStorage.setItem(ZKEY,JSON.stringify(ZS.h.slice(-20)));}catch(e){}}
+  ZS.at=Date.now();}
+const zCur=()=>{if(!ZS.h)zStep(1);return DENK[ZS.h[ZS.p]];},zHead=z=>z[0].includes(" · ")?z[0]:z[0]+" · "+z[1];
+const zenBox=fade=>{const z=zCur();return'<section class="hi hero zen'+(fade?" zf":"")+'" id="zen"><p class="eyebrow">'+zHead(z)+'</p><p class="zs">'+z[2]+'</p><div class="bnav"><button class="znext" data-a="bp" data-v="b">‹ Tagesbriefing</button><span class="zpn"><button class="znext" data-a="zback"'+(ZS.p>0?"":" disabled")+'>‹ Zurück</button><button class="znext" data-a="spnext">Nächster ›</button></span></div></section>';};
+/* Tauscht nur den Kasten aus, nicht die ganze Seite: So springt nichts, und ein Text, den Kerim gerade tippt, bleibt unberührt. */
+function zSwap(){const el=document.getElementById("zen");if(!el)return false;const d=document.createElement("div");d.innerHTML=zenBox(true);el.replaceWith(d.firstChild);return true;}
+function zInit(){setInterval(()=>{if(ui.tab!=="start"||ui.sub||document.hidden)return;auslLive(false);if(document.getElementById("zen")&&Date.now()-ZS.at>=ZSEC*1e3){zStep(1);zSwap();}},1000);}
 /* Tagesbriefing im schwarzen Kasten auf Start (Kerims Wunsch vom 25.12.2026). Es ist eine persönliche Nachricht an Kerim (siehe brMsg weiter unten). Aus news.json kommt dafür nur das Feld s („etwas Schönes“). Das Briefing ist zum Abhaken: Der Haken gilt für den Tag (auf dem Gerät gemerkt unter plc-brief), danach zeigt der Kasten als nächste Seite den Gedanken. Unten lässt sich jederzeit hin- und herblättern. */
 const BRK="plc-brief",brDone=()=>{if(ui.brd===undefined){try{ui.brd=localStorage.getItem(BRK)||"";}catch(e){ui.brd="";}}return ui.brd===today();};
 function brTick(){const on=!brDone();ui.brd=on?today():"";try{if(on)localStorage.setItem(BRK,ui.brd);else localStorage.removeItem(BRK);}catch(e){}ui.bp=null;}
@@ -693,7 +709,7 @@ function brMsg(k){const f=brFacts(),ab=daysTo(ABI),at=(a,i)=>a[((i%a.length)+a.l
   const so=solo();if(so)newsLocal();if(so&&NS.s&&ymd(new Date(NS.at))===today())p.push("Und etwas Schönes: "+NS.s);
   return{p,end:at(BEND.filter(x=>hat||!x[1]).map(x=>x[0]),k)};}
 const BOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function heroStart(k,h){const t=today();if(ui.bpd!==t){ui.bpd=t;ui.bp=null;}const done=brDone();if((ui.bp||(done?"g":"b"))==="g")return zenBox(k,h);
+function heroStart(k,h){const t=today();if(ui.bpd!==t){ui.bpd=t;ui.bp=null;}const done=brDone();if((ui.bp||(done?"g":"b"))==="g")return zenBox();
   const m=brMsg(k);
   return'<section class="hi hero zen brf"><p class="eyebrow">'+longDate(t)+'</p><h2 class="zt">Tagesbriefing</h2>'+m.p.map(x=>'<p class="zx">'+esc(x)+"</p>").join("")+'<p class="zq">'+esc(m.end)+'</p><div class="bnav"><button class="bok" data-a="brtick" aria-pressed="'+done+'">'+BOK+(done?"Abgehakt":"Abhaken")+'</button><button class="znext" data-a="bp" data-v="g">Gedanke ›</button></div></section>';}
 const FI={cap:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.3c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.3M21.5 9.5v5.2"/></svg>',dumb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5"/></svg>'};
@@ -701,7 +717,7 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   let o='<h1 class="hello gr">'+HI[0]+'<span class="nw"><span class="mk">Kerim</span>'+HI[1][0]+"</span>"+HI[1].slice(1)+"</h1>";const heroS=heroStart(k,h);
   const wk=w?wxKind(w):"";
   const wm=mon(t),tn=Math.min(3,live().filter(id=>id>=wm&&id<=add(wm,6)).length);
-  o+='<div class="facts'+(ab>=0?" n3":"")+'">'+(ab>=0?'<div><span class="kick">'+FI.cap+'Fachabi</span><p><b>'+ab+"</b> "+(ab===1?"Tag":"Tage")+"</p></div>":"")+'<button data-a="tab" data-v="sport" aria-label="Training: '+tn+' von 3 diese Woche. Zum Sport"><span class="kick">'+FI.dumb+'Training</span><p><b>'+tn+"</b> / 3</p></button><div><span class=\"kick\">"+(w?'<svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[wk]+"</svg>":"")+esc(w&&w.ort||ORT)+"</span>"+(w?'<p role="img" aria-label="'+esc(WXN[wk]+", "+(w.max!==null?"bis "+w.max+" Grad":"")+(w.min!==null?", tiefstens "+w.min+" Grad":""))+'"><b>'+(w.max!==null?w.max+"°":"–")+"</b>"+(w.min!==null?" / "+w.min+"°":"")+"</p>":'<p class="sm">'+(F.busy?"Lädt …":"–")+"</p>")+"</div></div>";
+  o+='<div class="facts'+(ab>=0?" n3":"")+'">'+(ab>=0?'<div><span class="kick">'+FI.cap+'Fachabi</span><p><b>'+ab+"</b> "+(ab===1?"Tag":"Tage")+"</p></div>":"")+'<button data-a="tab" data-v="sport" aria-label="Training: '+tn+" von 3 diese Woche."+(AL.ok?" Das Gym ist zu "+AL.v+" Prozent ausgelastet.":"")+' Zum Sport"><span class="kick">'+FI.dumb+'Training</span><p><b>'+tn+"</b> / 3</p>"+fau()+"</button><div><span class=\"kick\">"+(w?'<svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[wk]+"</svg>":"")+esc(w&&w.ort||ORT)+"</span>"+(w?'<p role="img" aria-label="'+esc(WXN[wk]+", "+(w.max!==null?"bis "+w.max+" Grad":"")+(w.min!==null?", tiefstens "+w.min+" Grad":""))+'"><b>'+(w.max!==null?w.max+"°":"–")+"</b>"+(w.min!==null?" / "+w.min+"°":"")+"</p>":'<p class="sm">'+(F.busy?"Lädt …":"–")+"</p>")+"</div></div>";
   o+=heroS;
   if(F.err)o+='<p class="note bad" role="status">'+esc(F.err)+"</p>";
   const ev=F.cal?F.cal.filter(e=>e.day===t):null,ev2=F.cal?F.cal.filter(e=>e.day>t).slice(0,5):[];
@@ -800,13 +816,15 @@ function vPlanen(){const p=ui.pid&&S.projekte[ui.pid]&&!S.projekte[ui.pid].delet
 /* Übliche Auslastung im Studio je Stunde (0 bis 23 Uhr), im Verhältnis zur vollsten Stunde des Tages = 100. Aus einem Bildschirmfoto der Studio-App vom 24.12.2026 ausgemessen, kein Live-Wert. Schlüssel: Wochentag wie bei getDay(), 0 = Sonntag. Den Live-Wert zeigt die verlinkte Seite des App-Anbieters. Für Tage ohne eigene Kurve zeigt das Diagramm die Kurve von AUSLT (Donnerstag) und sagt das in der Zeile darunter: Die Anzeige-Seite des Anbieters liefert nur den Wert von jetzt, keinen Verlauf. */
 const GYM="Köln-Buchheim",GYMLIVE="https://api.myfitapp.de/metric/display/160174",AUSL={4:[11,5,5,3,5,9,12,17,24,34,31,35,40,41,41,47,60,84,94,100,81,58,38,24]},AUSLT=4,WTAG=["sonntags","montags","dienstags","mittwochs","donnerstags","freitags","samstags"],WTAGN=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 const auslTxt=v=>v>=75?"voll":v>=45?"mittel voll":"ruhig";
-/* Live-Auslastung: der Wert steht auf der Anzeige-Seite des App-Anbieters (GYMLIVE). Die App liest ihn beim Öffnen von Sport (höchstens alle 5 Minuten) und auf „Aktualisieren“. Klappt der Abruf nicht, bleibt der Link zur Anzeige-Seite. */
+/* Live-Auslastung: der Wert steht auf der Anzeige-Seite des App-Anbieters (GYMLIVE). Die App liest ihn beim Öffnen von Sport und von Start (höchstens alle 5 Minuten) und auf „Aktualisieren“. Klappt der Abruf nicht, bleibt der Link zur Anzeige-Seite. */
 const AL={v:null,n:null,max:null,at:0,busy:false,ok:null};
+/* Dieselbe Zahl steht auch klein in der Training-Kachel auf Start (Kerims Wunsch vom 25.12.2026). Dort wird nach dem Abruf nur diese Zeile ausgetauscht. Lässt sich der Wert nicht abrufen, bleibt die Zeile weg. */
+const fau=()=>'<p class="fau" id="fau"'+(AL.ok===false?" hidden":"")+">"+(AL.ok?"Gym <b>"+AL.v+"&nbsp;%</b>":AL.ok===false?"":"Gym …")+"</p>";
 async function auslLive(force){if(AL.busy||(!force&&AL.at&&Date.now()-AL.at<3e5)||typeof fetch!=="function")return;AL.busy=true;if(force&&ui.tab==="sport"){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}
   try{const r=await fetch(GYMLIVE,{cache:"no-store"}),h=r.ok?await r.text():"",pick=re=>{const m=re.exec(h);return m?Number(m[1]):null;};let v=pick(/data-display-percentage="(\d{1,3})"/);if(v===null)v=pick(/data-percentage="(\d{1,3})"/);if(v===null)v=pick(/>\s*(\d{1,3})\s*(?:<[^>]*>\s*){0,3}%/);
     if(v!==null&&v>=0&&v<=100){AL.v=v;AL.n=pick(/data-display-val="(\d+)"/);AL.max=pick(/data-max="(\d+)"/);AL.ok=true;}else AL.ok=false;
   }catch(e){AL.ok=false;}
-  AL.at=Date.now();AL.busy=false;if(ui.tab==="sport"){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&view.contains(ae))){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}}}
+  AL.at=Date.now();AL.busy=false;if(ui.tab==="start"&&!ui.sub){const e=document.getElementById("fau");if(e){const d=document.createElement("div");d.innerHTML=fau();e.replaceWith(d.firstChild);}}if(ui.tab==="sport"){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&view.contains(ae))){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}}}
 function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),own=AUSL[wd],a=own||AUSL[AUSLT],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>',re='<button class="aub" data-a="auslre"'+(AL.busy?" disabled":"")+">"+(AL.busy?"Lädt …":"Aktualisieren")+"</button>",kopf=(zahl,aus,lab,unten,rechts)=>'<div class="auk"><b class="aup'+(aus?" off":"")+'"'+(lab?' role="img" aria-label="'+lab+'"':' aria-hidden="true"')+">"+zahl+'</b><p class="aut"><span>'+GYM+"</span><small>"+unten+"</small></p>"+rechts+"</div>";
   /* Zuerst der Wert von jetzt als große Zahl im Limette-Block, dann das Diagramm mit dem üblichen Verlauf. */
   let o="";
@@ -1226,10 +1244,10 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
   const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
-  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);if(ui.tab==="style")pinMount();}
+  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);auslLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);if(ui.tab==="style")pinMount();}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
-  if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.dx=null;ui.dnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
+  if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;if(nt==="start"&&!sub&&(ui.tab!=="start"||ui.sub))zStep(1);ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.dx=null;ui.dnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
   else if(a==="mood"){const d=theDay();if(d.mood===Number(v))delete d.mood;else d.mood=Number(v);touch("days",today());render();}
   else if(a==="talk"){const m=(S.days[today()]||{}).mood;ui.tab="start";ui.sub="coach";send("Lass uns kurz über meinen Tag schreiben.");}
   else if(a==="quick"){const x=QUICK[Number(v)];addThing({name:x[0],area:x[1],every:x[2],due:today()});render();}
@@ -1270,7 +1288,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="tall"){ui.tall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="brtick"){brTick();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="bp"){ui.bp=v==="g"?"g":"b";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
-  else if(a==="spnext"){ui.sp=(ui.sp||0)+1;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="spnext"||a==="zback"){zStep(a==="zback"?-1:1);if(!zSwap()){const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}}
   else if(a==="nf"){ui.nf=v;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="wf"){ui.wf=v;ui.wall=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="wall"){ui.wall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
@@ -1347,7 +1365,7 @@ view.addEventListener("paste",e=>{const ed=e.target.closest&&e.target.closest("#
 view.addEventListener("change",e=>{if(e.target.id==="chart"&&EX[e.target.value]){ui.chart=e.target.value;render();}});
 view.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(pend)render(true);},60);});
 function start(h){loadL();if(h&&typeof h==="object"){merge(h);const u=h.ui;if(u&&typeof u.msg==="string")$("#msg").value=u.msg;if(u&&typeof u==="object"){if(TABS.includes(u.tab))ui.tab=u.tab;if(SUBS.includes(u.sub))ui.sub=u.sub;if(SPORT.includes(u.sport))ui.sport=u.sport;if(typeof u.nid==="string")ui.nid=u.nid;if(typeof u.pid==="string")ui.pid=u.pid;if(DAYS[u.day])ui.day=u.day;ui.mini=!!u.mini;if(EX[u.chart])ui.chart=u.chart;if(typeof u.kg==="string")ui.kg=u.kg;if(u.w&&typeof u.w==="object")for(const k of Object.keys(u.w))if(EX[k]&&typeof u.w[k]==="string")ui.w[k]=u.w[k];if(u.rest&&fin(u.rest.end))ui.rest={end:u.rest.end,b:!!u.rest.b};}}
-  upRestore();kalInit();render();init();initS();initM();linkStart();upInit();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ui.tab==="start"&&!ui.sub)kalLive(false,15e3);});setInterval(()=>{if(!document.hidden&&ui.tab==="start"&&!ui.sub)kalLive(false);},3e5);setInterval(()=>{rest();if(shown!==today()){const ae=document.activeElement;if(!(ae&&(/INPUT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))){watch();ui.day=null;ui.mini=false;ui.pick=null;ui.w={};render();}}},250);}
+  upRestore();kalInit();render();init();initS();initM();linkStart();upInit();zInit();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ui.tab==="start"&&!ui.sub)kalLive(false,15e3);});setInterval(()=>{if(!document.hidden&&ui.tab==="start"&&!ui.sub)kalLive(false);},3e5);setInterval(()=>{rest();if(shown!==today()){const ae=document.activeElement;if(!(ae&&(/INPUT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))){watch();ui.day=null;ui.mini=false;ui.pick=null;ui.w={};render();}}},250);}
 const hot=window.claude&&window.claude.hot;
 try{if(hot&&hot.snapshot)hot.snapshot(()=>({...S,ui:{msg:$("#msg").value,tab:ui.tab,sub:ui.sub,jseg:ui.jseg,sport:ui.sport,nid:ui.nid,pid:ui.pid,day:ui.day,mini:ui.mini,chart:ui.chart,kg:ui.kg,w:ui.w,rest:ui.rest}}));}catch(e){}
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
