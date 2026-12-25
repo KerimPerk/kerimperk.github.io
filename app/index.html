@@ -522,7 +522,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798200393";
+const APPV="1798200517";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -658,7 +658,7 @@ function brFacts(){const t=today(),g=add(t,-1),m=mon(t),L=live(),neu=[],alt=[],s
   if(s&&s.done)neu.push("Dein Training für heute hast du schon erledigt.");else if(L.includes(g))neu.push("Gestern warst du trainieren.");
   const jd=jDays();if(jd.includes(t))neu.push("Du hast heute schon ins Journal geschrieben.");else if(jd.includes(g))neu.push("Gestern hast du aufgeschrieben, was los war.");
   const wk=L.filter(id=>id>=m&&id<=add(m,6)).length;if(wk>=3)alt.push("Diese Woche hast du "+brTr(wk)+" geschafft. Dein Wochenziel steht.");else if(wk>=1)alt.push("Diese Woche hast du schon "+brTr(wk)+" geschafft.");
-  if(L.length>=2){const z=L.reduce((n,id)=>n+cnt(S.sessions[id]),0);alt.push("Seit dem Start hast du "+L.length+" Trainings gemacht, zusammen "+z+" Sätze.");}
+  const z=L.reduce((n,id)=>n+cnt(S.sessions[id]),0);if(L.length>=2&&L.length>wk)alt.push("Seit dem Start hast du "+L.length+" Trainings gemacht, zusammen "+z+" Sätze.");else if(z>=4)alt.push("In deinen Trainings stecken schon "+z+" Sätze.");
   let b=null;for(const k of Object.keys(EX)){const ids=L.filter(id=>(S.sessions[id].log[k]||[]).some(x=>x.w>0));if(ids.length<2)continue;const top=id=>Math.max(...S.sessions[id].log[k].map(x=>x.w||0)),a0=top(ids[0]),b0=top(ids[ids.length-1]);if(b0>a0&&(!b||(b0-a0)/a0>b.q))b={k,a:a0,b:b0,q:(b0-a0)/a0};}
   if(b)alt.push("Bei „"+EX[b.k].n+"“ bist du von "+fmt(b.a)+" auf "+fmt(b.b)+" Kilo hochgegangen.");
   if(jd.length>=3)alt.push("An "+jd.length+" Tagen hast du ins Journal geschrieben.");
