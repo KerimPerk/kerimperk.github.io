@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f4f4ef">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
-<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Care mit Tipps zu Pflege und Styling samt Quellen; Mental mit Gedanken und Journal; Notizen; Wissen mit Fakten; Coach als KI-Begleiter; Projekte; Beruf zur Berufsorientierung; Links. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
+<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Care mit Tipps zu Pflege und Styling samt Quellen; Mental mit Gedanken und Journal; Notizen; Wissen mit Fakten; Coach als KI-Begleiter; Projekte; Beruf zur Berufsorientierung; Links; Rechner als Taschenrechner. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -243,6 +243,18 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .kgrid.wahl .kach:not(.on){border-style:dashed;box-shadow:none}
 .kach .nr{position:absolute;top:9px;right:10px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:13px}
 .rowbtn b.wrap{white-space:normal}
+/* Rechner: Anzeige im schwarzen Fenster (Rechnung klein, Zahl groß, Ergebnis in Limette), darunter 4 × 5 Tasten. Die große Zeile ist immer 60px hoch, auch wenn lange Zahlen kleiner gesetzt werden: so springen die Tasten nicht. */
+.rdisp{gap:2px}
+.rexpr{min-height:1.5em;font-size:15px;font-weight:500;text-align:right;white-space:nowrap;overflow:hidden;opacity:.82;font-variant-numeric:tabular-nums}
+.rbig{height:60px;overflow:hidden;font-family:var(--display);font-weight:800;font-size:clamp(44px,12.5vw,54px);line-height:60px;letter-spacing:-.03em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rbig.s1{font-size:38px}.rbig.s2{font-size:30px}.rbig.s3{font-size:24px}.rbig.ok{color:var(--lime)}
+.rkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:calc(100% - 3px)}
+.rk{display:grid;place-items:center;min-height:62px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh2);font-family:var(--display);font-weight:800;font-size:25px;line-height:1;font-variant-numeric:tabular-nums;transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.rk:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.rk.f{background:var(--tint)}.rk.o{background:var(--lime)}
+.rk.o[aria-pressed="true"],.rk.e{background:var(--ink);color:#fff}.rk.e{box-shadow:3px 3px 0 var(--lime)}.rk.e:active{box-shadow:1px 1px 0 var(--lime)}
+.rk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:740px){.rk{min-height:48px;font-size:22px}.rkeys{gap:8px}.rbig{height:50px;line-height:50px}}
 </style>
 <form id="comp" hidden><div class="compin"><textarea id="msg" rows="1" maxlength="4000" placeholder="Deine Nachricht …" aria-label="Nachricht an deinen Coach"></textarea><button class="btn fill" id="send">Senden</button></div></form>
 <div id="rest" hidden><div class="restin"><span class="t" id="rt" role="timer"></span><button class="btn" data-a="more">+30 Sek.</button><button class="btn fill" data-a="skip">Weiter</button></div></div>
@@ -269,7 +281,7 @@ const DAYS = {
 const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
 const MINI = [["latzug-breit",3],["seitheben",3]];
 const FOOD = [["3 Eier",19],["Dose Hering",22],["Dose Thunfisch",25],["150 g Hähnchen",35],["100 g Linsen, trocken",24],["200 g Tofu",26],["2 Hummusbrote",12],["Shake mit Sojadrink",22]];
-const TABS = ["start","journal","sport","style","geld","notizen","beruf","alles"],SUBS=["coach","planen","links"],SPORT=["training","essen"];
+const TABS = ["start","journal","sport","style","geld","notizen","beruf","rechner","alles"],SUBS=["coach","planen","links"],SPORT=["training","essen"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fin = n => typeof n==="number"&&Number.isFinite(n);
@@ -963,7 +975,8 @@ const BER=[["start","Start","Dein Tag auf einen Blick","<path d=\"M4 11l8-7 8 7v
 ["coach","Coach","Frag, was du willst","<path d=\"M4 5.5h16v11h-8.5L7 20v-3.5H4z\"/>"],
 ["planen","Projekte","Erinnerungen und Schritte","<path d=\"M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20\"/>"],
 ["beruf","Beruf","Was passt zu dir?","<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>"],
-["links","Links","Deine Schnellzugriffe","<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>"]],BERID=BER.map(x=>x[0]),BAR0=["start","sport","style","journal"],HUBI='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
+["links","Links","Deine Schnellzugriffe","<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>"],
+["rechner","Rechner","Schnell etwas ausrechnen","<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2.5\"/><path d=\"M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>"]],BERID=BER.map(x=>x[0]),BAR0=["start","sport","style","journal"],HUBI='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
 let BAR=(()=>{try{const a=JSON.parse(localStorage.getItem("plc-leiste")||"null");if(Array.isArray(a)){const o=[];for(const x of a)if(BERID.includes(x)&&!o.includes(x)&&o.length<4)o.push(x);return o;}}catch(e){}return BAR0.slice();})();
 const barSave=()=>{try{localStorage.setItem("plc-leiste",JSON.stringify(BAR));}catch(e){}},berOf=id=>BER.find(x=>x[0]===id);
 const navBtn=(id,l,p,on)=>id==="coach"&&solo()?'<a href="'+VOLL+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+" ↗</a>":'<button data-a="tab" data-v="'+id+'"'+(on?' aria-current="page"':"")+'><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+"</button>";
@@ -1001,6 +1014,60 @@ function vAlles(){const ed=!!ui.edit;
   o+='<div class="kgrid'+(ed?" wahl":"")+'">'+BER.map(b=>{const n=BAR.indexOf(b[0])+1;if(!ed&&b[0]==="coach"&&solo())return'<a class="kach" href="'+VOLL+'" target="_blank" rel="noopener"><b><svg viewBox="0 0 24 24" aria-hidden="true">'+b[3]+"</svg>"+b[1]+" ↗</b><span>Öffnet die Claude-Fassung</span></a>";return'<button class="kach'+(ed&&n?" on":"")+'" data-a="'+(ed?"pin":"tab")+'" data-v="'+b[0]+'"'+(ed?' aria-pressed="'+!!n+'"':"")+">"+(ed&&n?'<i class="nr">'+n+"</i>":"")+'<b><svg viewBox="0 0 24 24" aria-hidden="true">'+b[3]+"</svg>"+b[1]+"</b><span>"+b[2]+"</span></button>";}).join("")+"</div>";
   if(!ed)o+='<button class="btn block" data-a="baredit">Leiste unten ändern</button><p class="sub">Unten stehen gerade: '+BAR.map(id=>berOf(id)[1]).concat("Alles").join(", ")+".</p>"+vKal()+vDaten();
   return o;}
+
+/* Rechner: Taschenrechner mit Punkt vor Strich. RC.t = die Rechnung im Wechsel Zahl, Zeichen (+ - * /). RC.cur = die Zahl, die gerade getippt wird (Punkt statt Komma, höchstens 12 Ziffern). RC.res = Ergebnis nach „=“, NaN heißt Fehler (etwa geteilt durch 0). Gerechnet und gezeigt wird mit 12 gültigen Stellen, damit aus 0,1 + 0,2 genau 0,3 wird. Die Tasten ändern nur Anzeige und Markierung (rPaint), die Seite wird dafür nicht neu gezeichnet: sonst gingen schnelle Tipper verloren. */
+const RC={t:[],cur:"",res:null,done:false},ROP={"+":"+","-":"−","*":"×","/":"÷"};
+const rReset=()=>{RC.t=[];RC.cur="";RC.res=null;RC.done=false;},rRound=x=>Number.isFinite(x)?Number(x.toPrecision(12)):NaN;
+function rCalc(t){const a=t.map((x,i)=>i%2?x:Number(x));if(!a.length)return 0;
+  for(let i=1;i<a.length;){if(a[i]==="*"||a[i]==="/")a.splice(i-1,3,a[i]==="*"?a[i-1]*a[i+1]:a[i+1]===0?NaN:a[i-1]/a[i+1]);else i+=2;}
+  let r=a[0];for(let i=1;i<a.length;i+=2)r=a[i]==="+"?r+a[i+1]:r-a[i+1];return rRound(r);}
+const rShowNum=x=>{if(!Number.isFinite(x))return"Fehler";const a=Math.abs(x);
+  if(a!==0&&(a>=1e15||a<1e-9))return x.toExponential(11).replace(/\.?0+e/,"e").replace(".",",").replace("e+","e").replace(/-/g,"−");
+  return x.toLocaleString("de-DE",{maximumSignificantDigits:12}).replace(/-/g,"−");};
+const rShowCur=c=>{const neg=c[0]==="-",p=(neg?c.slice(1):c).split(".");return(neg?"−":"")+(p[0]||"0").replace(/\B(?=(\d{3})+(?!\d))/g,".")+(p.length>1?","+p[1]:"");};
+/* Eine Zahl aus der Rechnung, die sich wieder Ziffer für Ziffer bearbeiten lässt, sonst "". */
+const rPlain=s=>/^-?\d+(\.\d*)?$/.test(s)&&s.replace(/[-.]/g,"").length<=12?s:"";
+/* Holt die Zahl heraus, auf die ± und % wirken: das Ergebnis, die getippte Zahl oder die letzte Zahl der Rechnung. null, wenn keine da ist. */
+const rTake=()=>{const R=RC;if(R.done){const x=R.res;rReset();return x;}if(R.cur){const x=Number(R.cur);R.cur="";return x;}return R.t.length%2===1?Number(R.t.pop()):null;};
+/* Die kleine Zeile zeigt die Rechnung erst, wenn ein Rechenzeichen dabei ist oder das Ergebnis steht: eine einzelne Zahl stünde sonst doppelt da. */
+const rExpr=()=>{const R=RC;if(!R.done&&R.t.length<2)return"";let s=R.t.map((x,i)=>i%2?ROP[x]:rShowNum(Number(x))).join(" ");if(R.cur)s+=" "+rShowCur(R.cur);if(R.done)s+=" =";return s.length>34?"…"+s.slice(-33):s;};
+const rOk=()=>RC.done&&!Number.isNaN(RC.res);
+const rBig=()=>{const R=RC,n=R.t.length;return R.done?rShowNum(R.res):R.cur?rShowCur(R.cur):n?rShowNum(Number(R.t[n-(n%2?1:2)])):"0";};
+const rSize=s=>s.length>16?" s3":s.length>12?" s2":s.length>9?" s1":"",rOp=()=>!RC.done&&!RC.cur&&RC.t.length&&RC.t.length%2===0?RC.t[RC.t.length-1]:"";
+function rPaint(){const e=$("#rexpr"),b=$("#rbig");if(!e||!b)return;const s=rBig(),op=rOp();e.textContent=rExpr()||"\u00a0";b.textContent=s;b.className="rbig"+(rOk()?" ok":"")+rSize(s);
+  view.querySelectorAll(".rk.o").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===op)));}
+function rKey(k){const R=RC,n=()=>R.t.length,num=()=>R.t.length%2===1;
+  if(R.done&&Number.isNaN(R.res)){rReset();if(!/^[0-9.]$/.test(k))return rPaint();}
+  if(/^[0-9.]$/.test(k)){
+    if(!R.cur&&num()){if(R.done||n()===1)rReset();else R.t.pop();}
+    const neg=R.cur[0]==="-",b=neg?R.cur.slice(1):R.cur;
+    if(k==="."){if(!b.includes("."))R.cur=(neg?"-":"")+(b||"0")+".";}
+    else if(b.replace(".","").length<12)R.cur=(neg?"-":"")+(b==="0"?k:b+k);}
+  else if(k==="c")rReset();
+  else if(k==="del"){
+    if(R.done){R.done=false;R.res=null;const x=R.t.pop(),p=rPlain(x||"");if(p)R.cur=p;else if(x!==undefined)R.t.push(x);}
+    else if(R.cur){R.cur=R.cur.slice(0,-1);if(R.cur==="-")R.cur="";}
+    else if(n()&&!num()){R.t.pop();const x=R.t.pop(),p=rPlain(x);if(p)R.cur=p;else R.t.push(x);}
+    else if(n())R.t.pop();}
+  else if(k==="="){if(R.done)return rPaint();if(R.cur){R.t.push(R.cur);R.cur="";}if(!n())return rPaint();if(!num())R.t.pop();R.res=rCalc(R.t);R.done=true;}
+  else if(k==="+"||k==="-"||k==="*"||k==="/"){
+    if(R.done){R.t=[String(R.res)];R.res=null;R.done=false;}
+    if(R.cur){R.t.push(R.cur);R.cur="";}
+    if(!n())R.t.push("0");
+    if(num())R.t.push(k);else R.t[n()-1]=k;}
+  else if(k==="neg"){
+    if(!R.done&&R.cur)R.cur=R.cur[0]==="-"?R.cur.slice(1):"-"+R.cur;
+    else{const x=rTake();if(x===null)R.cur="-0";else R.t.push(String(rRound(-x)));}}
+  else if(k==="pct"){const x=rTake();if(x!==null){const op=n()?R.t[n()-1]:"";R.t.push(String(rRound(op==="+"||op==="-"?rCalc(R.t.slice(0,-1))*x/100:x/100)));}}
+  rPaint();}
+const RBK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L3.5 12z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>';
+/* Tasten: [Wert, Aufschrift, Name zum Vorlesen, Art]. Art f = Funktion, o = Rechenzeichen, e = Ergebnis. */
+const RKEYS=[["c","C","Alles löschen","f"],["neg","±","Vorzeichen wechseln","f"],["pct","%","Prozent","f"],["/","÷","Geteilt durch","o"],["7"],["8"],["9"],["*","×","Mal","o"],["4"],["5"],["6"],["-","−","Minus","o"],["1"],["2"],["3"],["+","+","Plus","o"],["0"],[".",",","Komma"],["del",RBK,"Letzte Ziffer löschen","f"],["=","=","Ist gleich","e"]];
+function vRechner(){const s=rBig(),op=rOp();
+  return'<section class="hi hero rdisp"><h1 class="eyebrow">Rechner</h1><p class="rexpr" id="rexpr">'+(esc(rExpr())||"&nbsp;")+'</p><p class="rbig'+(rOk()?" ok":"")+rSize(s)+'" id="rbig" role="status">'+esc(s)+'</p></section><div class="rkeys" role="group" aria-label="Tasten">'+RKEYS.map(k=>'<button class="rk'+(k[3]?" "+k[3]:"")+'" data-a="rk" data-v="'+k[0]+'"'+(k[2]?' aria-label="'+k[2]+'"':"")+(k[3]==="o"?' aria-pressed="'+(k[0]===op)+'"':"")+">"+(k[1]||k[0])+"</button>").join("")+"</div>";}
+/* Am Rechner mit echter Tastatur tippen (Mac). Nur dort, nie in einem Eingabefeld und nie mit Befehlstaste. */
+document.addEventListener("keydown",e=>{if(ui.tab!=="rechner"||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;const t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
+  const k=/^[0-9]$/.test(e.key)?e.key:{",":".",".":".","+":"+","-":"-","*":"*","x":"*","X":"*","/":"/",":":"/","Enter":"=","=":"=","Backspace":"del","Delete":"c","Escape":"c","c":"c","C":"c","%":"pct"}[e.key];if(!k)return;e.preventDefault();rKey(k);});
 
 /* Beruf: Fragen zur Orientierung (die Antwort wird eine eigene Notiz) und offizielle Seiten (Links im Web geprüft am 24.12.2026, Texte in eigenen Worten). */
 const BFR=["Bei welcher Arbeit vergesse ich die Zeit?","Wofür fragen mich andere um Hilfe?","Was will ich auf keinen Fall jeden Tag machen?","Arbeite ich lieber mit Menschen, mit Dingen oder mit Ideen?","Wie sieht ein guter Arbeitstag für mich aus?","Was ist mir wichtiger: Sicherheit, Freiheit oder Sinn?"];
@@ -1063,7 +1130,7 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   clock();const hr=new Date().getHours();document.body.dataset.tab=ui.tab;document.body.dataset.time=ui.tab!=="start"?"":hr<5||hr>=22?"n":hr<11?"m":hr<18?"":"e";
   const nh=navHtml(ui.tab==="start"&&ui.sub?ui.sub:ui.tab);if(nh!==navWas){$("#tabs").innerHTML=nh;navWas=nh;}
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
-  const V={journal:vJournalTab,sport:vSport,style:vStyle,geld:vGeld,notizen:vNotizen,beruf:vBeruf,alles:vAlles},U={coach:vChat,planen:vPlanen,links:vLinks};
+  const V={journal:vJournalTab,sport:vSport,style:vStyle,geld:vGeld,notizen:vNotizen,beruf:vBeruf,rechner:vRechner,alles:vAlles},U={coach:vChat,planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
   if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo())wetterSolo();kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
@@ -1088,6 +1155,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="xg"){if(!XG.some(x=>x[0]===v))return;const g=ui.xg||(ui.xg=[]),i=g.indexOf(v);if(i>=0)g.splice(i,1);else g.push(v);ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="xgo"){if(!ui.xl)return;const t=today(),p=xPlan(ui.xl,ui.xg||[]);if(!p.length){ui.xnote="Du hast schon alles trainiert. Heute ist eine Pause die bessere Wahl.";render();return;}let s=sess(t);if(!s)s=S.sessions[t]={day:4,log:{},u:0};s.day=4;s.x=p;ui.day=4;ui.mini=false;ui.pick=null;ui.xnote="";touch("sessions",t);render();$("#main").scrollTop=0;}
   else if(a==="xredo"){const t=today(),s=sess(t);if(s&&!cnt(s)){delete s.x;delete s.fin;delete s.done;touch("sessions",t);}ui.xT=null;render();}
+  else if(a==="rk")rKey(v);
   else if(a==="auslre")auslLive(true);
   else if(a==="kalre")kalLive(true);
   else if(a==="kaloff"){kalOff();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
