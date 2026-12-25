@@ -522,7 +522,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798202081";
+const APPV="1798202269";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -658,14 +658,15 @@ function brHeute(){const t=today(),f=S.feed[t],w=f&&f.w,a=[],d=new Date(),hm=pad
     a.push(v?"Heute "+v[0]+" in "+ort+(v[1]?" "+v[1]:"")+(g?", "+g:"")+".":"Zum Wetter in "+ort+": "+ohne(w.text||WXN[k])+(g?", "+g:"")+".");
     if(k==="rain"||k==="storm")a.push("Pack einen Schirm ein.");else if(k==="snow"||(w.max!==null&&w.max<=3))a.push("Zieh dich warm an.");}
   if(F.cal){const ev=F.cal.filter(e=>e.day===t),up=ev.filter(e=>!e.time||e.time>=hm),n=ev.length,x=up.find(e=>e.time)||up[0],wann=x?(x.time?"um "+x.time+" Uhr ":"ganztags ")+ohne(cut(x.title,48))+".":"";
-    a.push(!n?"Du hast heute keinen Termin.":!x?(n===1?"Dein Termin von heute ist schon vorbei.":"Deine "+n+" Termine von heute sind schon vorbei."):n===1?"Du hast heute einen Termin: "+wann:"Du hast heute "+n+" Termine, als Nächstes "+wann);}
+    const h=a.length?"":" heute",v=a.length?"":" von heute";   // steht das Wetter davor, kommt „heute“ nicht noch einmal
+    a.push(!n?"Du hast"+h+" keinen Termin.":!x?(n===1?"Dein Termin"+v+" ist schon vorbei.":"Deine "+n+" Termine"+v+" sind schon vorbei."):n===1?"Du hast"+h+" einen Termin: "+wann:"Du hast"+h+" "+n+" Termine, als Nächstes "+wann);}
   return a;}
 /* Was wirklich in den Einträgen steht: ein Satz zum Sport (oder keiner) und die Sätze aus den anderen Bereichen. */
 function brFacts(){const t=today(),g=add(t,-1),m=mon(t),L=live(),s=sess(t),gest=L.includes(g),wk=L.filter(id=>id>=m&&id<=add(m,6)).length,ziel=wk>=3?", damit steht dein Wochenziel.":".",andere=[];
-  const sport=s&&s.done?"Heute warst du schon im Gym"+ziel:gest?(wk===2?"Gestern warst du im Gym, schon zum zweiten Mal diese Woche.":"Gestern warst du im Gym"+ziel):wk>=3?"Diese Woche warst du "+(["","","","dreimal","viermal","fünfmal","sechsmal","siebenmal"][wk]||wk+"-mal")+" im Gym, dein Wochenziel steht.":wk>=1?"Diese Woche warst du schon "+(wk===1?"einmal":"zweimal")+" im Gym.":L.length?"Seit dem Start warst du "+(L.length===1?"einmal":L.length+"-mal")+" im Gym.":"";
+  const sport=s&&s.done?"Im Gym warst du auch schon"+ziel:gest?(wk===2?"Gestern warst du im Gym, schon zum zweiten Mal diese Woche.":"Gestern warst du im Gym"+ziel):wk>=3?"Diese Woche warst du "+(["","","","dreimal","viermal","fünfmal","sechsmal","siebenmal"][wk]||wk+"-mal")+" im Gym, dein Wochenziel steht.":wk>=1?"Diese Woche warst du schon "+(wk===1?"einmal":"zweimal")+" im Gym.":L.length?"Seit dem Start warst du "+(L.length===1?"einmal":L.length+"-mal")+" im Gym.":"";
   let b=null;for(const k of Object.keys(EX)){const ids=L.filter(id=>(S.sessions[id].log[k]||[]).some(x=>x.w>0));if(ids.length<2)continue;const top=id=>Math.max(...S.sessions[id].log[k].map(x=>x.w||0)),a0=top(ids[0]),b0=top(ids[ids.length-1]);if(b0>a0&&(!b||(b0-a0)/a0>b.q))b={k,a:a0,b:b0,q:(b0-a0)/a0};}
   if(b)andere.push("Bei „"+EX[b.k].n+"“ schaffst du inzwischen "+fmt(b.b)+" statt "+fmt(b.a)+" Kilo.");
-  const jd=jDays();if(jd.includes(t))andere.push("Du hast heute schon ins Journal geschrieben.");else if(jd.includes(g))andere.push("Gestern hast du aufgeschrieben, was los war.");else if(jd.length>=3)andere.push("An "+jd.length+" Tagen hast du schon ins Journal geschrieben.");
+  const jd=jDays();if(jd.includes(t))andere.push("Ins Journal hast du auch schon geschrieben.");else if(jd.includes(g))andere.push("Im Journal steht ein frischer Eintrag von dir.");else if(jd.length>=3)andere.push("An "+jd.length+" Tagen hast du schon ins Journal geschrieben.");
   const dn=things().filter(x=>x.done&&x.done>=m&&x.done<=t).length;if(dn)andere.push("Seit Montag hast du "+(dn===1?"eine Sache":dn+" Sachen")+" abgehakt.");
   const ps=projs().reduce((n,p)=>n+(p.steps||[]).filter(x=>x.done).length,0);if(ps)andere.push(ps===1?"In deinen Projekten ist ein Schritt erledigt.":"In deinen Projekten sind "+ps+" Schritte erledigt.");
   const ab=daysTo(ABI);if(ab>1)andere.push("Noch "+ab+" Tage, dann hast du dein Fachabi.");else if(ab===1)andere.push("Morgen ist dein Fachabi-Tag.");else if(ab===0)andere.push("Heute ist dein Fachabi-Tag.");
@@ -674,7 +675,10 @@ function brMsg(k){const f=brFacts(),ab=daysTo(ABI),at=(a,i)=>a[((i%a.length)+a.l
   if(f.sport)ich.push(f.sport);for(let i=ich.length;i<2&&rest.length;i++)ich.push(rest.splice(((k+i)%rest.length+rest.length)%rest.length,1)[0]);
   const kopf=heute.length?heute:ich.splice(0,1),p=[];
   p.push(kopf.length?"Kerim, "+klein(kopf[0])+(kopf.length>1?" "+kopf.slice(1).join(" "):""):"Kerim, kurz für dich:");
-  p.push(ich.concat(at(gen,k)).join(" "));
+  /* Der allgemeine Satz darf kein Hauptwort wiederholen, das davor schon steht (Fachabi, gestern, Projekte, Schritte …): der erste passende ab dem Tagesplatz. */
+  const leer=new Set("deine deinen deinem deiner diese dieser diesem schon nicht heute alles einen einem einer".split(" ")),key=x=>(x.toLowerCase().match(/[a-zäöüß]{5,}/g)||[]).filter(w=>!leer.has(w)).map(w=>w.slice(0,6)),vor=new Set(key(kopf.concat(ich).join(" ")));
+  let al="";for(let i=0;i<gen.length&&!al;i++){const c=at(gen,k+i);if(!key(c).some(w=>vor.has(w)))al=c;}
+  p.push(ich.concat(al||at(gen,k)).join(" "));
   const so=solo();if(so)newsLocal();if(so&&NS.s&&ymd(new Date(NS.at))===today())p.push("Und etwas Schönes: "+NS.s);
   return{p,end:at(BEND,k)};}
 const BOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
