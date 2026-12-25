@@ -234,8 +234,8 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .kre{flex:none;min-height:36px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600}.kre:disabled{opacity:.55}
 #upd{position:fixed;left:50%;bottom:calc(max(34px,env(safe-area-inset-bottom)) + 88px);transform:translateX(-50%);z-index:60;min-height:42px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--font);font-size:15px;font-weight:700;white-space:nowrap;box-shadow:var(--sh2)}
 .upst .link{display:inline;padding:0;min-height:0}
-#pinslot{display:grid;justify-items:center;min-height:150px;align-content:start}
-.pinbox{max-width:100%;overflow:hidden;border:2px solid var(--ink);border-radius:18px;background:#fff;line-height:0}
+#pinslot{display:grid;justify-items:center;min-height:150px;align-content:start;width:100%}
+.pinbox{box-sizing:border-box;width:100%;overflow:hidden;border:2px solid var(--ink);border-radius:18px;background:#fff;line-height:0;text-align:center}
 .pinbox>a{display:block;padding:18px;line-height:1.4;font-size:14.5px;color:var(--muted)}
 .aun{font-size:12.5px;line-height:1.3;opacity:.72}
 .auk{display:flex;align-items:center;gap:10px}
@@ -525,7 +525,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798207770";
+const APPV="1798208001";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -943,14 +943,14 @@ const FAKTEN=["Honig verdirbt praktisch nicht. In ägyptischen Gräbern wurde Ho
 "Dein Herz schlägt ungefähr 100.000 Mal am Tag.",
 "Ein Jahr dauert nicht genau 365 Tage, sondern knapp 6 Stunden länger. Deshalb gibt es Schaltjahre.",
 "Eisbären und Pinguine begegnen sich in der Natur nie: Eisbären leben in der Arktis, Pinguine auf der Südhalbkugel."];
-/* Inspiration in Style (Kerims Wunsch vom 25.12.2026: sich Bilder ansehen, ohne selbst zu Pinterest zu gehen). Gezeigt werden öffentliche Pinterest-Pinnwände über Pinterests eigenes Einbetten (das Skript pinit.js baut aus einem Link die Pinnwand). Die App kopiert keine Bilder, Pinterest liefert sie. Geladen wird erst, wenn Style offen ist, und nur in der GitHub-Fassung (APPV gesetzt): In der Claude-Fassung sind fremde Skripte gesperrt, dort steht nur der Link. Die gebaute Pinnwand bleibt als Knoten erhalten und wird nach jedem Neuzeichnen wieder eingehängt, damit sie nicht jedes Mal neu lädt. [Kennung, Name, Symbol, Pinnwand bei Pinterest] */
-const PINB=[["outfits","Outfits","shirt","lifestylebyps/mens-street-style"],["frisuren","Frisuren","comb","menshairstyletrends/mens-hairstyles"],["pflege","Pflege","drop","beauty/skincare-for-men"]],PIN={el:{},lib:0,at:0};
+/* Inspiration in Style (Kerims Wunsch vom 25.12.2026: sich Bilder ansehen, ohne selbst zu Pinterest zu gehen). Gezeigt werden öffentliche Pinterest-Pinnwände über Pinterests eigenes Einbetten (das Skript pinit.js baut aus einem Link die Pinnwand). Die App kopiert keine Bilder, Pinterest liefert sie. Geladen wird erst, wenn Style offen ist, und nur in der GitHub-Fassung (APPV gesetzt): In der Claude-Fassung sind fremde Skripte gesperrt, dort steht nur der Link. Die gebaute Pinnwand bleibt als Knoten erhalten und wird nach jedem Neuzeichnen wieder eingehängt, damit sie nicht jedes Mal neu lädt; wie weit er in ihr geblättert hat, wird dabei gemerkt. Pinterest baut die Pinnwand nie breiter als ihren Rahmen, deshalb bekommt der Rahmen (.pinbox) die volle Breite. [Kennung, Name, Symbol, Pinnwand bei Pinterest] */
+const PINB=[["outfits","Outfits","shirt","lifestylebyps/mens-street-style"],["frisuren","Frisuren","comb","menshairstyletrends/mens-hairstyles"],["pflege","Pflege","drop","beauty/skincare-for-men"]],PIN={el:{},st:{},sc:{},lib:0,at:0};
 const pinOut=()=>{const s=document.getElementById("pinslot");if(s)s.innerHTML='<p class="sub">Die Bilder lassen sich gerade nicht laden. Über den Link unten kommst du zur Pinnwand.</p>';};
 function pinMount(){const slot=document.getElementById("pinslot");if(!slot||!APPV)return;const k=slot.dataset.k,b=PINB.find(x=>x[0]===k);if(!b)return;
   if(PIN.lib===-1){if(Date.now()-PIN.at<3e4){pinOut();return;}PIN.lib=0;PIN.el={};}
   let el=PIN.el[k];
-  if(!el){const w=Math.max(240,Math.min(560,Math.floor(slot.clientWidth||340))),col=Math.max(80,Math.floor((w-36)/3));el=PIN.el[k]=document.createElement("div");el.className="pinbox";el.innerHTML='<a data-pin-do="embedBoard" data-pin-board-width="'+w+'" data-pin-scale-height="420" data-pin-scale-width="'+col+'" href="https://www.pinterest.com/'+b[3]+'/">Lädt …</a>';}
-  slot.textContent="";slot.appendChild(el);
+  if(!el){const w=Math.max(220,Math.min(560,Math.floor(slot.clientWidth||340)-24)),col=Math.max(60,Math.floor(w/3)-12);el=PIN.el[k]=document.createElement("div");el.className="pinbox";el.style.maxWidth=(w+24)+"px";el.addEventListener("scroll",e=>{PIN.st[k]=e.target;PIN.sc[k]=e.target.scrollTop;},true);el.innerHTML='<a data-pin-do="embedBoard" data-pin-board-width="'+w+'" data-pin-scale-height="420" data-pin-scale-width="'+col+'" href="https://www.pinterest.com/'+b[3]+'/">Lädt …</a>';}
+  const y=PIN.sc[k]||0;slot.textContent="";slot.appendChild(el);if(y&&PIN.st[k])PIN.st[k].scrollTop=y;
   const bau=()=>{const c=document.querySelector("#pinslot .pinbox");if(c&&c.querySelector("a[data-pin-do]")&&typeof window.pinBuild==="function")window.pinBuild(c);};
   if(PIN.lib===2)bau();
   else if(PIN.lib===0){PIN.lib=1;const sc=document.createElement("script");sc.async=true;sc.src="https://assets.pinterest.com/js/pinit.js";sc.setAttribute("data-pin-build","pinBuild");sc.onload=()=>{PIN.lib=2;bau();};sc.onerror=()=>{PIN.lib=-1;PIN.at=Date.now();pinOut();};document.head.appendChild(sc);}}
