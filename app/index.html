@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f4f4ef">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
-<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Care mit Tipps zu Pflege und Styling samt Quellen; Mental mit Gedanken und Journal; Notizen; Wissen mit Fakten; Coach als KI-Begleiter; Projekte; Beruf zur Berufsorientierung; Links; Rechner als Taschenrechner. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
+<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Care mit Tipps zu Pflege und Styling samt Quellen; Mental mit Gedanken und Journal; Notizen; Projekte; Links; Rechner als Taschenrechner. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -281,7 +281,7 @@ const DAYS = {
 const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
 const MINI = [["latzug-breit",3],["seitheben",3]];
 const FOOD = [["3 Eier",19],["Dose Hering",22],["Dose Thunfisch",25],["150 g Hähnchen",35],["100 g Linsen, trocken",24],["200 g Tofu",26],["2 Hummusbrote",12],["Shake mit Sojadrink",22]];
-const TABS = ["start","journal","sport","style","geld","notizen","beruf","rechner","alles"],SUBS=["coach","planen","links"],SPORT=["training","essen"];
+const TABS = ["start","journal","sport","style","notizen","rechner","alles"],SUBS=["coach","planen","links"],SPORT=["training","essen"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fin = n => typeof n==="number"&&Number.isFinite(n);
@@ -965,16 +965,13 @@ function vGeld(){const k=Math.floor(dt(today()).getTime()/864e5),n=WALL.length;
   for(let i=0;i<n;i++){const x=WALL[(k*6+i)%n];o+='<section class="gc g'+(i%4)+'"><i class="rub">'+x[0]+'</i><h2 class="h2 ft">'+x[1]+"</h2><p>"+x[2]+"</p></section>";}
   return o+'<div class="qbox"><span class="kick">Frag deinen Coach</span>'+chips(["Erzähl mir etwas Spannendes, das ich noch nicht weiß","Erklär mir Zinseszins ganz einfach","Wie lerne ich am schlauesten für Prüfungen?"])+"</div>";}
 
-/* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. coach, planen und links sind Unterseiten von Start. */
+/* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. planen und links sind Unterseiten von Start. Wissen (geld), Coach und Beruf stehen seit dem 25.12.2026 auf Kerims Wunsch nicht mehr in der Übersicht: Wissen und Beruf lassen sich nicht mehr öffnen (ihr Code weiter unten bleibt ungenutzt liegen), der Coach bleibt Unterseite von Start. */
 const BER=[["start","Start","Dein Tag auf einen Blick","<path d=\"M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z\"/>"],
 ["sport","Sport","Training, Essen, Auslastung","<path d=\"M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5\"/>"],
 ["style","Care","Pflege und Styling","<path d=\"M12 3.5c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5 4.6-.7 7.8-3.9 8.5-8.5z\"/>"],
 ["journal","Mental","Gedanken und Journal","<path d=\"M17.2 5.3A8.5 8.5 0 1 0 20.3 10.1\"/>"],
 ["notizen","Notizen","Ideen, Listen, To-dos","<path d=\"M6 3.5h9l3.5 3.5v13.5H6z\"/><path d=\"M9 11h6M9 14.5h6M9 18h3.5\"/>"],
-["geld","Wissen","Fakten zum Scrollen","<path d=\"M9.3 18.5h5.4M10.3 21h3.4\"/><path d=\"M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.3 1.1 2.1V16h5.4v-.3c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z\"/>"],
-["coach","Coach","Frag, was du willst","<path d=\"M4 5.5h16v11h-8.5L7 20v-3.5H4z\"/>"],
 ["planen","Projekte","Erinnerungen und Schritte","<path d=\"M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20\"/>"],
-["beruf","Beruf","Was passt zu dir?","<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>"],
 ["links","Links","Deine Schnellzugriffe","<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>"],
 ["rechner","Rechner","Schnell etwas ausrechnen","<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2.5\"/><path d=\"M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>"]],BERID=BER.map(x=>x[0]),BAR0=["start","sport","style","journal"],HUBI='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
 let BAR=(()=>{try{const a=JSON.parse(localStorage.getItem("plc-leiste")||"null");if(Array.isArray(a)){const o=[];for(const x of a)if(BERID.includes(x)&&!o.includes(x)&&o.length<4)o.push(x);return o;}}catch(e){}return BAR0.slice();})();
@@ -1130,7 +1127,7 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   clock();const hr=new Date().getHours();document.body.dataset.tab=ui.tab;document.body.dataset.time=ui.tab!=="start"?"":hr<5||hr>=22?"n":hr<11?"m":hr<18?"":"e";
   const nh=navHtml(ui.tab==="start"&&ui.sub?ui.sub:ui.tab);if(nh!==navWas){$("#tabs").innerHTML=nh;navWas=nh;}
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
-  const V={journal:vJournalTab,sport:vSport,style:vStyle,geld:vGeld,notizen:vNotizen,beruf:vBeruf,rechner:vRechner,alles:vAlles},U={coach:vChat,planen:vPlanen,links:vLinks};
+  const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={coach:vChat,planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
   if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo())wetterSolo();kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
