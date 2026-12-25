@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f4f4ef">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
-<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Care mit Tipps zu Pflege und Styling samt Quellen; Journal zum Aufschreiben; Notizen; Projekte; Links; Rechner als Taschenrechner. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
+<meta name="claude:search" content="PocketLifeCoach ist eine persönliche Alltags-App fürs Handy. Bereiche: Start mit Gruß, Countdown, Wetter, einem Gedanken aus Zen, Buddhismus oder Philosophie, Terminen und Nachrichten; Sport mit Trainingsplan und Auslastung; Style mit Tipps zu Pflege und Styling samt Quellen; Journal zum Aufschreiben; Notizen; Projekte; Links; Rechner als Taschenrechner. Die Übersicht Alles zeigt alle Bereiche als Raster, die Leiste unten lässt sich dort anpassen. Gepunktetes Papier, Karten mit hartem Schatten, Schwarz, Weiß und Limette. Früher Kerims Buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -877,7 +877,7 @@ const FAKTEN=["Honig verdirbt praktisch nicht. In ägyptischen Gräbern wurde Ho
 "Eisbären und Pinguine begegnen sich in der Natur nie: Eisbären leben in der Arktis, Pinguine auf der Südhalbkugel."];
 function vStyle(){const t=today(),k=Math.floor(dt(t).getTime()/864e5),n=TIPS.length,top=TIPS[k%n],th=THEMEN.find(x=>x[0]&&x[0]===ui.tf),tf=th?th[0]:"",rest=[];for(let i=tf?0:1;i<n;i++){const x=TIPS[(k+i)%n];if(!tf||x[0]===tf)rest.push(x);}
   const f=S.feed[t],m=f&&f.m,neu=m?m.pflege.concat(m.style):[],op=openT().filter(x=>x.area==="Pflege"),dn=things().filter(x=>x.done===t&&x.area==="Pflege"),have=things().map(x=>x.name.toLowerCase()),q=QUICK.filter(x=>x[1]==="Pflege"&&!have.includes(x[0].toLowerCase()));
-  let o='<section class="hi hero"><p class="eyebrow">'+ic("spark")+'Pflege und Styling</p><h1 class="h2">Care</h1></section>';
+  let o='<section class="hi hero"><p class="eyebrow">'+ic("hanger")+'Pflege und Styling</p><h1 class="h2">Style</h1></section>';
   o+='<section class="fact"><span class="tagrow"><i class="rub">'+ic("spark")+'Tipp des Tages</i><i class="rub k-'+top[0]+'">'+ic(top[3])+TL(top[0])+'</i></span><h2 class="h2 ft">'+top[1]+"</h2><p>"+top[2]+"</p>"+src(top)+"</section>";
   const show=ui.tall?rest:rest.slice(0,5);
   o+='<section><h2 class="h2">'+(th?th[3]||th[1]:"Mehr Tipps")+'</h2><p class="sub">Jeder Tipp hat eine echte Quelle zum Antippen.</p>'+tiles("tf",THEMEN,tf)+'<div class="rows">'+show.map(x=>wrow(x[0],TL(x[0]),"",x[3],x[1],x[2],x[6],x[4]+", "+x[5])).join("")+"</div>"+(rest.length>show.length?'<button class="link" data-a="tall">Alle '+rest.length+" Tipps zeigen</button>":"")+"</section>";
@@ -984,10 +984,10 @@ function vGeld(){const k=Math.floor(dt(today()).getTime()/864e5),n=WALL.length;
   for(let i=0;i<n;i++){const x=WALL[(k*6+i)%n];o+='<section class="gc g'+(i%4)+'"><i class="rub">'+x[0]+'</i><h2 class="h2 ft">'+x[1]+"</h2><p>"+x[2]+"</p></section>";}
   return o+'<div class="qbox"><span class="kick">Frag deinen Coach</span>'+chips(["Erzähl mir etwas Spannendes, das ich noch nicht weiß","Erklär mir Zinseszins ganz einfach","Wie lerne ich am schlauesten für Prüfungen?"])+"</div>";}
 
-/* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. planen und links sind Unterseiten von Start. Wissen (geld), Coach und Beruf stehen seit dem 25.12.2026 auf Kerims Wunsch nicht mehr in der Übersicht: Wissen und Beruf lassen sich nicht mehr öffnen. Der Coach ist seitdem auch aus dem Schnellzugriff, aus Care und aus den Projekten heraus und lässt sich nirgends mehr öffnen. Der Code der drei bleibt ungenutzt liegen. */
+/* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. planen und links sind Unterseiten von Start. Wissen (geld), Coach und Beruf stehen seit dem 25.12.2026 auf Kerims Wunsch nicht mehr in der Übersicht: Wissen und Beruf lassen sich nicht mehr öffnen. Der Coach ist seitdem auch aus dem Schnellzugriff, aus Style (bis 25.12.2026: Care) und aus den Projekten heraus und lässt sich nirgends mehr öffnen. Der Code der drei bleibt ungenutzt liegen. */
 const BER=[["start","Start","Dein Tag auf einen Blick","<path d=\"M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z\"/>"],
 ["sport","Sport","Training, Essen, Auslastung","<path d=\"M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5\"/>"],
-["style","Care","Pflege und Styling","<path d=\"M12 3.5c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5 4.6-.7 7.8-3.9 8.5-8.5z\"/>"],
+["style","Style","Pflege und Styling","<path d=\"M12 8.5V7.8a2.3 2.3 0 1 0-2.3-2.3\"/><path d=\"M12 8.5l8.3 6.2a1.3 1.3 0 0 1-.8 2.3h-15a1.3 1.3 0 0 1-.8-2.3z\"/>"],
 ["journal","Journal","Aufschreiben, was los war","<path d=\"M12 6.5c-1.8-1.3-4.3-2-8-2v13c3.7 0 6.2.7 8 2 1.8-1.3 4.3-2 8-2v-13c-3.7 0-6.2.7-8 2z\"/><path d=\"M12 6.5v13\"/>"],
 ["notizen","Notizen","Ideen, Listen, To-dos","<path d=\"M6 3.5h9l3.5 3.5v13.5H6z\"/><path d=\"M9 11h6M9 14.5h6M9 18h3.5\"/>"],
 ["planen","Projekte","Erinnerungen und Schritte","<path d=\"M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20\"/>"],
