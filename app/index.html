@@ -234,6 +234,9 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .kre{flex:none;min-height:36px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600}.kre:disabled{opacity:.55}
 #upd{position:fixed;left:50%;bottom:calc(max(34px,env(safe-area-inset-bottom)) + 88px);transform:translateX(-50%);z-index:60;min-height:42px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--lime);color:var(--ink);font-family:var(--font);font-size:15px;font-weight:700;white-space:nowrap;box-shadow:var(--sh2)}
 .upst .link{display:inline;padding:0;min-height:0}
+#pinslot{display:grid;justify-items:center;min-height:150px;align-content:start}
+.pinbox{max-width:100%;overflow:hidden;border:2px solid var(--ink);border-radius:18px;background:#fff;line-height:0}
+.pinbox>a{display:block;padding:18px;line-height:1.4;font-size:14.5px;color:var(--muted)}
 .aun{font-size:12.5px;line-height:1.3;opacity:.72}
 .auk{display:flex;align-items:center;gap:10px}
 .aup{flex:none;display:grid;place-items:center;min-width:60px;height:42px;padding:0 9px;border-radius:12px;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -522,7 +525,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798206659";
+const APPV="1798207770";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -940,9 +943,22 @@ const FAKTEN=["Honig verdirbt praktisch nicht. In ägyptischen Gräbern wurde Ho
 "Dein Herz schlägt ungefähr 100.000 Mal am Tag.",
 "Ein Jahr dauert nicht genau 365 Tage, sondern knapp 6 Stunden länger. Deshalb gibt es Schaltjahre.",
 "Eisbären und Pinguine begegnen sich in der Natur nie: Eisbären leben in der Arktis, Pinguine auf der Südhalbkugel."];
+/* Inspiration in Style (Kerims Wunsch vom 25.12.2026: sich Bilder ansehen, ohne selbst zu Pinterest zu gehen). Gezeigt werden öffentliche Pinterest-Pinnwände über Pinterests eigenes Einbetten (das Skript pinit.js baut aus einem Link die Pinnwand). Die App kopiert keine Bilder, Pinterest liefert sie. Geladen wird erst, wenn Style offen ist, und nur in der GitHub-Fassung (APPV gesetzt): In der Claude-Fassung sind fremde Skripte gesperrt, dort steht nur der Link. Die gebaute Pinnwand bleibt als Knoten erhalten und wird nach jedem Neuzeichnen wieder eingehängt, damit sie nicht jedes Mal neu lädt. [Kennung, Name, Symbol, Pinnwand bei Pinterest] */
+const PINB=[["outfits","Outfits","shirt","lifestylebyps/mens-street-style"],["frisuren","Frisuren","comb","menshairstyletrends/mens-hairstyles"],["pflege","Pflege","drop","beauty/skincare-for-men"]],PIN={el:{},lib:0,at:0};
+const pinOut=()=>{const s=document.getElementById("pinslot");if(s)s.innerHTML='<p class="sub">Die Bilder lassen sich gerade nicht laden. Über den Link unten kommst du zur Pinnwand.</p>';};
+function pinMount(){const slot=document.getElementById("pinslot");if(!slot||!APPV)return;const k=slot.dataset.k,b=PINB.find(x=>x[0]===k);if(!b)return;
+  if(PIN.lib===-1){if(Date.now()-PIN.at<3e4){pinOut();return;}PIN.lib=0;PIN.el={};}
+  let el=PIN.el[k];
+  if(!el){const w=Math.max(240,Math.min(560,Math.floor(slot.clientWidth||340))),col=Math.max(80,Math.floor((w-36)/3));el=PIN.el[k]=document.createElement("div");el.className="pinbox";el.innerHTML='<a data-pin-do="embedBoard" data-pin-board-width="'+w+'" data-pin-scale-height="420" data-pin-scale-width="'+col+'" href="https://www.pinterest.com/'+b[3]+'/">Lädt …</a>';}
+  slot.textContent="";slot.appendChild(el);
+  const bau=()=>{const c=document.querySelector("#pinslot .pinbox");if(c&&c.querySelector("a[data-pin-do]")&&typeof window.pinBuild==="function")window.pinBuild(c);};
+  if(PIN.lib===2)bau();
+  else if(PIN.lib===0){PIN.lib=1;const sc=document.createElement("script");sc.async=true;sc.src="https://assets.pinterest.com/js/pinit.js";sc.setAttribute("data-pin-build","pinBuild");sc.onload=()=>{PIN.lib=2;bau();};sc.onerror=()=>{PIN.lib=-1;PIN.at=Date.now();pinOut();};document.head.appendChild(sc);}}
 function vStyle(){const t=today(),k=Math.floor(dt(t).getTime()/864e5),n=TIPS.length,th=THEMEN.find(x=>x[0]&&x[0]===ui.tf),tf=th?th[0]:"",rest=[];for(let i=0;i<n;i++){const x=TIPS[(k+i)%n];if(!tf||x[0]===tf)rest.push(x);}
   const f=S.feed[t],m=f&&f.m,neu=m?m.pflege.concat(m.style):[],op=openT().filter(x=>x.area==="Pflege"),dn=things().filter(x=>x.done===t&&x.area==="Pflege"),have=things().map(x=>x.name.toLowerCase()),q=QUICK.filter(x=>x[1]==="Pflege"&&!have.includes(x[0].toLowerCase()));
   let o='<section class="hi hero"><p class="eyebrow">'+ic("star")+'Pflege und Styling</p><h1 class="h2">Style</h1></section>';
+  const pk=PINB.find(x=>x[0]===ui.pf)||PINB[0];
+  o+='<section><h2 class="h2">Inspiration</h2><p class="sub">Bilder von Pinterest. Tippst du eins an, öffnet sich Pinterest.</p>'+tiles("pf",PINB,pk[0])+(APPV?'<div id="pinslot" data-k="'+pk[0]+'"><p class="sub">Lädt …</p></div>':'<p class="sub">Die Bilder erscheinen in der GitHub-Fassung der App.</p>')+'<a class="link" href="https://www.pinterest.com/'+pk[3]+'/" target="_blank" rel="noopener">Ganze Pinnwand auf Pinterest ↗</a></section>';
   const show=ui.tall?rest:rest.slice(0,5);
   o+='<section><h2 class="h2">'+(th?th[3]||th[1]:"Tipps")+'</h2><p class="sub">Jeder Tipp hat eine echte Quelle zum Antippen.</p>'+tiles("tf",THEMEN,tf)+'<div class="rows">'+show.map(x=>wrow(x[0],TL(x[0]),"",x[3],x[1],x[2],x[6],x[4]+", "+x[5])).join("")+"</div>"+(rest.length>show.length?'<button class="link" data-a="tall">Alle '+rest.length+" Tipps zeigen</button>":"")+"</section>";
   o+='<section><h2 class="h2">Neuheiten</h2>'+(neu.length?'<div class="rows">'+neu.map(newsRow).join("")+"</div>":'<p class="sub">'+(N.busy?"Claude sucht gerade im Web …":"Was gerade neu ist bei Pflege und Styling. Claude sucht es im Web, wenn du tippst.")+"</p>")+(N.err?'<p class="note bad" role="status">'+esc(N.err)+"</p>":"")+'<button class="btn block" data-a="neu"'+(N.busy?" disabled":"")+">"+(N.busy?"Sucht …":neu.length?"Neu suchen":"Neuheiten suchen")+"</button></section>";
@@ -1212,7 +1228,7 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
   const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
-  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);}
+  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);if(ui.tab==="style")pinMount();}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.dx=null;ui.dnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
@@ -1251,6 +1267,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="askc"){ui.tab="start";ui.sub="coach";send(b.textContent);}
   else if(a==="feedre")refresh();
   else if(a==="neu")fetchNeu();
+  else if(a==="pf"){ui.pf=v;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="tf"){ui.tf=v;ui.tall=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="tall"){ui.tall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="brtick"){brTick();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
