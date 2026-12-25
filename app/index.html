@@ -281,7 +281,7 @@ const DAYS = {
 const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
 const MINI = [["latzug-breit",3],["seitheben",3]];
 const FOOD = [["3 Eier",19],["Dose Hering",22],["Dose Thunfisch",25],["150 g Hähnchen",35],["100 g Linsen, trocken",24],["200 g Tofu",26],["2 Hummusbrote",12],["Shake mit Sojadrink",22]];
-const TABS = ["start","journal","sport","style","notizen","rechner","alles"],SUBS=["coach","planen","links"],SPORT=["training","essen"];
+const TABS = ["start","journal","sport","style","notizen","rechner","alles"],SUBS=["planen","links"],SPORT=["training","essen"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fin = n => typeof n==="number"&&Number.isFinite(n);
@@ -631,8 +631,8 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   const nk=RUBS.includes(ui.nf)?ui.nf:"Lokal",nl=f?f.n.slice().sort((a,b)=>(RUBS.indexOf(a.k)+9)%9-(RUBS.indexOf(b.k)+9)%9).filter(x=>!nk||x.k===nk):[];
   const so=solo();if(!so)o+='<section><h2 class="h2">Nachrichten</h2>'+tiles("nf",NKAT,nk)+(nl.length?'<div class="rows">'+nl.map(newsRow).join("")+"</div>":'<p class="sub">'+(F.busy?"Lädt …":f&&f.n.length?"Dazu gibt es heute keine Meldung.":"Noch nicht geladen.")+"</p>")+"</section>";
   const ln=Object.keys(S.links).filter(id=>!S.links[id].deleted).map(id=>S.links[id]).sort((x,y)=>x.t-y.t);
-  o+='<section><h2 class="h2">Schnellzugriff</h2><div class="sugg">'+(so?'<a class="ext" href="'+VOLL+'" target="_blank" rel="noopener">Coach ↗</a>':'<button data-a="sub" data-v="coach">Coach fragen</button>')+ln.slice(0,12).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+"</a>").join("")+"</div>"+'<button class="link" data-a="sub" data-v="links">Links bearbeiten</button></section>';
-  o+=so?'<p class="sub">Nachrichten und Coach gibt es nur in der Claude-Fassung. Deine Einträge bleiben auf diesem Gerät. Das Wetter kommt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="'+VOLL+'" target="_blank" rel="noopener">Claude-Fassung öffnen</a></p>':'<button class="btn block" data-a="feedre"'+(F.busy?" disabled":"")+">"+(F.busy?"Lädt …":"Aktualisieren")+'</button><p class="sub">'+(f&&f.at?"Stand "+pad(new Date(f.at).getHours())+":"+pad(new Date(f.at).getMinutes())+" Uhr. ":"")+"Wetter und Nachrichten holt Claude einmal am Tag aus dem Web, wenn du die App öffnest. Das kann Fehler enthalten.</p>";
+  o+='<section><h2 class="h2">Schnellzugriff</h2>'+(ln.length?'<div class="sugg">'+ln.slice(0,12).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+"</a>").join("")+"</div>":'<p class="sub">'+(loaded("links")?"Noch keine Links. Leg dir hier Seiten ab, die du oft brauchst.":"Lädt …")+"</p>")+'<button class="link" data-a="sub" data-v="links">'+(ln.length?"Links bearbeiten":"Links hinzufügen")+"</button></section>";
+  o+=so?'<p class="sub">Nachrichten gibt es nur in der Claude-Fassung. Deine Einträge bleiben auf diesem Gerät. Das Wetter kommt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="'+VOLL+'" target="_blank" rel="noopener">Claude-Fassung öffnen</a></p>':'<button class="btn block" data-a="feedre"'+(F.busy?" disabled":"")+">"+(F.busy?"Lädt …":"Aktualisieren")+'</button><p class="sub">'+(f&&f.at?"Stand "+pad(new Date(f.at).getHours())+":"+pad(new Date(f.at).getMinutes())+" Uhr. ":"")+"Wetter und Nachrichten holt Claude einmal am Tag aus dem Web, wenn du die App öffnest. Das kann Fehler enthalten.</p>";
   return o;}
 
 const msgs=()=>Object.keys(S.chat).filter(id=>!S.chat[id].deleted).map(id=>({id,...S.chat[id]})).sort((a,b)=>a.t-b.t);
@@ -690,19 +690,19 @@ function vProj(p){const done=p.steps.filter(s=>s.done),n=p.steps.length;
   const row=s=>'<div class="thing hd'+(s.done?" fin":"")+'" data-x="'+s.id+'"><button class="tick'+(s.done?" ok":"")+'" data-a="pstep" data-v="'+s.id+'" aria-label="'+esc(s.t)+(s.done?" zurückholen":" abhaken")+'"><i>✓</i></button><span class="name">'+esc(s.t)+'</span><button class="tick" style="margin-right:-12px" data-a="psrm" data-v="'+s.id+'" aria-label="'+esc(s.t)+' löschen">×</button></div>';
   let o='<section class="hi"><button class="link" data-a="pback">← Alle Projekte</button><label class="sub" for="p-title">Projekt'+(p.area!=="Projekt"?" · "+p.area:"")+'</label><input class="sel title" id="p-title" maxlength="120" autocomplete="off" value="'+esc(p.name)+'"><p class="sub">'+(n?done.length+" von "+n+" Schritten erledigt":"Noch keine Schritte")+'</p><div class="tape" role="img" aria-label="'+done.length+" von "+n+' Schritten erledigt"><i style="--fill:'+(n?done.length/n*100:0).toFixed(1)+'%"></i></div></section>';
   o+='<section><h2 class="h2">Schritte</h2>'+(n?'<div class="exs">'+p.steps.filter(s=>!s.done).concat(done).map(row).join("")+"</div>":'<p class="sub">Was ist das Erste, das du dafür tun kannst?</p>');
-  o+='<div class="field"><div><label for="s-new">Nächster Schritt</label><input class="sel" id="s-new" maxlength="200" autocomplete="off" placeholder="z. B. Termin ausmachen"></div><button class="btn fill" data-a="psadd">Dazu</button></div><button class="btn block" data-a="pbuddy">Mit dem Coach planen</button></section>';
+  o+='<div class="field"><div><label for="s-new">Nächster Schritt</label><input class="sel" id="s-new" maxlength="200" autocomplete="off" placeholder="z. B. Termin ausmachen"></div><button class="btn fill" data-a="psadd">Dazu</button></div></section>';
   o+='<section><h2 class="h2">Notizen zum Projekt</h2><textarea class="ta" id="p-note" maxlength="5000" aria-label="Notizen zum Projekt" placeholder="Ideen, Links, offene Fragen">'+esc(p.note)+"</textarea>"+(ui.del==="proj"?'<div class="two"><button class="btn fill" data-a="pdelyes">Ja, löschen</button><button class="btn" data-a="delno">Abbrechen</button></div>':'<button class="link" data-a="pdel">Projekt löschen</button>')+"</section>";
   return o;}
 function vPlanen(){const p=ui.pid&&S.projekte[ui.pid]&&!S.projekte[ui.pid].deleted?S.projekte[ui.pid]:null;if(p)return vProj(p);ui.pid=null;
   const t=today(),lp=loaded("projekte"),op=openT(),dn=things().filter(x=>x.done===t);
   let o='<section class="hi">'+back()+'<p class="eyebrow">Erinnerungen und Projekte</p><h1 class="h2">Nicht vergessen</h1>';
-  if(op.length||dn.length)o+='<div class="exs">'+op.concat(dn).map(thingHtml).join("")+"</div>";else o+='<p class="sub">Noch nichts drin. Tippe etwas an oder trag selbst etwas ein. Dein Coach kann das auch für dich machen.</p>';
+  if(op.length||dn.length)o+='<div class="exs">'+op.concat(dn).map(thingHtml).join("")+"</div>";else o+='<p class="sub">Noch nichts drin. Tippe etwas an oder trag selbst etwas ein.</p>';
   const have=things().map(x=>x.name.toLowerCase()),q=QUICK.filter(x=>!have.includes(x[0].toLowerCase())).slice(0,4);
   if(q.length&&op.length<4)o+='<div class="sugg">'+q.map(x=>'<button data-a="quick" data-v="'+QUICK.indexOf(x)+'">+ '+x[0]+"</button>").join("")+"</div>";
   o+=(ui.add?thingForm("Privat"):'<button class="btn block" data-a="add">Etwas eintragen</button>')+'</section><section><h2 class="h2">Projekte</h2>';
   const ps=projs();
   if(ps.length)o+='<div class="rows">'+ps.map(x=>{const d=x.steps.filter(s=>s.done).length,nx=x.steps.find(s=>!s.done);return'<button class="rowbtn" data-a="popen" data-v="'+x.id+'"><b>'+esc(x.name)+"</b><span>"+(x.steps.length?d+" von "+x.steps.length+" Schritten"+(nx?" · Als Nächstes: "+esc(nx.t):" · Fertig"):"Noch keine Schritte")+"</span></button>";}).join("")+"</div>";
-  else o+='<p class="sub">'+(lp?"Noch kein Projekt. Leg eins an und zerleg es in kleine Schritte, allein oder mit deinem Coach.":"Lädt …")+"</p>";
+  else o+='<p class="sub">'+(lp?"Noch kein Projekt. Leg eins an und zerleg es in kleine Schritte.":"Lädt …")+"</p>";
   o+=ui.padd?'<div class="form"><label>Wie heißt das Projekt?<input class="sel" id="p-name" maxlength="120" autocomplete="off" placeholder="z. B. Führerschein machen"></label><label>Bereich<select class="sel" id="p-area">'+AREAS.map(a=>"<option"+(a==="Projekt"?" selected":"")+">"+a+"</option>").join("")+'</select></label><div class="two"><button class="btn fill" data-a="paddok">Anlegen</button><button class="btn" data-a="paddno">Abbrechen</button></div></div>':'<button class="btn block" data-a="padd"'+(lp?"":" disabled")+">Neues Projekt</button>";
   return o+"</section>";}
 
@@ -867,7 +867,7 @@ function vStyle(){const t=today(),k=Math.floor(dt(t).getTime()/864e5),n=TIPS.len
   if(op.length||dn.length)o+='<div class="exs">'+op.concat(dn).map(thingHtml).join("")+"</div>";
   if(q.length)o+='<div class="sugg">'+q.map(x=>'<button data-a="quick" data-v="'+QUICK.indexOf(x)+'">+ '+x[0]+"</button>").join("")+"</div>";
   o+=(ui.add?thingForm("Pflege"):'<button class="btn block" data-a="add">Etwas eintragen</button>')+"</section>";
-  return o+'<div class="qbox"><span class="kick">Frag deinen Coach</span>'+chips(["Gib mir einen Pflegetipp","Was ziehe ich heute an?","Stell mir eine einfache Pflege-Routine zusammen"])+"</div>";}
+  return o;}
 
 /* Geld: Ausgaben von Hand und Umsätze aus CSV-Dateien der Bank. Importe liegen als ein Dokument je Konto und Monat in geld/imp-<konto>-<JJJJ-MM>, Zeilen als [Datum, Text, Betrag, Umbuchung]. */
 const gMo=()=>/^\d{4}-\d{2}$/.test(ui.gmo||"")&&ui.gmo<=today().slice(0,7)?ui.gmo:today().slice(0,7);
@@ -965,7 +965,7 @@ function vGeld(){const k=Math.floor(dt(today()).getTime()/864e5),n=WALL.length;
   for(let i=0;i<n;i++){const x=WALL[(k*6+i)%n];o+='<section class="gc g'+(i%4)+'"><i class="rub">'+x[0]+'</i><h2 class="h2 ft">'+x[1]+"</h2><p>"+x[2]+"</p></section>";}
   return o+'<div class="qbox"><span class="kick">Frag deinen Coach</span>'+chips(["Erzähl mir etwas Spannendes, das ich noch nicht weiß","Erklär mir Zinseszins ganz einfach","Wie lerne ich am schlauesten für Prüfungen?"])+"</div>";}
 
-/* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. planen und links sind Unterseiten von Start. Wissen (geld), Coach und Beruf stehen seit dem 25.12.2026 auf Kerims Wunsch nicht mehr in der Übersicht: Wissen und Beruf lassen sich nicht mehr öffnen (ihr Code weiter unten bleibt ungenutzt liegen), der Coach bleibt Unterseite von Start. */
+/* Bereiche der App: [Kennung, Name, kurze Beschreibung, Symbol]. Die Leiste unten zeigt bis zu vier davon (BAR, auf dem Gerät gemerkt) und ganz rechts immer die Übersicht Alles. planen und links sind Unterseiten von Start. Wissen (geld), Coach und Beruf stehen seit dem 25.12.2026 auf Kerims Wunsch nicht mehr in der Übersicht: Wissen und Beruf lassen sich nicht mehr öffnen. Der Coach ist seitdem auch aus dem Schnellzugriff, aus Care und aus den Projekten heraus und lässt sich nirgends mehr öffnen. Der Code der drei bleibt ungenutzt liegen. */
 const BER=[["start","Start","Dein Tag auf einen Blick","<path d=\"M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z\"/>"],
 ["sport","Sport","Training, Essen, Auslastung","<path d=\"M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5\"/>"],
 ["style","Care","Pflege und Styling","<path d=\"M12 3.5c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5 4.6-.7 7.8-3.9 8.5-8.5z\"/>"],
@@ -1127,7 +1127,7 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   clock();const hr=new Date().getHours();document.body.dataset.tab=ui.tab;document.body.dataset.time=ui.tab!=="start"?"":hr<5||hr>=22?"n":hr<11?"m":hr<18?"":"e";
   const nh=navHtml(ui.tab==="start"&&ui.sub?ui.sub:ui.tab);if(nh!==navWas){$("#tabs").innerHTML=nh;navWas=nh;}
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
-  const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={coach:vChat,planen:vPlanen,links:vLinks};
+  const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
   if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo())wetterSolo();kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
