@@ -225,6 +225,15 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .kst{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .kre{flex:none;min-height:36px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600}.kre:disabled{opacity:.55}
 .aun{font-size:12.5px;line-height:1.3;opacity:.72}
+.auk{display:flex;align-items:center;gap:10px}
+.aup{flex:none;display:grid;place-items:center;min-width:60px;height:42px;padding:0 9px;border-radius:12px;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.aup.off{background:rgba(255,255,255,.16);color:#fff}
+.aut{flex:1;min-width:0;display:grid;gap:1px;line-height:1.25}
+.aut span{font-size:14.5px;font-weight:600}
+.aut small{font-size:12.5px;opacity:.75}
+.auk a{flex:none;color:#fff;font-weight:600;font-size:13.5px}
+.auk .aub{padding:0 12px}
+@media (max-width:400px){.auk{gap:8px}.aup{min-width:54px;font-size:20px}.aut span{font-size:13.5px}.aut small{font-size:12px}.auk .aub{padding:0 9px;font-size:12.5px}}
 .aul{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35}
 .aul span{opacity:.9}.aul b{color:var(--lime);font-weight:600}
 .aul a{flex:none;color:#fff;font-weight:600;font-size:13.5px}
@@ -726,12 +735,13 @@ async function auslLive(force){if(AL.busy||(!force&&AL.at&&Date.now()-AL.at<3e5)
     if(v!==null&&v>=0&&v<=100){AL.v=v;AL.n=pick(/data-display-val="(\d+)"/);AL.max=pick(/data-max="(\d+)"/);AL.ok=true;}else AL.ok=false;
   }catch(e){AL.ok=false;}
   AL.at=Date.now();AL.busy=false;if(ui.tab==="sport"){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&view.contains(ae))){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}}}
-function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),own=AUSL[wd],a=own||AUSL[AUSLT],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>',re='<button class="aub" data-a="auslre"'+(AL.busy?" disabled":"")+">"+(AL.busy?"Lädt …":"Aktualisieren")+"</button>";
+function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),own=AUSL[wd],a=own||AUSL[AUSLT],lv='<a href="'+GYMLIVE+'" target="_blank" rel="noopener">Live ↗</a>',re='<button class="aub" data-a="auslre"'+(AL.busy?" disabled":"")+">"+(AL.busy?"Lädt …":"Aktualisieren")+"</button>",kopf=(zahl,aus,lab,unten,rechts)=>'<div class="auk"><b class="aup'+(aus?" off":"")+'"'+(lab?' role="img" aria-label="'+lab+'"':' aria-hidden="true"')+">"+zahl+'</b><p class="aut"><span>'+GYM+"</span><small>"+unten+"</small></p>"+rechts+"</div>";
+  /* Zuerst der Wert von jetzt als große Zahl im Limette-Block, dann das Diagramm mit dem üblichen Verlauf. */
   let o="";
+  if(AL.ok){const t=new Date(AL.at);o+=kopf(AL.v+"&nbsp;%",false,"Jetzt "+AL.v+" Prozent ausgelastet","Auslastung · "+pad(t.getHours())+":"+pad(t.getMinutes())+" Uhr",re);}
+  else if(AL.ok===false)o+=kopf("–",true,"","Auslastung lässt sich hier nicht abrufen.",lv);
+  else o+=kopf("…",true,"",AL.busy?"Auslastung lädt …":"Auslastung",re);
   if(a){const pk=a.indexOf(Math.max(...a));o+='<div class="aus" role="img" aria-label="'+(own?"Übliche Auslastung "+WTAG[wd]:"Üblicher Verlauf, gemessen an einem "+WTAGN[AUSLT]+",")+" in "+GYM+": am vollsten um "+pk+" Uhr, um "+h+" Uhr meist "+auslTxt(a[h])+'">'+a.map((v,i)=>"<i"+(i===h?' class="now"':"")+' style="height:'+Math.max(6,v)+'%"></i>').join("")+'</div><div class="aux" aria-hidden="true">'+[0,3,6,9,12,15,18,21].map(x=>"<span>"+x+"</span>").join("")+'</div><p class="aun">'+(own?"Balken: so voll ist es "+WTAG[wd]+" üblich.":"Balken: üblicher Verlauf, gemessen an einem "+WTAGN[AUSLT]+".")+"</p>";}
-  if(AL.ok){const t=new Date(AL.at);o+='<div class="aum" role="img" aria-label="Jetzt '+AL.v+' Prozent ausgelastet"><i style="width:'+Math.max(2,AL.v)+'%"></i></div><p class="aul"><span>'+GYM+" jetzt: <b>"+AL.v+" %</b> ausgelastet · "+pad(t.getHours())+":"+pad(t.getMinutes())+" Uhr</span>"+re+"</p>";}
-  else if(AL.ok===false)o+='<p class="aul"><span>Der Live-Wert für '+GYM+" lässt sich hier nicht abrufen.</span>"+lv+"</p>";
-  else o+='<p class="aul"><span>Auslastung '+GYM+(AL.busy?" wird geladen …":"")+"</span>"+re+"</p>";
   return o;}
 
 /* Gerätenummern im Studio, so wie Kerim sie genannt hat (24.12.2026). Stehen unter dem Übungsnamen, damit er das Gerät findet. */
