@@ -481,7 +481,7 @@ async function fetchLokal(force){const t=today();if(F.busy||!sample||!S.feed[t])
     if(f){f.n=f.n.filter(x=>x.k!=="Lokal").slice(0,6).concat(a?a.n:[]);f.l=Date.now();touch("feed",t);}
   }catch(e){}
   F.busy=false;render(true);}
-/* Ohne Claude, zum Beispiel als Kopie auf GitHub Pages, gibt es weder Speicher noch KI noch Kalender. Dann holt die Seite nur das Wetter, direkt von Open-Meteo (ohne Schlüssel, Tageswert für Köln). */
+/* Ohne Claude, zum Beispiel als Kopie auf GitHub Pages, gibt es weder Speicher noch KI. Dann holt die Seite das Wetter direkt von Open-Meteo (ohne Schlüssel, Tageswert für Köln) und die Nachrichten aus der Datei news.json (siehe newsSolo). */
 const solo=()=>tried&&sTried&&mTried&&!db&&!sample&&!mcp,VOLL="https://claude.ai/artifact/95tC1ToAr5v3hWNHw2Aisg";
 const WMO=c=>c===0?"Sonnig und klar":c===1?"Heiter":c===2?"Sonne und Wolken":c===3?"Bedeckt":c===45||c===48?"Nebel":c>=51&&c<=57?"Nieselregen":c>=61&&c<=67?"Regen":c>=71&&c<=77?"Schnee":c>=80&&c<=82?"Regenschauer":c===85||c===86?"Schneeschauer":c>=95&&c<=99?"Gewitter":"Wolken";
 /* Kalender ohne Claude: Ein kleines Skript in Kerims Google-Konto gibt die Termine der nächsten 30 Tage nur lesend als JSON aus (Titel und Beginn). Seine Kennung ist geheim: Sie steht nicht in der Seite, sondern kommt einmal über einen Link mit #kal=… an und liegt dann nur auf dem Gerät. Der letzte Stand wird dort auch gemerkt, damit die Termine sofort und ohne Netz dastehen. */
@@ -501,6 +501,14 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
   try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=50.94&longitude=6.96&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=1"),j=r.ok?await r.json():null,d=j&&j.daily;
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
+/* Nachrichten in der GitHub-Fassung: Eine tägliche Aufgabe von Claude sucht sie im Web und legt sie als news.json neben die Seite: {at: Zeit in ms, n: [{k: Rubrik, t: Titel, x: ein Satz, q: Quelle, url}]}. Die Seite holt die Datei, solange Start offen ist, höchstens alle 10 Minuten, und merkt sich die letzte auf dem Gerät, damit beim Öffnen sofort etwas dasteht. Jeder Eintrag läuft durch clean.feed wie die Nachrichten der Claude-Fassung. */
+const NS={n:[],at:0,tried:0,busy:false,ld:false};
+function newsLocal(){if(NS.ld)return;NS.ld=true;try{const o=JSON.parse(localStorage.getItem("plc-news")||"null"),c=o&&typeof o==="object"?clean.feed({n:o.n,at:o.at,u:0}):null;if(c&&c.n.length&&fin(o.at)){NS.n=c.n;NS.at=o.at;}}catch(e){}}
+async function newsSolo(force){newsLocal();const now=Date.now();if(NS.busy||!force&&now-NS.tried<6e5||typeof fetch!=="function")return;NS.busy=true;NS.tried=now;
+  try{const r=await fetch("news.json?t="+Math.floor(now/6e5),{cache:"no-store"}),o=r.ok?await r.json():null,c=o&&typeof o==="object"?clean.feed({n:o.n,at:o.at,u:0}):null;
+    if(c&&c.n.length&&fin(o.at)){NS.n=c.n;NS.at=o.at;try{localStorage.setItem("plc-news",JSON.stringify({n:c.n,at:o.at}));}catch(e){}}
+  }catch(e){}NS.busy=false;if(ui.tab==="start"&&!ui.sub)render(true);}
+const newsStand=()=>{const d=new Date(NS.at),hm=pad(d.getHours())+":"+pad(d.getMinutes())+" Uhr";return ymd(d)===ymd(new Date())?"Stand heute, "+hm+".":"Stand "+d.getDate()+"."+(d.getMonth()+1)+"., "+hm+". Neue Nachrichten kommen jeden Morgen.";};
 function maybeFeed(){const t=today(),f=S.feed[t];if(F.busy||N.busy||!sTried||!sample||!loaded("feed"))return;if(!(f&&f.w&&f.g&&f.v===5)){if(F.tried!==t)fetchFeed(false);return;}if(!f.l&&F.triedL!==t)fetchLokal(false);}
 async function refresh(){if(mcp){try{await mcp.invalidate();}catch(e){}watch(true);}fetchFeed(true);}
 /* Neuheiten für Pflege und Styling: nur auf Knopfdruck, eine Websuche, gilt für den Tag. */
@@ -628,11 +636,12 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   if(ev2.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+ev2.map(evNext).join("")+"</div>";
   if(kal){const kt=KAL.at?new Date(KAL.at):null;o+='<p class="kst"><span>'+(KAL.err&&F.cal?"Kalender gerade nicht erreichbar. ":"")+(kt?"Kalender: Stand "+(ymd(kt)===t?"":nice(ymd(kt))+", ")+pad(kt.getHours())+":"+pad(kt.getMinutes())+" Uhr":"Kalender")+'</span><button class="kre" data-a="kalre"'+(KAL.busy?" disabled":"")+">"+(KAL.busy?"Lädt …":"Aktualisieren")+"</button></p>";}
   o+='<button class="link" data-a="sub" data-v="planen">Erinnerungen und Projekte</button></section>';
-  const nk=RUBS.includes(ui.nf)?ui.nf:"Lokal",nl=f?f.n.slice().sort((a,b)=>(RUBS.indexOf(a.k)+9)%9-(RUBS.indexOf(b.k)+9)%9).filter(x=>!nk||x.k===nk):[];
-  const so=solo();if(!so)o+='<section><h2 class="h2">Nachrichten</h2>'+tiles("nf",NKAT,nk)+(nl.length?'<div class="rows">'+nl.map(newsRow).join("")+"</div>":'<p class="sub">'+(F.busy?"Lädt …":f&&f.n.length?"Dazu gibt es heute keine Meldung.":"Noch nicht geladen.")+"</p>")+"</section>";
+  const so=solo();if(so)newsLocal();const na=so?NS.n:f?f.n:[];
+  const nk=RUBS.includes(ui.nf)?ui.nf:RUBS.find(k=>na.some(x=>x.k===k))||"Lokal",nl=na.slice().sort((a,b)=>(RUBS.indexOf(a.k)+9)%9-(RUBS.indexOf(b.k)+9)%9).filter(x=>!nk||x.k===nk);
+  o+='<section><h2 class="h2">Nachrichten</h2>'+tiles("nf",NKAT,nk)+(nl.length?'<div class="rows">'+nl.map(newsRow).join("")+"</div>":'<p class="sub">'+((so?NS.busy&&!na.length:F.busy)?"Lädt …":na.length?"Dazu gibt es heute keine Meldung.":so?"Noch keine Nachrichten da.":"Noch nicht geladen.")+"</p>")+(so&&NS.at?'<p class="sub">'+newsStand()+"</p>":"")+"</section>";
   const ln=Object.keys(S.links).filter(id=>!S.links[id].deleted).map(id=>S.links[id]).sort((x,y)=>x.t-y.t);
   o+='<section><h2 class="h2">Schnellzugriff</h2>'+(ln.length?'<div class="sugg">'+ln.slice(0,12).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+"</a>").join("")+"</div>":'<p class="sub">'+(loaded("links")?"Noch keine Links. Leg dir hier Seiten ab, die du oft brauchst.":"Lädt …")+"</p>")+'<button class="link" data-a="sub" data-v="links">'+(ln.length?"Links bearbeiten":"Links hinzufügen")+"</button></section>";
-  o+=so?'<p class="sub">Nachrichten gibt es nur in der Claude-Fassung. Deine Einträge bleiben auf diesem Gerät. Das Wetter kommt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. <a href="'+VOLL+'" target="_blank" rel="noopener">Claude-Fassung öffnen</a></p>':'<button class="btn block" data-a="feedre"'+(F.busy?" disabled":"")+">"+(F.busy?"Lädt …":"Aktualisieren")+'</button><p class="sub">'+(f&&f.at?"Stand "+pad(new Date(f.at).getHours())+":"+pad(new Date(f.at).getMinutes())+" Uhr. ":"")+"Wetter und Nachrichten holt Claude einmal am Tag aus dem Web, wenn du die App öffnest. Das kann Fehler enthalten.</p>";
+  o+=so?'<p class="sub">Deine Einträge bleiben auf diesem Gerät. Das Wetter kommt von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Die Nachrichten sucht Claude einmal am Tag im Web zusammen. Das kann Fehler enthalten. <a href="'+VOLL+'" target="_blank" rel="noopener">Claude-Fassung öffnen</a></p>':'<button class="btn block" data-a="feedre"'+(F.busy?" disabled":"")+">"+(F.busy?"Lädt …":"Aktualisieren")+'</button><p class="sub">'+(f&&f.at?"Stand "+pad(new Date(f.at).getHours())+":"+pad(new Date(f.at).getMinutes())+" Uhr. ":"")+"Wetter und Nachrichten holt Claude einmal am Tag aus dem Web, wenn du die App öffnest. Das kann Fehler enthalten.</p>";
   return o;}
 
 const msgs=()=>Object.keys(S.chat).filter(id=>!S.chat[id].deleted).map(id=>({id,...S.chat[id]})).sort((a,b)=>a.t-b.t);
@@ -1129,7 +1138,7 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
   const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
-  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo())wetterSolo();kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);}
+  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.dx=null;ui.dnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
