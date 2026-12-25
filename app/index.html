@@ -252,6 +252,20 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .facts .fau{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-3px 0 -3px auto;border:2px solid var(--ink);border-radius:50%;background:var(--card);color:var(--ink);font-size:11px;font-weight:800;line-height:1;letter-spacing:-.03em}
 .facts .fau.v3{font-size:9.5px}.facts .fau[hidden]{display:none}
 @media (min-width:428px){.facts.n3{grid-template-columns:1fr 1.35fr 1.15fr}.facts>button{position:relative}.facts .fau{position:absolute;right:12px;top:50%;width:40px;height:40px;margin:-20px 0 0;font-size:13px}.facts .fau.v3{font-size:11.5px}}
+.td{display:grid;gap:8px;justify-items:start}.td>*{width:100%}
+.tdk{display:flex;align-items:center;justify-content:space-between;gap:10px}.tdk span{display:flex;gap:8px;flex:none}
+.tdk button{min-height:38px;padding:0 13px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:700;font-size:14.5px}.tdk .tdgo{min-width:84px}.tdk .tdgo.on{background:var(--lime)}
+.tdh{display:flex;align-items:baseline;gap:14px;font-size:13.5px;color:var(--muted);white-space:nowrap}.tdh b{margin-left:2px;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}.tdh i{margin-left:auto;font-style:normal}
+.td .tdf{position:relative;width:auto;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--sh2);line-height:0}.tdf canvas{display:block;touch-action:manipulation}
+.tdo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;background:rgba(255,255,255,.9);text-align:center;line-height:1.35}.tdo[hidden]{display:none}
+.tdo b{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em}.tdo span{font-size:15px;color:var(--muted)}
+.tdp{display:grid;gap:6px}.tdt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tdt button{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;min-height:52px;padding:6px 9px;border:2px solid var(--ink);border-radius:14px;background:var(--card);text-align:left;line-height:1.15}
+.tdt svg{grid-row:1/3;width:30px;height:30px}.tdt b{align-self:end;font-weight:700;font-size:14.5px}.tdt small{align-self:start;font-size:12.5px;color:var(--muted)}
+.tdt button[aria-pressed="true"]{background:var(--lime)}.tdt button[aria-pressed="true"] small{color:var(--ink)}.tdt button.arm small{opacity:.55}
+.tds{display:flex;align-items:center;gap:7px;min-height:52px}.tds p{flex:1;min-width:0;font-size:13.5px;line-height:1.2;color:var(--muted)}.tds p b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.tds button{flex:none;min-height:40px;padding:0 11px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-size:13.5px;white-space:nowrap}.tds .tdu{background:var(--lime)}.tds .tdu.arm,.tds .tdu:disabled{background:var(--card);opacity:.5}.tds .tdx{width:40px;padding:0;font-size:18px}
+.tdm{min-height:19px;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .aun{font-size:12.5px;line-height:1.3;opacity:.72}
 .auk{display:flex;align-items:center;gap:10px}
 .aup{flex:none;display:grid;place-items:center;min-width:60px;height:42px;padding:0 9px;border-radius:12px;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -319,7 +333,7 @@ const DAYS = {
 const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
 const MINI = [["latzug-breit",3],["seitheben",3]];
 const FOOD = [["3 Eier",19],["Dose Hering",22],["Dose Thunfisch",25],["150 g Hähnchen",35],["100 g Linsen, trocken",24],["200 g Tofu",26],["2 Hummusbrote",12],["Shake mit Sojadrink",22]];
-const TABS = ["start","journal","sport","style","notizen","rechner","alles"],SUBS=["planen","links"],SPORT=["training","essen"];
+const TABS = ["start","journal","sport","style","notizen","rechner","spiele","alles"],SUBS=["planen","links"],SPORT=["training","essen"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fin = n => typeof n==="number"&&Number.isFinite(n);
@@ -539,10 +553,10 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
   try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=50.94&longitude=6.96&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=1"),j=r.ok?await r.json():null,d=j&&j.daily;
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
-/* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798211327";
+/* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
+const APPV="1798214105";
 const UP={at:0,busy:false,neu:""};
-const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
+const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
 function upBar(){if(document.getElementById("upd"))return;const b=document.createElement("button");b.id="upd";b.type="button";b.textContent="Neue Version laden";b.addEventListener("click",()=>upLoad(UP.neu||Math.floor(Date.now()/1000)));document.body.appendChild(b);}
 function upGo(){if(!UP.neu)return;let l=null;try{l=JSON.parse(localStorage.getItem("plc-upd")||"null");}catch(e){}if((l&&l.v===UP.neu&&Date.now()-l.at<18e4)||!upIdle())upBar();else upLoad(UP.neu);}
@@ -1091,7 +1105,8 @@ const BER=[["start","Start","Dein Tag auf einen Blick","<path d=\"M4 11l8-7 8 7v
 ["notizen","Notizen","Ideen, Listen, To-dos","<path d=\"M6 3.5h9l3.5 3.5v13.5H6z\"/><path d=\"M9 11h6M9 14.5h6M9 18h3.5\"/>"],
 ["planen","Projekte","Erinnerungen und Schritte","<path d=\"M4 6.5l1.5 1.5L8 5.5M4 12.5l1.5 1.5L8 11.5M4 18.5l1.5 1.5L8 17.5M11.5 7H20M11.5 13H20M11.5 19H20\"/>"],
 ["links","Links","Deine Schnellzugriffe","<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>"],
-["rechner","Rechner","Schnell etwas ausrechnen","<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2.5\"/><path d=\"M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>"]],BERID=BER.map(x=>x[0]),BAR0=["start","sport","style","journal"],HUBI='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
+["rechner","Rechner","Schnell etwas ausrechnen","<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2.5\"/><path d=\"M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>"],
+["spiele","Spiele","Tower Defense","<rect x=\"2.5\" y=\"7\" width=\"19\" height=\"10.5\" rx=\"4.5\"/><path d=\"M7.5 10.2v4.1M5.4 12.25h4.200M15.2 11h.01M17.800 13.5h.01\"/>"]],BERID=BER.map(x=>x[0]),BAR0=["start","sport","style","journal"],HUBI='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
 let BAR=(()=>{try{const a=JSON.parse(localStorage.getItem("plc-leiste")||"null");if(Array.isArray(a)){const o=[];for(const x of a)if(BERID.includes(x)&&!o.includes(x)&&o.length<4)o.push(x);return o;}}catch(e){}return BAR0.slice();})();
 const barSave=()=>{try{localStorage.setItem("plc-leiste",JSON.stringify(BAR));}catch(e){}},berOf=id=>BER.find(x=>x[0]===id);
 const navBtn=(id,l,p,on)=>id==="coach"&&solo()?'<a href="'+VOLL+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+" ↗</a>":'<button data-a="tab" data-v="'+id+'"'+(on?' aria-current="page"':"")+'><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+"</button>";
@@ -1222,6 +1237,116 @@ const TOOLS=[
  {name:"notiz_speichern",description:"Speichert eine neue Notiz unter Alles, Notizen. Die erste Zeile ist der Titel.",inputSchema:{type:"object",properties:{text:{type:"string"}},required:["text"]},execute(i){const x=cut(i.text,5000).trim();if(!x)throw new Error("Text fehlt");const id=newId();S.notizen[id]={text:x,t:Date.now(),u:0};touch("notizen",id);return{gespeichert:true};}},
  {name:"projekt_anlegen",description:"Legt ein neues Projekt mit ersten Schritten an.",inputSchema:{type:"object",properties:{name:{type:"string"},bereich:{type:"string",enum:AREAS},schritte:{type:"array",items:{type:"string"}}},required:["name"]},execute(i){const p=addProj(i.name,i.bereich,Array.isArray(i.schritte)?i.schritte:[]);if(!p)throw new Error("Name fehlt");return{angelegt:p.name,schritte:p.steps.length};}},
  {name:"projekt_schritt",description:"Fügt einem bestehenden Projekt einen Schritt hinzu. Projektname genau wie in den Daten.",inputSchema:{type:"object",properties:{projekt:{type:"string"},schritt:{type:"string"}},required:["projekt","schritt"]},execute(i){if(!loaded("projekte"))throw new Error("Projekte laden noch");const p=projs().find(y=>y.name.toLowerCase()===String(i.projekt).toLowerCase());if(!p)throw new Error("Projekt nicht gefunden");if(!addStep(p.id,i.schritt))throw new Error("Schritt fehlt");return{hinzugefuegt:true};}}];
+/* Spiele (Kerims Wunsch vom 25.12.2026): eine kleine Sammlung, das erste Spiel ist Tower Defense. Alles läuft in der Seite, ohne Netz, mit dem Finger.
+   Tower Defense: Gegner laufen in Wellen einen festen Weg von oben nach unten. Auf freie Felder kommen Türme (Schnell, Stark, Frost), jeder hat drei Stufen und lässt sich verkaufen (60 % zurück). Treffer bringen Gold, jede geschaffte Welle einen Bonus. Kommt ein Gegner durch, kostet das Leben; bei 0 ist Schluss. Die Wellen hören nie auf und werden stärker, gezählt wird die erreichte Welle (Bestwert auf dem Gerät: plc-td-best).
+   Der Spielstand (Welle, Gold, Leben, Türme) wird auf dem Gerät gemerkt (plc-td): immer zwischen den Wellen und beim Start einer Welle. Wird die Seite mitten in einer Welle neu geladen, geht es am Anfang dieser Welle weiter.
+   Aufbau: Zwischen SIM-START und SIM-END steht nur die Spielregel, ohne Seite und ohne Zeichnen; test-td-sim.js spielt damit Proberunden, um die Schwierigkeit einzustellen. Danach kommen Zeichnen (Canvas, Schwarz/Weiß/Limette) und Bedienung. Das Spielfeld ist ein fester Knoten, der nach jedem Neuzeichnen der Seite wieder eingehängt wird (wie die Pinnwand in Style), damit ein laufendes Spiel nicht verloren geht. Einheiten: 1 = ein Feld, Zeit in Sekunden. */
+const TDG=(()=>{
+/*SIM-START*/
+const W=8,H=9,PATH=[[1,-1],[1,1],[6,1],[6,3],[1,3],[1,5],[6,5],[6,7],[1,7],[1,9]],SEG=[];let PLEN=0;
+for(let i=1;i<PATH.length;i++){const a=PATH[i-1],b=PATH[i],l=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);SEG.push({a,b,l,s:PLEN});PLEN+=l;}
+const posAt=d=>{for(const g of SEG)if(d<=g.s+g.l){const f=Math.max(0,d-g.s)/g.l;return[g.a[0]+(g.b[0]-g.a[0])*f+.5,g.a[1]+(g.b[1]-g.a[1])*f+.5];}const z=PATH[PATH.length-1];return[z[0]+.5,z[1]+.5];};
+const ROAD=new Set();for(const g of SEG){const dx=Math.sign(g.b[0]-g.a[0]),dy=Math.sign(g.b[1]-g.a[1]);for(let i=0,x=g.a[0],y=g.a[1];i<=g.l;i++,x+=dx,y+=dy)ROAD.add(x+","+y);}
+/* Gegner: hp = Anteil an der Grundstärke der Welle, sp = Felder je Sekunde, rw = Gold, r = Größe, l = Leben, die er kostet. n Läufer, f Flitzer, t Brocken, b Boss (jede 5. Welle). */
+const KIND={n:{hp:1,sp:1,rw:4,r:.25,l:1},f:{hp:.55,sp:1.8,rw:4,r:.2,l:1},t:{hp:3.6,sp:.62,rw:9,r:.32,l:2},b:{hp:14,sp:.5,rw:40,r:.42,l:5}};
+/* Türme je Stufe: c Kosten (Bau, Stufe 2, Stufe 3), d Schaden, rt Schüsse je Sekunde, rg Reichweite. Stark trifft im Umkreis sp mit halbem Schaden mit. Frost schadet nicht, bremst aber alle in Reichweite um sl (Boss halb so stark). */
+const TOW={s:{n:"Schnell",c:[50,45,90],d:[4,7,12],rt:[3,3.2,3.6],rg:[1.9,2.1,2.3]},k:{n:"Stark",c:[90,80,150],d:[26,48,90],rt:[.7,.75,.8],rg:[2.6,2.9,3.2],sp:.75},f:{n:"Frost",c:[70,55,110],d:[0,0,0],rt:[1,1,1],rg:[1.7,2,2.3],sl:[.4,.5,.6]}};
+const hpOf=w=>Math.round(10*Math.pow(1.19,w-1)+5*(w-1)),bonusOf=w=>15+2*w;
+function waveOf(w){const n=Math.min(42,7+Math.floor(w*1.4)),q=[];for(let i=0;i<n;i++)q.push(w>=10&&i%4===1?"t":w>=5&&i%6===5?"t":w>=8&&i%3===2?"f":w>=3&&i%4===3?"f":"n");if(w%5===0)for(let i=0;i<1+Math.floor(w/15);i++)q.push("b");return{q,gap:Math.max(.32,.75-w*.015)};}
+const fresh=()=>({wave:1,gold:120,lives:20,tw:[],en:[],pr:[],fx:[],q:[],qt:0,gap:.7,on:false,over:false});
+const towAt=(g,x,y)=>g.tw.find(t=>t.x===x&&t.y===y),free=(g,x,y)=>x>=0&&x<W&&y>=0&&y<H&&!ROAD.has(x+","+y)&&!towAt(g,x,y);
+function build(g,x,y,t){const T=TOW[t];if(!T||g.over||!free(g,x,y)||g.gold<T.c[0])return null;g.gold-=T.c[0];const o={x,y,t,l:0,cd:0,sp:T.c[0],a:-Math.PI/2};g.tw.push(o);return o;}
+function upgrade(g,o){const T=TOW[o.t];if(g.over||o.l>=2||g.gold<T.c[o.l+1])return false;g.gold-=T.c[o.l+1];o.sp+=T.c[o.l+1];o.l++;return true;}
+const sellFor=o=>Math.floor(o.sp*.6);
+function sell(g,o){const i=g.tw.indexOf(o);if(i<0||g.over)return false;g.tw.splice(i,1);g.gold+=sellFor(o);return true;}
+function start(g){if(g.on||g.over)return false;const w=waveOf(g.wave);g.q=w.q;g.gap=w.gap;g.qt=.4;g.on=true;return true;}
+/* Ein Zeitschritt. Gibt "wave" zurück, wenn die Welle geschafft ist, "over", wenn die Leben aufgebraucht sind, sonst "". */
+function step(g,dt){if(!g.on||g.over)return"";
+  g.qt-=dt;while(g.q.length&&g.qt<=0){const k=g.q.shift(),hp=Math.max(1,Math.round(hpOf(g.wave)*KIND[k].hp));g.en.push({k,hp,mx:hp,d:0,sl:0,st:0,x:0,y:0});g.qt+=g.gap;}
+  for(const e of g.en){if(e.st>0&&(e.st-=dt)<=0)e.sl=0;e.d+=KIND[e.k].sp*(1-e.sl)*dt;const p=posAt(e.d);e.x=p[0];e.y=p[1];if(e.d>=PLEN){e.hp=0;e.out=true;g.lives-=KIND[e.k].l;}}
+  for(const t of g.tw){t.cd-=dt;if(t.cd>0)continue;const T=TOW[t.t],R=T.rg[t.l];
+    if(t.t==="f"){let any=false;for(const e of g.en)if(e.hp>0&&Math.hypot(e.x-t.x-.5,e.y-t.y-.5)<=R){any=true;const s=T.sl[t.l]*(e.k==="b"?.5:1);if(s>=e.sl){e.sl=s;e.st=1.3;}}if(any){t.cd=1/T.rt[t.l];g.fx.push({x:t.x+.5,y:t.y+.5,r:R,t:.35,m:.35,k:"f"});}continue;}
+    let best=null;for(const e of g.en)if(e.hp>0&&Math.hypot(e.x-t.x-.5,e.y-t.y-.5)<=R&&(!best||e.d>best.d))best=e;
+    if(best){t.cd=1/T.rt[t.l];t.a=Math.atan2(best.y-t.y-.5,best.x-t.x-.5);g.pr.push({x:t.x+.5,y:t.y+.5,e:best,tx:best.x,ty:best.y,v:t.t==="k"?7:11,dm:T.d[t.l],sp:T.sp||0});}}
+  for(const p of g.pr){if(p.e.hp>0){p.tx=p.e.x;p.ty=p.e.y;}const dx=p.tx-p.x,dy=p.ty-p.y,dist=Math.hypot(dx,dy),mv=p.v*dt;
+    if(dist<=mv){p.hit=true;if(p.sp){for(const e of g.en)if(e.hp>0&&(e===p.e||Math.hypot(e.x-p.tx,e.y-p.ty)<=p.sp))e.hp-=e===p.e?p.dm:p.dm*.5;g.fx.push({x:p.tx,y:p.ty,r:p.sp,t:.25,m:.25,k:"k"});}else if(p.e.hp>0)p.e.hp-=p.dm;}
+    else{p.x+=dx/dist*mv;p.y+=dy/dist*mv;}}
+  g.pr=g.pr.filter(p=>!p.hit);
+  for(const e of g.en)if(e.hp<=0&&!e.out)g.gold+=KIND[e.k].rw;
+  g.en=g.en.filter(e=>e.hp>0);
+  for(const f of g.fx)f.t-=dt;g.fx=g.fx.filter(f=>f.t>0);
+  if(g.lives<=0){g.lives=0;g.over=true;g.on=false;return"over";}
+  if(!g.q.length&&!g.en.length){g.on=false;g.pr=[];g.gold+=bonusOf(g.wave);g.wave++;return"wave";}
+  return"";}
+/*SIM-END*/
+/* ---------- Ab hier: Zeichnen und Bedienen ---------- */
+const SK="plc-td",BK="plc-td-best",TXT={s:"Schießt schnell, wenig Schaden.",k:"Schießt langsam und hart, trifft auch Nachbarn.",f:"Bremst alle Gegner in Reichweite."},
+ TI={s:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#16141d"/><path d="M12 12V6" stroke="#d6f54a" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12.5" r="3" fill="#d6f54a"/></svg>',
+ k:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#16141d"/><path d="M12 12V5.5" stroke="#d6f54a" stroke-width="4.2" stroke-linecap="round"/><circle cx="12" cy="13" r="4.2" fill="#d6f54a"/></svg>',
+ f:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#16141d"/><path d="M12 6.2v11.6M7 9.1l10 5.8M17 9.1l-10 5.800" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+let G=null,el=null,cv=null,cx=null,cs=0,dpr=1,raf=0,last=0,acc=0,sel=null,pick=null,speed=1,paused=false,best=0,note="",sure=0,hudWas="";
+/* Farben der App fest eingetragen (Tinte, Limette, Linie, Weg): Das Bauskript erlaubt im Skript keine Namen von Farbvariablen. */
+const C={ink:"#16141d",lime:"#d6f54a",line:"#dcdad1",road:"#efeee7"};
+const pack=g=>JSON.stringify({v:1,w:g.wave,g:g.gold,l:g.lives,t:g.tw.map(t=>[t.x,t.y,t.t,t.l,t.sp])});
+function save(){try{if(G.over)localStorage.removeItem(SK);else localStorage.setItem(SK,pack(G));}catch(e){}}
+function load(){const g=fresh();try{best=Math.max(0,Math.floor(Number(localStorage.getItem(BK))||0));const o=JSON.parse(localStorage.getItem(SK)||"null");
+  if(o&&o.v===1&&Number.isInteger(o.w)&&o.w>=1&&o.w<1000&&Number.isFinite(o.g)&&o.g>=0&&Number.isInteger(o.l)&&o.l>0&&o.l<=20&&Array.isArray(o.t)){g.wave=o.w;g.gold=Math.floor(o.g);g.lives=o.l;
+    for(const a of o.t.slice(0,W*H))if(Array.isArray(a)&&Number.isInteger(a[0])&&Number.isInteger(a[1])&&TOW[a[2]]&&[0,1,2].includes(a[3])&&free(g,a[0],a[1]))g.tw.push({x:a[0],y:a[1],t:a[2],l:a[3],cd:0,sp:Math.max(0,Math.floor(Number(a[4])||0)),a:-Math.PI/2});}}catch(e){}return g;}
+const msg=()=>note||(sel?"":pick?TXT[pick]+" Tippe auf ein freies Feld.":G.tw.length?"Tippe auf einen Turm, um ihn aufzurüsten oder zu verkaufen.":"Wähle einen Turm und tippe auf ein freies Feld.");
+function afford(){for(const b of el.querySelectorAll("[data-c]"))b.classList.toggle("arm",G.gold<Number(b.dataset.c));}
+function panel(){const p=el.querySelector(".tdp");
+  if(sel){const T=TOW[sel.t],mx=sel.l>=2;p.innerHTML='<div class="tds"><p><b>'+T.n+"</b>Stufe "+(sel.l+1)+' von 3</p><button class="tdu" data-a="td" data-v="up"'+(mx?" disabled":' data-c="'+T.c[sel.l+1]+'"')+">"+(mx?"Voll ausgebaut":"Aufrüsten · "+T.c[sel.l+1])+'</button><button data-a="td" data-v="sell">Verkaufen · +'+sellFor(sel)+'</button><button class="tdx" data-a="td" data-v="x" aria-label="Auswahl schließen">×</button></div><p class="tdm">'+msg()+"</p>";}
+  else p.innerHTML='<div class="tdt">'+["s","k","f"].map(t=>'<button data-a="td" data-v="p'+t+'" data-c="'+TOW[t].c[0]+'" aria-pressed="'+(pick===t)+'">'+TI[t]+"<b>"+TOW[t].n+"</b><small>"+TOW[t].c[0]+" Gold</small></button>").join("")+'</div><p class="tdm">'+msg()+"</p>";
+  afford();}
+function hud(){const a=G.wave+","+G.lives+","+G.gold+","+best;if(a===hudWas)return;hudWas=a;const q=k=>el.querySelector('[data-k="'+k+'"]');q("w").textContent=G.wave;q("l").textContent=G.lives;q("g").textContent=G.gold;q("b").textContent=best?"Bestwert "+best:"";afford();}
+function ui(){hudWas="";hud();const go=el.querySelector(".tdgo");go.textContent=G.over?"Nochmal":!G.on?"Start":paused?"Weiter":"Pause";go.classList.toggle("on",G.over||!G.on||paused);el.querySelector(".tdsp").textContent=speed+"×";
+  const o=el.querySelector(".tdo");o.hidden=!G.over;if(G.over)o.innerHTML="<b>Vorbei in Welle "+G.wave+"</b><span>"+(G.wave===2?"Eine Welle":G.wave-1+" Wellen")+" geschafft. Bestwert: "+best+'.</span><button class="btn fill" data-a="td" data-v="go">Nochmal</button>';panel();}
+const rr=(x,y,w,h,r)=>{cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();};
+function draw(){if(!cx||!G)return;const s=cs;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W*s,H*s);cx.lineJoin="round";cx.setLineDash([]);
+  cx.fillStyle=C.line;for(let x=0;x<W;x++)for(let y=0;y<H;y++)if(!ROAD.has(x+","+y)&&!towAt(G,x,y)){cx.beginPath();cx.arc((x+.5)*s,(y+.5)*s,s*(pick?.1:.05),0,7);cx.fill();}
+  const way=()=>{cx.beginPath();PATH.forEach((p,i)=>cx[i?"lineTo":"moveTo"]((p[0]+.5)*s,(p[1]+.5)*s));};
+  cx.lineCap="butt";way();cx.strokeStyle=C.ink;cx.lineWidth=s*.72+4;cx.stroke();way();cx.strokeStyle=C.road;cx.lineWidth=s*.72;cx.stroke();cx.lineCap="round";
+  cx.fillStyle=C.ink;for(const y of[.34,H-.42]){cx.beginPath();cx.moveTo(1.5*s-s*.13,y*s-s*.08);cx.lineTo(1.5*s+s*.13,y*s-s*.08);cx.lineTo(1.5*s,y*s+s*.1);cx.closePath();cx.fill();}
+  if(sel){cx.beginPath();cx.arc((sel.x+.5)*s,(sel.y+.5)*s,TOW[sel.t].rg[sel.l]*s,0,7);cx.fillStyle="rgba(214,245,74,.3)";cx.fill();cx.setLineDash([5,5]);cx.strokeStyle=C.ink;cx.lineWidth=1.5;cx.stroke();cx.setLineDash([]);}
+  for(const t of G.tw){const x=(t.x+.5)*s,y=(t.y+.5)*s,h=s*.38;rr(x-h,y-h,2*h,2*h,s*.13);cx.fillStyle=C.ink;cx.fill();if(t===sel){cx.strokeStyle=C.lime;cx.lineWidth=3;cx.stroke();cx.strokeStyle=C.ink;cx.lineWidth=1;cx.stroke();}
+    if(t.t==="f"){cx.strokeStyle="#fff";cx.lineWidth=s*.065;for(let i=0;i<3;i++){const a=Math.PI/2+i*Math.PI/3;cx.beginPath();cx.moveTo(x-Math.cos(a)*s*.2,y-Math.sin(a)*s*.2);cx.lineTo(x+Math.cos(a)*s*.2,y+Math.sin(a)*s*.2);cx.stroke();}}
+    else{const k=t.t==="k";cx.strokeStyle=C.lime;cx.lineWidth=s*(k?.15:.09);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+Math.cos(t.a)*s*(k?.3:.27),y+Math.sin(t.a)*s*(k?.3:.27));cx.stroke();cx.beginPath();cx.arc(x,y,s*(k?.16:.11),0,7);cx.fillStyle=C.lime;cx.fill();}
+    cx.fillStyle=t.t==="f"?"#fff":C.lime;for(let i=0;i<=t.l;i++){cx.beginPath();cx.arc(x-h+s*.1+i*s*.12,y+h-s*.09,s*.036,0,7);cx.fill();}}
+  for(const e of G.en){const K=KIND[e.k],x=e.x*s,y=e.y*s,r=K.r*s;
+    if(e.k==="t")rr(x-r,y-r,2*r,2*r,r*.3);else{cx.beginPath();if(e.k==="f"){cx.moveTo(x,y-r*1.25);cx.lineTo(x+r*1.15,y+r*.9);cx.lineTo(x-r*1.15,y+r*.9);cx.closePath();}else cx.arc(x,y,r,0,7);}
+    cx.fillStyle=e.sl>0?"#fff":C.ink;cx.fill();cx.strokeStyle=C.ink;cx.lineWidth=2;cx.stroke();
+    if(e.k==="b"){cx.beginPath();cx.arc(x,y,r*.48,0,7);cx.fillStyle=C.lime;cx.fill();cx.stroke();}
+    if(e.hp<e.mx){const w=Math.max(r*2,s*.42),hh=Math.max(3,s*.07),yy=y-r-hh-s*.09;cx.fillStyle="#fff";cx.fillRect(x-w/2,yy,w,hh);cx.fillStyle=C.ink;cx.fillRect(x-w/2,yy,w*Math.max(0,e.hp/e.mx),hh);cx.lineWidth=1;cx.strokeRect(x-w/2,yy,w,hh);}}
+  cx.fillStyle=C.ink;for(const p of G.pr){cx.beginPath();cx.arc(p.x*s,p.y*s,s*(p.sp?.1:.06),0,7);cx.fill();}
+  for(const f of G.fx){const a=f.t/f.m;cx.beginPath();cx.arc(f.x*s,f.y*s,f.r*s*(1-a*.6),0,7);cx.strokeStyle="rgba(22,20,29,"+(a*.7).toFixed(2)+")";cx.lineWidth=f.k==="f"?1.5:3;if(f.k==="f")cx.setLineDash([3,4]);cx.stroke();cx.setLineDash([]);}}
+function ended(r){acc=0;G.fx=[];best=Math.max(best,G.wave-1);try{localStorage.setItem(BK,String(best));}catch(e){}if(r==="over"){sel=null;pick=null;note="";}save();ui();}
+function frame(ts){raf=0;if(!el||!el.isConnected||document.hidden){leave();return;}if(!last)last=ts;acc+=Math.min(.1,(ts-last)/1000)*speed;last=ts;let r="";while(acc>=1/60&&!r){r=step(G,1/60);acc-=1/60;}
+  if(r)ended(r);else hud();draw();if(G.on&&!paused)raf=requestAnimationFrame(frame);}
+function loop(){if(raf||!G||!G.on||paused)return;last=0;raf=requestAnimationFrame(frame);}
+function leave(){if(raf){cancelAnimationFrame(raf);raf=0;}if(G&&G.on&&!paused){paused=true;if(el)ui();}}
+function tap(e){if(!G||G.over)return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H),t=towAt(G,x,y);note="";
+  if(t){sel=sel===t?null:t;pick=null;}
+  else if(pick){if(ROAD.has(x+","+y))note="Auf dem Weg geht das nicht.";else if(G.gold<TOW[pick].c[0])note="Dafür reicht das Gold noch nicht.";else if(build(G,x,y,pick)&&!G.on)save();}
+  else sel=null;
+  ui();draw();}
+function mk(){el=document.createElement("div");el.className="td";el.innerHTML='<div class="tdk"><h1 class="h2 jd">Tower Defense</h1><span><button class="tdsp" data-a="td" data-v="speed" aria-label="Tempo umschalten"></button><button class="tdgo" data-a="td" data-v="go"></button></span></div><p class="tdh"><span>Welle <b data-k="w"></b></span><span>Leben <b data-k="l"></b></span><span>Gold <b data-k="g"></b></span><i data-k="b"></i></p><div class="tdf"><canvas></canvas><div class="tdo" hidden></div></div><div class="tdp"></div>';
+  cv=el.querySelector("canvas");cx=cv.getContext("2d");cv.addEventListener("click",tap);document.addEventListener("visibilitychange",()=>{if(document.hidden)leave();});}
+function size(slot){const n=Math.max(26,Math.min(64,Math.floor(((slot.clientWidth||340)-4)/W)));if(n===cs)return;cs=n;dpr=Math.min(3,window.devicePixelRatio||1);cv.width=W*cs*dpr;cv.height=H*cs*dpr;cv.style.width=W*cs+"px";cv.style.height=H*cs+"px";}
+function mount(){const slot=document.getElementById("tdslot");if(!slot)return;if(!G)G=load();const neu=!el;if(neu)mk();
+  if(el.parentNode!==slot){slot.textContent="";slot.appendChild(el);}size(slot);if(neu)ui();draw();loop();}
+function act(v,b){if(!G||!el)return;note="";
+  if(v==="go"){if(G.over){G=fresh();sel=null;pick=null;paused=false;acc=0;save();}else if(!G.on){save();start(G);paused=false;}else paused=!paused;ui();draw();loop();}
+  else if(v==="speed"){speed=speed===1?2:1;ui();}
+  else if(v==="ps"||v==="pk"||v==="pf"){pick=pick===v[1]?null:v[1];sel=null;panel();draw();}
+  else if(v==="up"&&sel){if(!upgrade(G,sel)&&sel.l<2)note="Dafür reicht das Gold noch nicht.";else if(!G.on)save();ui();draw();}
+  else if(v==="sell"&&sel){sell(G,sel);sel=null;if(!G.on)save();ui();draw();}
+  else if(v==="x"){sel=null;panel();draw();}
+  else if(v==="new"){if(Date.now()-sure<4000){sure=0;if(raf){cancelAnimationFrame(raf);raf=0;}G=fresh();sel=null;pick=null;paused=false;acc=0;try{localStorage.removeItem(SK);}catch(e){}if(b)b.textContent="Neu anfangen";ui();draw();}
+    else{sure=Date.now();if(b){b.textContent="Wirklich neu anfangen? Dann noch einmal tippen.";setTimeout(()=>{if(b.isConnected&&sure&&Date.now()-sure>=3900){sure=0;b.textContent="Neu anfangen";}},4000);}}}}
+const view=()=>'<div id="tdslot"></div><section><h2 class="h2">So geht’s</h2><p class="sub">Die Gegner kommen oben und laufen den Weg entlang nach unten. Wähle einen Turm, tippe auf ein freies Feld und drück auf Start. Jeder Treffer bringt Gold für neue Türme. Tippst du auf einen Turm, kannst du ihn aufrüsten oder verkaufen. Kommt ein Gegner unten an, kostet das Leben.</p><button class="link sm" data-a="td" data-v="new">Neu anfangen</button></section>';
+return{view,mount,leave,act,busy:()=>!!(G&&G.on)};
+})();
+function vSpiele(){return TDG.view();}
 function say(role,text){const id=newId();S.chat[id]={role,text:text.slice(0,12000),t:Date.now(),u:0};touch("chat",id);}
 const down=()=>{if(ui.tab==="start"&&ui.sub==="coach")$("#main").scrollTop=1e9;};
 async function reply(){if(busy)return;busy=true;live_="";bErr="";bOff=false;render();down();
@@ -1245,9 +1370,9 @@ function render(remote){const ae=document.activeElement;if(remote&&ae&&(/INPUT|S
   clock();const hr=new Date().getHours();document.body.dataset.tab=ui.tab;document.body.dataset.time=ui.tab!=="start"?"":hr<5||hr>=22?"n":hr<11?"m":hr<18?"":"e";
   const nh=navHtml(ui.tab==="start"&&ui.sub?ui.sub:ui.tab);if(nh!==navWas){$("#tabs").innerHTML=nh;navWas=nh;}
   $("#comp").hidden=!chat||solo();$("#send").disabled=busy;
-  const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,alles:vAlles},U={planen:vPlanen,links:vLinks};
+  const V={journal:vJournalTab,sport:vSport,style:vStyle,notizen:vNotizen,rechner:vRechner,spiele:vSpiele,alles:vAlles},U={planen:vPlanen,links:vLinks};
   view.innerHTML=(ui.tab==="start"?U[ui.sub]||vStart:V[ui.tab]||vStart)();
-  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);auslLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);if(ui.tab==="style")pinMount();}
+  if(stick)mn.scrollTop=1e9;rest();sync();if(ui.tab==="start"&&!ui.sub){maybeFeed();if(solo()){wetterSolo();newsSolo(false);}kalLive(false);auslLive(false);}if(ui.tab==="sport"&&!remote)auslLive(false);if(ui.tab==="style")pinMount();if(ui.tab==="spiele")TDG.mount();else TDG.leave();}
 function rest(){const r=ui.rest,el=$("#rest");if(!r){el.hidden=true;return;}const s=Math.ceil((r.end-Date.now())/1000);if(s<-8){ui.rest=null;el.hidden=true;return;}el.hidden=false;$("#rt").textContent=s>0?"Pause "+Math.floor(s/60)+":"+pad(s%60):"Los geht’s";if(s<=0&&!r.b){r.b=true;try{navigator.vibrate&&navigator.vibrate([180,80,180]);}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   if(a==="tab"){const sub=SUBS.includes(v)?v:null,nt=sub?"start":TABS.includes(v)?v:"start";ui.from=ui.tab==="alles"&&b.closest("#view")?"alles":null;if(nt==="start"&&!sub&&(ui.tab!=="start"||ui.sub))zStep(1);ui.tab=nt;ui.sub=sub;ui.nid=null;ui.nfrom=null;ui.edit=false;ui.bnote="";ui.dx=null;ui.dnote="";ui.del=null;ui.add=false;ui.padd=false;render();$("#main").scrollTop=sub==="coach"?1e9:0;}
@@ -1287,6 +1412,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="feedre")refresh();
   else if(a==="neu")fetchNeu();
   else if(a==="pf"){ui.pf=v;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="td")TDG.act(v,b);
   else if(a==="tip"){ui.to=ui.to||{};ui.to[v]=!ui.to[v];const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="tall"){ui.tall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="brtick"){brTick();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
