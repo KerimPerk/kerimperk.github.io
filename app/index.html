@@ -187,6 +187,14 @@ section.fact{gap:6px;padding:14px 16px;background:var(--lime)}.fact .srcl{color:
 /* Gedanke im schwarzen Kasten auf Start */
 .zen{gap:5px}.zt{font-family:var(--display);font-weight:800;font-size:clamp(24px,6.8vw,29px);line-height:1.08;letter-spacing:-.03em}.zx{font-size:15.5px;line-height:1.45;opacity:.9}.zq{font-size:15.5px;line-height:1.4;font-weight:600;color:var(--lime)}
 .znext{align-self:flex-end;min-height:32px;margin:-2px -4px -8px 0;padding:0 4px;font-size:13px;font-weight:600;color:#fff;opacity:.75}
+.bnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-2px -4px -8px}
+.bnav .znext{align-self:auto;margin:0}
+.brf .bnav{margin:8px -4px -4px 0}
+.brf .zt{font-size:clamp(22px,6.2vw,26px)}
+.bl{margin:8px 0 -2px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+.bok{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 16px 0 13px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:14.5px;font-weight:700}
+.bok svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.bok[aria-pressed="true"]{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
 
 
 
@@ -514,7 +522,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798169093";
+const APPV="1798198479";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -526,11 +534,11 @@ function upRestore(){try{const o=JSON.parse(sessionStorage.getItem("plc-upd-ui")
 function upInit(){if(!APPV)return;setTimeout(()=>upCheck(true),1200);document.addEventListener("visibilitychange",()=>{if(!document.hidden)upCheck(false);});window.addEventListener("pageshow",e=>{if(e.persisted)upCheck(false);});window.addEventListener("focus",()=>upCheck(false));setInterval(()=>{if(!document.hidden)upCheck(false);},3e5);}
 const upStand=()=>{const d=new Date(Number(APPV)*1000);return d.getDate()+"."+(d.getMonth()+1)+"., "+pad(d.getHours())+":"+pad(d.getMinutes())+" Uhr";};
 /* Nachrichten in der GitHub-Fassung: Eine tägliche Aufgabe von Claude sucht sie im Web und legt sie als news.json neben die Seite: {at: Zeit in ms, n: [{k: Rubrik, t: Titel, x: ein Satz, q: Quelle, url}]}. Die Seite holt die Datei, solange Start offen ist, höchstens alle 10 Minuten, und merkt sich die letzte auf dem Gerät, damit beim Öffnen sofort etwas dasteht. Jeder Eintrag läuft durch clean.feed wie die Nachrichten der Claude-Fassung. */
-const NS={n:[],at:0,tried:0,busy:false,ld:false};
-function newsLocal(){if(NS.ld)return;NS.ld=true;try{const o=JSON.parse(localStorage.getItem("plc-news")||"null"),c=o&&typeof o==="object"?clean.feed({n:o.n,at:o.at,u:0}):null;if(c&&c.n.length&&fin(o.at)){NS.n=c.n;NS.at=o.at;}}catch(e){}}
+const NS={n:[],at:0,b:"",tried:0,busy:false,ld:false},bOf=x=>typeof x==="string"?x.replace(/\s+/g," ").trim().slice(0,400):"";
+function newsLocal(){if(NS.ld)return;NS.ld=true;try{const o=JSON.parse(localStorage.getItem("plc-news")||"null"),c=o&&typeof o==="object"?clean.feed({n:o.n,at:o.at,u:0}):null;if(c&&c.n.length&&fin(o.at)){NS.n=c.n;NS.at=o.at;NS.b=bOf(o.b);}}catch(e){}}
 async function newsSolo(force){newsLocal();const now=Date.now();if(NS.busy||!force&&now-NS.tried<6e5||typeof fetch!=="function")return;NS.busy=true;NS.tried=now;
   try{const r=await fetch("news.json?t="+Math.floor(now/6e5),{cache:"no-store"}),o=r.ok?await r.json():null,c=o&&typeof o==="object"?clean.feed({n:o.n,at:o.at,u:0}):null;
-    if(c&&c.n.length&&fin(o.at)){NS.n=c.n;NS.at=o.at;try{localStorage.setItem("plc-news",JSON.stringify({n:c.n,at:o.at}));}catch(e){}}
+    if(c&&c.n.length&&fin(o.at)){NS.n=c.n;NS.at=o.at;NS.b=bOf(o.b);try{localStorage.setItem("plc-news",JSON.stringify({n:c.n,at:o.at,b:NS.b}));}catch(e){}}
   }catch(e){}NS.busy=false;if(ui.tab==="start"&&!ui.sub)render(true);}
 const newsStand=()=>{const d=new Date(NS.at),hm=pad(d.getHours())+":"+pad(d.getMinutes())+" Uhr";return ymd(d)===ymd(new Date())?"Stand heute, "+hm+".":"Stand "+d.getDate()+"."+(d.getMonth()+1)+"., "+hm+". Neue Nachrichten kommen jeden Morgen.";};
 function maybeFeed(){const t=today(),f=S.feed[t];if(F.busy||N.busy||!sTried||!sample||!loaded("feed"))return;if(!(f&&f.w&&f.g&&f.v===5)){if(F.tried!==t)fetchFeed(false);return;}if(!f.l&&F.triedL!==t)fetchLokal(false);}
@@ -636,10 +644,27 @@ const PHI=[["Stoa · Epiktet","","Was in deiner Macht liegt","Epiktet teilt alle
 ["Nietzsche","","Amor fati","Liebe zum Schicksal: nicht nur ertragen, was sich nicht ändern lässt, sondern Ja dazu sagen. Für Nietzsche war das die Formel für menschliche Größe.","Wozu in deinem Leben kannst du heute Ja sagen?"],
 ["Griechenland · Sokrates","","Das geprüfte Leben","Ein Leben, das man nie hinterfragt, ist für Sokrates nicht lebenswert. Er meinte: immer wieder prüfen, warum man tut, was man tut.","Welche Gewohnheit hast du noch nie hinterfragt?"]];
 const DENK=(()=>{const o=[];for(let i=0;i<Math.max(ZEN.length,PHI.length);i++){if(ZEN[i])o.push(ZEN[i]);if(PHI[i])o.push(PHI[i]);}return o;})(),zLang=h=>/^Griech/.test(h)?"grc":/^China/.test(h)?"zh":"ja";
-const zenBox=(k,h,top)=>{const z=DENK[(((k*4+Math.floor(h/6)+(ui.sp||0))%DENK.length)+DENK.length)%DENK.length];return'<section class="hi hero zen"><p class="eyebrow">'+z[0]+(z[1]?' · <span lang="'+zLang(z[0])+'">'+z[1]+"</span>":"")+'</p><'+(top?"h1":"h2")+' class="zt">'+z[2]+"</"+(top?"h1":"h2")+'><p class="zx">'+z[3]+'</p><p class="zq">'+z[4]+'</p><button class="znext" data-a="spnext">Nächster ›</button></section>';};
+const zenBox=(k,h,top)=>{const z=DENK[(((k*4+Math.floor(h/6)+(ui.sp||0))%DENK.length)+DENK.length)%DENK.length];return'<section class="hi hero zen"><p class="eyebrow">'+z[0]+(z[1]?' · <span lang="'+zLang(z[0])+'">'+z[1]+"</span>":"")+'</p><'+(top?"h1":"h2")+' class="zt">'+z[2]+"</"+(top?"h1":"h2")+'><p class="zx">'+z[3]+'</p><p class="zq">'+z[4]+'</p><div class="bnav"><button class="znext" data-a="bp" data-v="b">‹ Tagesbriefing</button><button class="znext" data-a="spnext">Nächster ›</button></div></section>';};
+/* Tagesbriefing im schwarzen Kasten auf Start (Kerims Wunsch vom 25.12.2026). „Mein Tag“ setzt die App selbst zusammen, aus Wetter, Terminen, fälligen Erinnerungen, Training und Fachabi: immer aktuell, und die Termine bleiben auf dem Gerät. „Die Welt“ sind 2 bis 3 Sätze, die die tägliche Nachrichten-Aufgabe als Feld b in news.json schreibt; fehlt es, stehen dort die ersten Überschriften aus Politik und Finanzen. Das Briefing ist zum Abhaken: Der Haken gilt für den Tag (auf dem Gerät gemerkt unter plc-brief), danach zeigt der Kasten als nächste Seite den Gedanken. Unten lässt sich jederzeit hin- und herblättern. */
+const BRK="plc-brief",brDone=()=>{if(ui.brd===undefined){try{ui.brd=localStorage.getItem(BRK)||"";}catch(e){ui.brd="";}}return ui.brd===today();};
+function brTick(){const on=!brDone();ui.brd=on?today():"";try{if(on)localStorage.setItem(BRK,ui.brd);else localStorage.removeItem(BRK);}catch(e){}ui.bp=null;}
+function brTag(){const t=today(),f=S.feed[t],w=f&&f.w,a=[],d=new Date(),hm=pad(d.getHours())+":"+pad(d.getMinutes()),ohne=x=>String(x).replace(/[.!?…\s]+$/,"");
+  if(w){const g=w.min!==null&&w.max!==null?w.min+" bis "+w.max+" Grad":w.max!==null?"bis "+w.max+" Grad":"";a.push("Wetter in "+(w.ort||ORT)+": "+ohne(w.text||WXN[wxKind(w)])+(g?", "+g:"")+".");}
+  if(F.cal){const ev=F.cal.filter(e=>e.day===t),up=ev.filter(e=>!e.time||e.time>=hm),n=ev.length,x=up.find(e=>e.time)||up[0];
+    a.push(!n?"Heute steht kein Termin an.":!x?(n===1?"Dein Termin von heute ist vorbei.":"Deine "+n+" Termine von heute sind vorbei."):(n===1?"Heute 1 Termin: ":"Heute "+n+" Termine, als Nächstes: ")+(x.time?"um "+x.time+" Uhr ":"ganztags ")+ohne(cut(x.title,48))+".");}
+  const du=dueNow();if(du.length)a.push(du.length===1?"1 Erinnerung ist fällig: "+ohne(cut(du[0].name,40))+".":du.length+" Erinnerungen sind fällig.");
+  const s=sess(t),nt=nextTrain();a.push(s&&s.done?"Training ist erledigt.":isTrain(t)||(s&&cnt(s))?"Training ist dran: "+DN[suggest(t)]+".":nt?ohne(nt)+".":"");
+  const ab=daysTo(ABI);if(ab>=0)a.push(ab===0?"Heute ist dein Fachabi-Tag.":ab===1?"Morgen ist dein Fachabi-Tag.":"Noch "+ab+" Tage bis zum Fachabi.");
+  return a.filter(Boolean);}
+function brWelt(){const t=today(),so=solo(),f=S.feed[t];if(so)newsLocal();const na=so?NS.n:f?f.n:[],alt=so&&NS.at&&ymd(new Date(NS.at))!==t?new Date(NS.at):null,st=alt?" · Stand "+alt.getDate()+"."+(alt.getMonth()+1)+".":"";
+  if(so&&NS.b)return{x:NS.b,st};const h=na.filter(x=>x.k==="Politik"||x.k==="Finanzen").slice(0,3).map(x=>String(x.t).replace(/[.!?…\s]+$/,""));return{x:h.length?h.join(". ")+".":"",st};}
+const BOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function heroStart(k,h){const t=today();if(ui.bpd!==t){ui.bpd=t;ui.bp=null;}const done=brDone();if((ui.bp||(done?"g":"b"))==="g")return zenBox(k,h);
+  const tag=brTag(),w=brWelt();
+  return'<section class="hi hero zen brf"><p class="eyebrow">'+longDate(t)+'</p><h2 class="zt">Tagesbriefing</h2>'+(tag.length?'<h3 class="bl">Mein Tag</h3><p class="zx">'+tag.map(esc).join(" ")+"</p>":"")+(w.x?'<h3 class="bl">Die Welt'+w.st+'</h3><p class="zx">'+esc(w.x)+"</p>":"")+'<div class="bnav"><button class="bok" data-a="brtick" aria-pressed="'+done+'">'+BOK+(done?"Abgehakt":"Abhaken")+'</button><button class="znext" data-a="bp" data-v="g">Gedanke ›</button></div></section>';}
 const FI={cap:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.3c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.3M21.5 9.5v5.2"/></svg>',dumb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5"/></svg>'};
 function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t],w=f&&f.w,s=sess(t),k=Math.floor(dt(t).getTime()/864e5),ab=daysTo(ABI);
-  let o='<h1 class="hello gr">'+HI[0]+'<span class="nw"><span class="mk">Kerim</span>'+HI[1][0]+"</span>"+HI[1].slice(1)+"</h1>";const heroS=zenBox(k,h);
+  let o='<h1 class="hello gr">'+HI[0]+'<span class="nw"><span class="mk">Kerim</span>'+HI[1][0]+"</span>"+HI[1].slice(1)+"</h1>";const heroS=heroStart(k,h);
   const wk=w?wxKind(w):"";
   const wm=mon(t),tn=Math.min(3,live().filter(id=>id>=wm&&id<=add(wm,6)).length);
   o+='<div class="facts'+(ab>=0?" n3":"")+'">'+(ab>=0?'<div><span class="kick">'+FI.cap+'Fachabi</span><p><b>'+ab+"</b> "+(ab===1?"Tag":"Tage")+"</p></div>":"")+'<button data-a="tab" data-v="sport" aria-label="Training: '+tn+' von 3 diese Woche. Zum Sport"><span class="kick">'+FI.dumb+'Training</span><p><b>'+tn+"</b> / 3</p></button><div><span class=\"kick\">"+(w?'<svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[wk]+"</svg>":"")+esc(w&&w.ort||ORT)+"</span>"+(w?'<p role="img" aria-label="'+esc(WXN[wk]+", "+(w.max!==null?"bis "+w.max+" Grad":"")+(w.min!==null?", tiefstens "+w.min+" Grad":""))+'"><b>'+(w.max!==null?w.max+"°":"–")+"</b>"+(w.min!==null?" / "+w.min+"°":"")+"</p>":'<p class="sm">'+(F.busy?"Lädt …":"–")+"</p>")+"</div></div>";
@@ -1204,6 +1229,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="neu")fetchNeu();
   else if(a==="tf"){ui.tf=v;ui.tall=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="tall"){ui.tall=true;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="brtick"){brTick();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="bp"){ui.bp=v==="g"?"g":"b";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="spnext"){ui.sp=(ui.sp||0)+1;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="nf"){ui.nf=v;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="wf"){ui.wf=v;ui.wall=false;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
