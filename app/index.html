@@ -248,7 +248,9 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .zen .bnav{margin-top:4px}.zpn{display:flex;align-items:center;gap:16px}.znext:disabled{opacity:.3;cursor:default}
 .zf .eyebrow,.zf .zs{animation:zf .45s ease both}@keyframes zf{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.zf .eyebrow,.zf .zs{animation:none}}
-.facts>*{align-content:start}.facts p.fau{gap:4px;margin-top:1px;font-size:13px}.facts p.fau b{font:inherit;font-weight:700;letter-spacing:0;color:var(--ink)}.facts p[hidden]{display:none}
+.facts.n3{grid-template-columns:1fr 1.2fr 1.2fr}
+.facts .fau{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-3px 0 -3px auto;border:2px solid var(--ink);border-radius:50%;background:var(--lime);color:var(--ink);font-size:11px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.facts .fau.v3{font-size:9.5px}.facts .fau[hidden]{display:none}
 .aun{font-size:12.5px;line-height:1.3;opacity:.72}
 .auk{display:flex;align-items:center;gap:10px}
 .aup{flex:none;display:grid;place-items:center;min-width:60px;height:42px;padding:0 9px;border-radius:12px;background:var(--lime);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -537,7 +539,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798210609";
+const APPV="1798210927";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur);};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -717,7 +719,7 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   let o='<h1 class="hello gr">'+HI[0]+'<span class="nw"><span class="mk">Kerim</span>'+HI[1][0]+"</span>"+HI[1].slice(1)+"</h1>";const heroS=heroStart(k,h);
   const wk=w?wxKind(w):"";
   const wm=mon(t),tn=Math.min(3,live().filter(id=>id>=wm&&id<=add(wm,6)).length);
-  o+='<div class="facts'+(ab>=0?" n3":"")+'">'+(ab>=0?'<div><span class="kick">'+FI.cap+'Fachabi</span><p><b>'+ab+"</b> "+(ab===1?"Tag":"Tage")+"</p></div>":"")+'<button data-a="tab" data-v="sport" aria-label="Training: '+tn+" von 3 diese Woche."+(AL.ok?" Das Gym ist zu "+AL.v+" Prozent ausgelastet.":"")+' Zum Sport"><span class="kick">'+FI.dumb+'Training</span><p><b>'+tn+"</b> / 3</p>"+fau()+"</button><div><span class=\"kick\">"+(w?'<svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[wk]+"</svg>":"")+esc(w&&w.ort||ORT)+"</span>"+(w?'<p role="img" aria-label="'+esc(WXN[wk]+", "+(w.max!==null?"bis "+w.max+" Grad":"")+(w.min!==null?", tiefstens "+w.min+" Grad":""))+'"><b>'+(w.max!==null?w.max+"°":"–")+"</b>"+(w.min!==null?" / "+w.min+"°":"")+"</p>":'<p class="sm">'+(F.busy?"Lädt …":"–")+"</p>")+"</div></div>";
+  o+='<div class="facts'+(ab>=0?" n3":"")+'">'+(ab>=0?'<div><span class="kick">'+FI.cap+'Fachabi</span><p><b>'+ab+"</b> "+(ab===1?"Tag":"Tage")+"</p></div>":"")+'<button data-a="tab" data-v="sport" aria-label="Training: '+tn+" von 3 diese Woche."+(AL.ok?" Das Gym ist zu "+AL.v+" Prozent ausgelastet.":"")+' Zum Sport"><span class="kick">'+FI.dumb+'Training</span><p><b>'+tn+"</b> / 3"+fau()+"</p></button><div><span class=\"kick\">"+(w?'<svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[wk]+"</svg>":"")+esc(w&&w.ort||ORT)+"</span>"+(w?'<p role="img" aria-label="'+esc(WXN[wk]+", "+(w.max!==null?"bis "+w.max+" Grad":"")+(w.min!==null?", tiefstens "+w.min+" Grad":""))+'"><b>'+(w.max!==null?w.max+"°":"–")+"</b>"+(w.min!==null?" / "+w.min+"°":"")+"</p>":'<p class="sm">'+(F.busy?"Lädt …":"–")+"</p>")+"</div></div>";
   o+=heroS;
   if(F.err)o+='<p class="note bad" role="status">'+esc(F.err)+"</p>";
   const ev=F.cal?F.cal.filter(e=>e.day===t):null,ev2=F.cal?F.cal.filter(e=>e.day>t).slice(0,5):[];
@@ -818,8 +820,8 @@ const GYM="Köln-Buchheim",GYMLIVE="https://api.myfitapp.de/metric/display/16017
 const auslTxt=v=>v>=75?"voll":v>=45?"mittel voll":"ruhig";
 /* Live-Auslastung: der Wert steht auf der Anzeige-Seite des App-Anbieters (GYMLIVE). Die App liest ihn beim Öffnen von Sport und von Start (höchstens alle 5 Minuten) und auf „Aktualisieren“. Klappt der Abruf nicht, bleibt der Link zur Anzeige-Seite. */
 const AL={v:null,n:null,max:null,at:0,busy:false,ok:null};
-/* Dieselbe Zahl steht auch klein in der Training-Kachel auf Start (Kerims Wunsch vom 25.12.2026). Dort wird nach dem Abruf nur diese Zeile ausgetauscht. Lässt sich der Wert nicht abrufen, bleibt die Zeile weg. */
-const fau=()=>'<p class="fau" id="fau"'+(AL.ok===false?" hidden":"")+">"+(AL.ok?"Gym <b>"+AL.v+"&nbsp;%</b>":AL.ok===false?"":"Gym …")+"</p>";
+/* Dieselbe Zahl steht auch in der Training-Kachel auf Start (Kerims Wunsch vom 25.12.2026): als kleiner Kreis in Limette in derselben Zeile wie „2 / 3“, ausdrücklich keine eigene Zeile. Nach dem Abruf wird nur der Kreis ausgetauscht. Lässt sich der Wert nicht abrufen, bleibt er weg. */
+const fau=()=>'<span class="fau'+(AL.ok&&AL.v>=100?" v3":"")+'" id="fau"'+(AL.ok===false?" hidden":"")+">"+(AL.ok?AL.v+"%":AL.ok===false?"":"…")+"</span>";
 async function auslLive(force){if(AL.busy||(!force&&AL.at&&Date.now()-AL.at<3e5)||typeof fetch!=="function")return;AL.busy=true;if(force&&ui.tab==="sport"){const y=$("#main").scrollTop;render(true);$("#main").scrollTop=y;}
   try{const r=await fetch(GYMLIVE,{cache:"no-store"}),h=r.ok?await r.text():"",pick=re=>{const m=re.exec(h);return m?Number(m[1]):null;};let v=pick(/data-display-percentage="(\d{1,3})"/);if(v===null)v=pick(/data-percentage="(\d{1,3})"/);if(v===null)v=pick(/>\s*(\d{1,3})\s*(?:<[^>]*>\s*){0,3}%/);
     if(v!==null&&v>=0&&v<=100){AL.v=v;AL.n=pick(/data-display-val="(\d+)"/);AL.max=pick(/data-max="(\d+)"/);AL.ok=true;}else AL.ok=false;
