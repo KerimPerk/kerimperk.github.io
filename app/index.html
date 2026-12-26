@@ -76,8 +76,8 @@ section.hi>.ta{width:calc(100% - 5px);box-shadow:var(--sh)}section.hi>.ta:focus{
 .banner{display:grid;gap:6px;padding:18px;border:2px solid var(--ink);border-radius:20px;background:var(--lime);box-shadow:var(--sh)}
 .tape{height:10px;overflow:hidden;border:1.5px solid var(--ink);border-radius:999px;background:var(--card)}
 .tape i{display:block;height:100%;width:var(--fill,0%);background:var(--acc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.days{display:flex;gap:6px;overflow-x:auto;padding:0 3px 3px 0}
-.days button{min-height:48px;padding:4px 16px;line-height:1.2;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-size:15px;white-space:nowrap}
+.days{display:flex;gap:5px;overflow-x:auto;padding:0 3px 3px 0}
+.days button{min-height:48px;padding:4px 7px;line-height:1.2;flex:1 0 auto;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
 .days button small{display:block;margin-top:-1px;font-size:12px;font-weight:500;opacity:.75}
 .days button[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:calc(100% - 3px);padding:4px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:var(--sh2)}
@@ -332,7 +332,7 @@ const DAYS = {
   3:[["latzug-breit",3],["seitheben",4],["brustpresse",3],["beinpresse",3],["beinbeuger",2],["bauch",3]],
   4:[["seitheben",4],["hintere-schulter",3],["bizeps",3],["bauch",3]]
 };
-const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
+const DN = {1:"Montag",2:"Mittwoch",3:"Freitag",4:"Extra"};
 const MINI = [["latzug-breit",3],["seitheben",3]];
 const FOOD = [["3 Eier",19],["Dose Hering",22],["Dose Thunfisch",25],["150 g Hähnchen",35],["100 g Linsen, trocken",24],["200 g Tofu",26],["2 Hummusbrote",12],["Shake mit Sojadrink",22]];
 const TABS = ["start","journal","sport","style","notizen","rechner","spiele","alles"],SUBS=["planen","links"],SPORT=["training","essen"];
@@ -437,7 +437,7 @@ function dropSet(k,i){const t=today(),s=sess(t);if(!s||!s.log[k])return;s.log[k]
 const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
 function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList(d,s,t);
-  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["Mo","Mi","Fr","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
+  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["1","2","3","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
   if(s&&s.done)h+='<p class="rub" role="status">✓ Heutiges Training erledigt</p>';
 
   if(!list)return h+xAsk(t)+"</section>";
@@ -557,7 +557,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798295384";
+const APPV="1798295551";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -602,7 +602,7 @@ const SPRUCH=["Atme aus. Du musst das nicht alles heute lösen.","Langsam ist au
 function overview(){const t=today(),L=[];if(!loaded("dinge")||!loaded("sessions"))return"Ich lade gerade deine Einträge.";
   const n=dueNow().length+(F.cal?F.cal.filter(e=>e.day===t).length:0);L.push(n>1?"Heute sind "+n+" Sachen dran.":n?"Heute ist eine Sache dran.":"Heute steht nichts Festes an.");
   const s=sess(t);if(s&&cnt(s))L.push(s.done?"Dein Training für heute ist erledigt.":"Dein Training für heute ist angefangen.");
-  else if(isTrain(t))L.push("Heute ist Training dran: "+DN[suggest(t)]+".");
+  else if(isTrain(t))L.push("Heute ist Training dran.");
   else{let x=null;for(let i=1;i<=7&&!x;i++)if(isTrain(add(t,i)))x=add(t,i);if(x)L.push("Nächstes Training: "+nice(x));}
   if(new Date().getHours()>=18&&loaded("tagebuch")&&!jEntries(t).length)L.push("Dein Journal für heute ist noch leer.");
   return L.join(" ");}
@@ -614,7 +614,7 @@ const jEntries=d=>{const o=S.tagebuch[d];if(!o)return[];const a=(o.e||[]).slice(
 const jDays=()=>Object.keys(S.tagebuch).filter(d=>jEntries(d).length).sort().reverse();
 const dmy=d=>pad(dt(d).getDate())+"."+pad(dt(d).getMonth()+1)+"."+d.slice(0,4)+", "+WD[dt(d).getDay()];
 function jAdd(x){const t=today(),o=S.tagebuch[t]||(S.tagebuch[t]={text:"",u:0});(o.e||(o.e=[])).push({t:Date.now(),x});touch("tagebuch",t);}
-const nextTrain=()=>{const t=today(),s=sess(t);if(s&&s.done)return"Heute erledigt. Stark.";if(isTrain(t)||(s&&cnt(s)))return"Heute dran: "+DN[suggest(t)]+".";for(let i=1;i<=7;i++)if(isTrain(add(t,i)))return"Nächstes Training: "+nice(add(t,i));return"";};
+const nextTrain=()=>{const t=today(),s=sess(t);if(s&&s.done)return"Heute erledigt. Stark.";if(isTrain(t)||(s&&cnt(s)))return"Heute ist Training dran.";for(let i=1;i<=7;i++)if(isTrain(add(t,i)))return"Nächstes Training: "+nice(add(t,i));return"";};
 const ABI="2027-02-03",daysTo=d=>Math.round((dt(d)-dt(today()))/864e5);
 const DAYL={"12-24":"Heiligabend. Heute darf es ruhig sein.","12-25":"Erster Weihnachtstag. Lass das Handy ruhig mal liegen.","12-26":"Zweiter Weihnachtstag. Ein guter Tag, um wieder in Bewegung zu kommen.","12-31":"Letzter Tag des Jahres. Schau kurz zurück, dann nach vorn.","01-01":"Neues Jahr, erste Seite. Fang klein an."};
 const WDL=["Sonntag. Plan kurz die Woche, dann mach Pause.","Montag. Neue Woche, fang mit dem Kleinsten an.","Dienstag. Heute zählt Dranbleiben.","Mittwoch. Halbzeit, du bist mittendrin.","Donnerstag. Ein Schritt heute spart dir zwei am Freitag.","Freitag. Mach die Woche sauber zu.","Samstag. Zeit für das, wofür sonst keine Zeit ist."];
@@ -753,10 +753,10 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   if(du.length)o+='<div class="exs">'+du.slice(0,6).map(x=>'<div class="thing hd" data-x="'+x.id+'"><button class="tick" data-a="tick" data-v="'+x.id+'" aria-label="'+esc(x.name)+' abhaken"><i>✓</i></button><span class="name">'+esc(x.name)+"<small>"+x.area+'</small></span><span class="due now">'+dueTxt(x.due)+"</span></div>").join("")+"</div>";
   const nt=nTags(),nh=nt.filter(n=>n.tag<=t),nw=add(t,7);if(nh.length)o+='<div class="exs">'+nh.map(nEvt).join("")+"</div>";
   const tr=nt.filter(n=>n.tag>t&&n.tag<=nw).map(n=>({day:n.tag,time:"",nt:n}));for(let i=1;i<=7;i++){const x=add(t,i);if(isTrain(x))tr.push({day:x,time:"",tr:planTag(x)});}
-  if(isTrain(t)&&!(s&&s.done)){const g=suggest(t);o+='<div class="exs"><div class="evt"><b>Heute</b><span>Training: '+DN[g]+(TMUS[g]?"<small>"+TMUS[g]+"</small>":"")+"</span></div></div>";}
-  if(!(s&&s.done)&&((s&&cnt(s))||isTrain(t)))o+='<button class="btn fill block" data-a="tab" data-v="sport">'+(s&&cnt(s)?"Training weitermachen":"Training starten: "+DN[suggest(t)])+"</button>";
+  if(isTrain(t)&&!(s&&s.done)){const g=suggest(t);o+='<div class="exs"><div class="evt"><b>Heute</b><span>Training'+(g<4?" "+g:": Extra")+(TMUS[g]?"<small>"+TMUS[g]+"</small>":"")+"</span></div></div>";}
+  if(!(s&&s.done)&&((s&&cnt(s))||isTrain(t)))o+='<button class="btn fill block" data-a="tab" data-v="sport">'+(s&&cnt(s)?"Training weitermachen":"Training starten")+"</button>";
   const nx=ev2.concat(tr).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0);
-  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nEvt(e.nt):e.tr?'<div class="evt"><b>'+nice(e.day)+"</b><span>Training: "+DN[e.tr]+"<small>"+TMUS[e.tr]+"</small></span></div>":evNext(e)).join("")+"</div>";
+  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nEvt(e.nt):e.tr?'<div class="evt"><b>'+nice(e.day)+"</b><span>Training "+e.tr+"<small>"+TMUS[e.tr]+"</small></span></div>":evNext(e)).join("")+"</div>";
   if(kal){const kt=KAL.at?new Date(KAL.at):null;o+='<p class="kst"><span>'+(KAL.err&&F.cal?"Kalender gerade nicht erreichbar. ":"")+(kt?"Kalender: Stand "+(ymd(kt)===t?"":nice(ymd(kt))+", ")+pad(kt.getHours())+":"+pad(kt.getMinutes())+" Uhr":"Kalender")+'</span><button class="kre" data-a="kalre"'+(KAL.busy?" disabled":"")+">"+(KAL.busy?"Lädt …":"Aktualisieren")+"</button></p>";}
   o+='<button class="link" data-a="sub" data-v="planen">Erinnerungen und Projekte</button></section>';
   const so=solo();if(so)newsLocal();const na=so?NS.n:f?f.n:[];
