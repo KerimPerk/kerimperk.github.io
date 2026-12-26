@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Küche</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Küche">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="apple-touch-icon" href="../app/icon.png">
+<link rel="icon" type="image/png" href="../app/icon.png">
+<style>
+/* Alle Maße hängen an --u: 1 Einheit = 1 Punkt auf dem iPhone 13 im Querformat (844 x 390). */
+:root{--u:min(calc(100vw / 844),calc(100vh / 390));--lime:#D6F54A;--soft:#B9B9C0;--well:#2B2935;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B0B0F;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%}
+#alles{position:fixed;inset:0;display:flex;flex-direction:column;transition:opacity 2s;padding-top:calc(16*var(--u))}
+body.nacht #alles{opacity:.42}
+body.nacht.wach #alles{opacity:1;transition:opacity .3s}
+.rand{transform:var(--versatz,none);transition:transform 4s;padding-left:max(calc(52*var(--u)),env(safe-area-inset-left));padding-right:max(calc(52*var(--u)),env(safe-area-inset-right))}
+.oben{display:flex;justify-content:space-between;gap:calc(36*var(--u))}
+.links{flex:0 0 auto}
+.rechts{flex:0 0 calc(372*var(--u));display:flex;flex-direction:column;gap:calc(11*var(--u));padding-top:calc(6*var(--u))}
+#uhr{font-size:calc(108*var(--u));line-height:.92;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#datum{font-size:calc(22*var(--u));line-height:1.3;color:var(--soft);margin-top:calc(4*var(--u))}
+#wetter{display:flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(10*var(--u));height:calc(38*var(--u));font-size:calc(22*var(--u));color:var(--soft);white-space:nowrap}
+#wetter svg{width:calc(40*var(--u));height:calc(40*var(--u));flex:none}
+#wetter b{font-size:calc(34*var(--u));font-weight:600;color:#fff}
+.z{display:flex;align-items:center;gap:calc(14*var(--u));font-size:calc(23*var(--u));height:calc(37*var(--u));white-space:nowrap}
+.z i{font-style:normal;font-weight:600;width:calc(56*var(--u));height:calc(35*var(--u));border-radius:calc(10*var(--u));background:var(--well);display:flex;align-items:center;justify-content:center;flex:none}
+.z span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.z b{font-weight:600;font-variant-numeric:tabular-nums}
+.z.erst i{background:var(--lime);color:#0B0B0F}
+.z.erst b{color:var(--lime)}
+.spur{flex:1;height:calc(14*var(--u));border-radius:99px;background:var(--well);overflow:hidden}
+.spur div{height:100%;width:0;border-radius:99px;background:var(--lime);transition:width 1s}
+.z em{font-style:normal;color:var(--soft);width:calc(56*var(--u));flex:none}
+.mitte{display:flex;align-items:center;justify-content:space-between;gap:calc(24*var(--u));flex:1;min-height:0}
+.mitte>div:first-child{min-width:0}
+#gruss{font-size:calc(32*var(--u));line-height:1.2;font-weight:600}
+#spruch{font-size:calc(22*var(--u));line-height:1.3;color:var(--soft);margin-top:calc(2*var(--u))}
+#fach{text-align:right;flex:none;color:var(--soft);font-size:calc(18*var(--u));line-height:1.25;white-space:nowrap}
+#fach b{display:block;font-size:calc(40*var(--u));line-height:1;font-weight:600;color:var(--lime);font-variant-numeric:tabular-nums}
+.linie{height:1px;background:#ffffff2e;margin-top:calc(12*var(--u))}
+/* Laufband wie in den Fernsehnachrichten */
+#band{flex:none;display:flex;align-items:stretch;background:#17161D;height:calc(46*var(--u) + env(safe-area-inset-bottom));font-size:calc(21*var(--u))}
+#band>strong{flex:none;background:var(--lime);color:#0B0B0F;font-weight:600;display:flex;align-items:center;padding:0 calc(16*var(--u)) env(safe-area-inset-bottom) max(calc(52*var(--u)),env(safe-area-inset-left));z-index:1}
+#lauf{flex:1;overflow:hidden;position:relative;padding-bottom:env(safe-area-inset-bottom)}
+#zug{display:flex;height:100%;align-items:center;width:max-content;white-space:nowrap;will-change:transform;animation:lauf linear infinite}
+#zug span{padding-left:calc(28*var(--u))}
+#zug span::after{content:"";display:inline-block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--lime);margin-left:calc(28*var(--u));vertical-align:middle}
+#zug small{font-size:1em;color:var(--soft);margin-right:.5em}
+@keyframes lauf{to{transform:translate3d(-50%,0,0)}}
+/* Hochkant: alles untereinander, damit die Seite auch auf einem normal gehaltenen Handy lesbar ist */
+@media (orientation:portrait){
+:root{--u:min(calc(100vw / 440),calc(100vh / 760))}
+.rand{padding-left:calc(24*var(--u));padding-right:calc(24*var(--u))}
+#alles{padding-top:max(calc(28*var(--u)),env(safe-area-inset-top))}
+.oben{flex-direction:column;gap:calc(26*var(--u))}
+.rechts{flex:none}
+.mitte{flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(22*var(--u))}
+#fach{text-align:left}
+.linie{margin-top:calc(22*var(--u))}
+#band>strong{padding-left:calc(24*var(--u))}
+}
+</style>
+</head>
+<body>
+<div id="alles">
+  <div class="oben rand">
+    <div class="links">
+      <div id="uhr">–:––</div>
+      <div id="datum"></div>
+      <div id="wetter"></div>
+    </div>
+    <div class="rechts">
+      <div id="bahnen" style="display:contents"></div>
+      <div class="z" id="gym"><em>Gym</em><div class="spur"><div></div></div><b>–</b></div>
+    </div>
+  </div>
+  <div class="rand"><div class="linie"></div></div>
+  <div class="mitte rand">
+    <div><div id="gruss"></div><div id="spruch"></div></div>
+    <div id="fach"></div>
+  </div>
+  <div id="band"><strong>News</strong><div id="lauf"><div id="zug"></div></div></div>
+</div>
+<script>
+"use strict";
+const V="1798248969",$=id=>document.getElementById(id),MIN=6e4;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+
+/* Begrüßung und Sprüche: je Tageszeit eine Liste, jeden Tag der nächste Spruch. */
+const ZEITEN=[
+ {ab:5,g:"Guten Morgen, Kerim.",s:["Heute gehört der Tag dir.","Schön, dass du da bist.","Fang klein an, der Rest kommt von allein.","Du musst heute nichts beweisen.","Ein guter Tag beginnt ohne Eile.","Geh deinen Weg, in deinem Tempo.","Neuer Tag, neue Seite.","Du hast mehr Kraft, als du morgens glaubst.","Mach heute eine Sache, auf die du stolz bist.","Atme einmal tief durch. Dann los.","Heute darf auch etwas leicht sein.","Du bist genau richtig, so wie du bist."]},
+ {ab:11,g:"Mahlzeit, Kerim.",s:["Mach kurz Pause, du hast sie dir verdient.","Iss was Gutes. Du brauchst Energie.","Halbzeit. Läuft doch.","Setz dich hin und nimm dir Zeit.","Was du bis jetzt geschafft hast, zählt.","Der Kopf arbeitet besser, wenn der Bauch voll ist.","Kurz abschalten ist auch Arbeit an dir.","Du machst das gut.","Zehn Minuten nur für dich.","Gönn dir was, das dir schmeckt.","Ruhig bleiben. Es ist noch viel Tag übrig.","Heute reicht dein normales Tempo."]},
+ {ab:14,g:"Schönen Nachmittag, Kerim.",s:["Du bist weiter, als du gerade denkst.","Bleib dran, es lohnt sich.","Eine Sache noch, dann reicht es auch.","Aus deinen Ideen wird was.","Vergleich dich nur mit dir von gestern.","Gute Dinge brauchen ein bisschen Zeit.","Du darfst stolz auf dich sein.","Mach es einfach. Perfekt wird es später.","Was du heute lernst, bleibt bei dir.","Geh kurz raus, der Kopf dankt es dir.","Dein Weg muss niemandem sonst gefallen.","Du kannst das. Hast du schon oft gezeigt."]},
+ {ab:18,g:"Guten Abend, Kerim.",s:["Schön, dass du zu Hause bist.","Was heute gut war, darfst du behalten.","Der Tag war lang genug. Komm runter.","Koch dir was Leckeres und mach Musik an.","Heute musst du nichts mehr retten.","Du hast heute genug getan.","Leg das Handy mal weg. Außer mich.","Der Abend gehört dir.","Auch kleine Schritte waren heute Schritte.","Sei nett zu dir, du hast viel gemacht.","Lass den Tag ruhig zu Ende gehen.","Morgen ist wieder Platz für alles andere."]},
+ {ab:23,g:"Gute Nacht, Kerim.",s:["Was heute liegen blieb, darf bis morgen warten.","Schlaf gut. Du hast es dir verdient.","Der Rest hat Zeit.","Licht aus, Kopf aus.","Heute war genug. Du warst genug.","Morgen sieht vieles leichter aus.","Ruh dich aus, du wirst noch gebraucht.","Im Schlaf wächst alles, auch die Muskeln.","Gut, dass du heil zu Hause bist.","Nichts läuft dir weg. Schlaf ruhig.","Träum was Schönes.","Bis morgen."]}];
+
+const TAG=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const tagNr=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const FACH=Math.round(Date.UTC(2027,1,3)/864e5);
+const hm=t=>{const d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");};
+let wachBis=0;
+function takt(){
+  const d=new Date(),h=d.getHours(),n=tagNr(d);
+  $("uhr").textContent=hm(d);
+  $("datum").textContent=TAG[d.getDay()]+", "+d.getDate()+". "+MON[d.getMonth()];
+  const z=[...ZEITEN].reverse().find(x=>h>=x.ab)||ZEITEN[4],nn=h<5?n-1:n;
+  $("gruss").textContent=z.g;$("spruch").textContent=z.s[((nn%z.s.length)+z.s.length)%z.s.length];
+  const r=FACH-n,f=$("fach");f.replaceChildren();
+  if(r>1)f.append(el("b",r),"Tage bis zum Fachabi");else if(r===1)f.append(el("b","Morgen"),"ist Fachabi");else if(r===0)f.append(el("b","Heute"),"ist Fachabi");
+  document.body.classList.toggle("nacht",h<6||h>=23);
+  document.body.classList.toggle("wach",Date.now()<wachBis);
+  /* Alle paar Minuten ein paar Punkte versetzt, damit sich nichts ins Display einbrennt. */
+  const s=[[0,0],[3,1],[5,3],[2,4],[-2,3],[-4,1],[-2,-1]][Math.floor(d/(4*MIN))%7];
+  document.documentElement.style.setProperty("--versatz","translate("+s[0]+"px,"+s[1]+"px)");
+  zeigBahn();
+}
+
+/* Wetter: Open-Meteo, Köln */
+const L="#D6F54A",W="#FFFFFF",WOLKE='<path d="M12 29a7 7 0 0 1 .8-14A9.500 9.500 0 0 1 31 16.500a6.300 6.300 0 0 1-.5 12.500z" fill="'+L+'"/>',SONNE='<circle cx="20" cy="20" r="8" fill="'+L+'"/><g stroke="'+L+'" stroke-width="3" stroke-linecap="round"><path d="M20 4v3M20 33v3M4 20h3M33 20h3M8.700 8.700l2.100 2.100M29.200 29.200l2.100 2.100M8.700 31.300l2.100-2.100M29.200 10.800l2.100-2.100"/></g>',MOND='<path d="M31 24.500A13 13 0 1 1 17 7a10.500 10.500 0 0 0 14 17.500z" fill="'+L+'"/>';
+const fall=(m)=>'<g transform="translate(0 -5)">'+WOLKE+'</g>'+m;
+const REGEN=fall('<g stroke="'+W+'" stroke-width="3" stroke-linecap="round"><path d="M13 29l-2 6M21 29l-2 6M29 29l-2 6"/></g>'),SCHNEE=fall('<g fill="'+W+'"><circle cx="12" cy="31" r="2.200"/><circle cx="20" cy="35" r="2.200"/><circle cx="28" cy="31" r="2.200"/></g>'),BLITZ=fall('<path d="M21 25l-6 8h5l-2 6 7-9h-5l2-5z" fill="'+W+'"/>'),NEBEL='<g stroke="'+L+'" stroke-width="3" stroke-linecap="round"><path d="M7 13h22M11 20h22M7 27h22"/></g>',HALB='<circle cx="27" cy="13" r="7" fill="'+W+'"/>'+'<g transform="translate(-2 4)">'+WOLKE+'</g>';
+function wetterArt(c,tag){
+  if(c===0)return[tag?"Sonnig":"Klar",tag?SONNE:MOND];if(c===1)return[tag?"Meist sonnig":"Meist klar",tag?SONNE:MOND];if(c===2)return["Leicht bewölkt",HALB];if(c===3)return["Bewölkt",WOLKE];
+  if(c===45||c===48)return["Nebel",NEBEL];if(c>=95)return["Gewitter",BLITZ];if((c>=71&&c<=77)||c===85||c===86)return["Schnee",SCHNEE];if(c>=51&&c<=57)return["Nieselregen",REGEN];if(c>=80)return["Schauer",REGEN];if(c>=61)return["Regen",REGEN];return["Bewölkt",WOLKE];
+}
+const holen=async(u,art)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{cache:"no-store",signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r[art||"json"]();}finally{clearTimeout(t);}};
+async function wetter(){
+  const j=await holen("https://api.open-meteo.com/v1/forecast?latitude=50.94&longitude=6.96&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBerlin"),c=j&&j.current;
+  if(!c||typeof c.temperature_2m!=="number")throw new Error("Wetter ohne Werte");
+  const[a,b]=wetterArt(Number(c.weather_code),c.is_day===1),w=$("wetter");
+  w.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true">'+b+"</svg>";w.append(el("b",Math.round(c.temperature_2m)+"°"),el("span",a));
+}
+
+/* Gym: Live-Anzeige des Studios in Köln-Buchheim */
+async function gym(){
+  const h=await holen("https://api.myfitapp.de/metric/display/160174","text"),m=/data-display-percentage="(\d{1,3})"/.exec(h)||/data-percentage="(\d{1,3})"/.exec(h);
+  if(!m||+m[1]>100)throw new Error("Gym ohne Wert");
+  $("gym").querySelector(".spur div").style.width=m[1]+"%";$("gym").querySelector("b").textContent=m[1]+"%";
+}
+
+/* Bahn und Bus ab Wiener Platz: Transitous, offene Fahrplandaten mit Echtzeit */
+const HALT="https://api.transitous.org/api/v1/stoptimes?stopId=de-DELFI_de%3A05315%3A19211%3A1%3A11",RAUS=/Schlebusch|Buchheim|Thielenbruch|Dellbrück|Holweide|Höhenhaus|Mülheim|Wiener/,NICHT=/Chempark|Leverkusen|Neuer Mülh|Stammheim|Flittard|Höhenhaus|Dünnwald|Moses-Hess|Faulbach|Von-Lohe|Von-Sparr|Keupstr|Berliner|Wiener Platz|Elisabeth-Breuer|Bf Mülheim|Mülheim Bf/i;
+const kurz=s=>String(s||"").replace(/^(Köln|Leverkusen|Hermülheim|Brühl) (?=\S)/,"").replace(/^(Klettenberg|Bickendorf) .*/,"$1").slice(0,40);
+const B={bahn:null,bus:null,um:0,fehler:false};
+const lies=j=>{if(!j||!Array.isArray(j.stopTimes))throw new Error("Fahrplan in anderer Form");return j.stopTimes.filter(x=>x&&x.place&&!x.cancelled&&!x.tripCancelled&&!x.place.cancelled&&Date.parse(x.place.departure)>0).map(x=>({l:String(x.routeShortName),ziel:String(x.headsign||""),at:Date.parse(x.place.departure),halte:Array.isArray(x.nextStops)?x.nextStops:null}));};
+async function bahn(){
+  const r=await Promise.allSettled([holen(HALT+"&n=60&mode=TRAM").then(lies),holen(HALT+"&n=80&mode=BUS&fetchStops=true").then(lies)]);
+  if(r[0].status==="fulfilled")B.bahn=r[0].value.filter(x=>(x.l==="4"||x.l==="18")&&!RAUS.test(x.ziel)).map(x=>({l:x.l,t:kurz(x.ziel),at:x.at}));
+  if(r[1].status==="fulfilled")B.bus=r[1].value.filter(x=>["151","152","153"].includes(x.l)&&(x.halte&&x.halte.length?x.halte.some(p=>/Buchheim,? Frankfurter/.test(p&&p.name||"")):x.ziel&&!NICHT.test(x.ziel))).map(x=>({l:x.l,t:"Zum Sport",at:x.at}));
+  const gut=r.some(x=>x.status==="fulfilled");if(gut)B.um=Date.now();B.fehler=!gut;zeigBahn();
+  if(!gut)throw r[0].reason;
+}
+function zeigBahn(){
+  const now=Date.now(),alt=B.um&&now-B.um>20*MIN,da=l=>(alt?[]:l||[]).filter(x=>x.at>now-3e4).sort((a,b)=>a.at-b.at),t=da(B.bahn),b=da(B.bus);
+  /* Je Linie die nächste Bahn, dazu der nächste Bus zum Sport. */
+  const z=["18","4"].map(l=>t.find(x=>x.l===l)).filter(Boolean).sort((x,y)=>x.at-y.at);
+  const leer=B.um&&!alt?"Gerade keine Abfahrt":B.fehler||alt?"Bahnzeiten nicht erreichbar":"Lädt Abfahrten …";
+  const reihen=[z[0],z[1],b[0]].map((x,i)=>{const r=el("div",null,"z"+(x&&i===0?" erst":""));
+    if(!x){r.append(el("i",i===2?"Bus":"–"),el("span",i===1&&!z.length?"":i===2&&B.um&&!alt?"Kein Bus zum Sport":leer));r.style.color="#B9B9C0";return r;}
+    const m=Math.floor((x.at-now)/MIN);r.append(el("i",x.l),el("span",x.t),el("b",m<1?"Jetzt":m<60?m+" Min.":hm(x.at)));return r;});
+  $("bahnen").replaceChildren(...reihen);
+}
+
+/* Laufband: die Schlagzeilen aus deiner App, jeden Morgen neu. Krieg bleibt hier draußen. */
+const OHNE=/krieg|ukrain|russland|putin|gaza|israel|hamas|iran|waffen|raket|drohne|front|soldat|anschlag|terror|getötet|tote\b|leiche|mord/i;
+let bandAlt="";
+async function news(){
+  const o=await holen("../app/news.json?t="+Math.floor(Date.now()/6e5)),l=[];
+  const d=new Date(),heute=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  if(typeof o.s==="string"&&o.s&&o.tag===heute)l.push(["Schönes",o.s]);
+  for(const x of Array.isArray(o.n)?o.n:[])if(x&&typeof x.t==="string"&&!OHNE.test(x.t+" "+(x.x||"")))l.push([String(x.k||""),x.t]);
+  const k=JSON.stringify(l);if(!l.length||k===bandAlt)return;bandAlt=k;
+  const z=$("zug");z.replaceChildren();
+  for(let i=0;i<2;i++)for(const[a,b]of l){const s=el("span");if(i)s.setAttribute("aria-hidden","true");s.append(el("small",a),b);z.append(s);}
+  tempo();
+}
+/* Gleichmäßig rund 70 Punkte pro Sekunde, egal wie lang der Text ist. */
+const tempo=()=>{const z=$("zug"),u=$("gym").offsetHeight/37;if(z.offsetWidth)z.style.animationDuration=Math.max(20,z.offsetWidth/2/(70*u))+"s";};
+addEventListener("resize",()=>setTimeout(tempo,300));
+
+/* Neue Fassung: erkennt sie an version.json und lädt sich selbst neu. */
+async function stand(){if(!V)return;const j=await holen("version.json?t="+Date.now());if(j&&j.v&&j.v!==V){let s="";try{s=sessionStorage.getItem("neu")||"";sessionStorage.setItem("neu",j.v);}catch(e){}if(s!==j.v)location.replace(location.pathname+"?v="+j.v);}}
+
+/* Bildschirm anlassen, so weit iOS das erlaubt. */
+let sperre=null;
+async function wach(){try{if("wakeLock"in navigator&&document.visibilityState==="visible"&&(!sperre||sperre.released))sperre=await navigator.wakeLock.request("screen");}catch(e){}}
+
+const plan=[[wetter,15],[gym,10],[bahn,2],[news,20],[stand,15],[wach,1]].map(([f,m])=>({f,m,next:0}));
+function runde(){if(document.visibilityState!=="visible")return;const n=Date.now();for(const p of plan)if(n>=p.next){p.next=n+p.m*MIN;Promise.resolve().then(p.f).catch(e=>{console.warn(p.f.name,String(e&&e.message||e));p.next=Math.min(p.next,Date.now()+3*MIN);});}}
+document.addEventListener("visibilitychange",()=>{takt();runde();});
+addEventListener("online",()=>{plan.forEach(p=>p.next=0);runde();});
+document.addEventListener("click",()=>{wachBis=Date.now()+MIN;takt();wach();});
+takt();runde();setInterval(()=>{takt();runde();},5000);
+</script>
+</body>
+</html>
