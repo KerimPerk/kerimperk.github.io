@@ -77,7 +77,8 @@ section.hi>.ta{width:calc(100% - 5px);box-shadow:var(--sh)}section.hi>.ta:focus{
 .tape{height:10px;overflow:hidden;border:1.5px solid var(--ink);border-radius:999px;background:var(--card)}
 .tape i{display:block;height:100%;width:var(--fill,0%);background:var(--acc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .days{display:flex;gap:6px;overflow-x:auto;padding:0 3px 3px 0}
-.days button{min-height:40px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-size:15px;white-space:nowrap}
+.days button{min-height:48px;padding:4px 16px;line-height:1.2;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-size:15px;white-space:nowrap}
+.days button small{display:block;margin-top:-1px;font-size:12px;font-weight:500;opacity:.75}
 .days button[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:calc(100% - 3px);padding:4px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:var(--sh2)}
 .seg button{min-height:38px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted)}
@@ -411,8 +412,8 @@ function sync(){const p=COLS.reduce((a,n)=>a+dirty[n].size,0)+Object.values(wr).
 const cnt=s=>s&&s.log?Object.values(s.log).reduce((n,a)=>n+a.length,0):0;
 const live=()=>Object.keys(S.sessions).filter(id=>!S.sessions[id].deleted&&cnt(S.sessions[id])).sort();
 const sess=id=>{const s=S.sessions[id];return s&&!s.deleted?s:null;};
-function suggest(t){const s=sess(t);if(s&&(cnt(s)||s.fin||s.x))return s.day;if(t==="2026-12-24")return 4;const a=live().filter(id=>id<t&&S.sessions[id].day<4),l=a[a.length-1];if(l)return S.sessions[l].day%3+1;return 1;}
-const day=()=>ui.day||suggest(today());
+function suggest(t){const s=sess(t);if(s&&(cnt(s)||s.fin||s.x))return s.day;if(t==="2026-12-24")return 4;const p=planTag(t),w=dt(t).getDay(),y=add(t,-1);if(p)return p;if(w===0||w===6)return 4;return planTag(y)&&!cnt(sess(y))?planTag(y):planTag(add(t,1))||1;}
+const day=()=>ui.day&&(!ui.dayT||ui.dayT===today())?ui.day:suggest(today());
 function last(ex){const t=today(),a=live().filter(id=>id<t&&S.sessions[id].log[ex]);return a.length?S.sessions[a[a.length-1]].log[ex]:null;}
 /* Erst mehr Wiederholungen, dann mehr Gewicht. */
 function rec(k,sets){const e=EX[k],l=last(k);if(!l)return{w:e.start||null,t:""};const W=l[l.length-1].w,full=l.filter(x=>x.r!==null);
@@ -435,7 +436,7 @@ function dropSet(k,i){const t=today(),s=sess(t);if(!s||!s.log[k])return;s.log[k]
 const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
 function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList(d,s,t);
-  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"</button>").join("")+"</div>";
+  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["Mo","Mi","Fr","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
   if(s&&s.done)h+='<p class="rub" role="status">✓ Heutiges Training erledigt</p>';
 
   if(!list)return h+xAsk(t)+"</section>";
@@ -492,7 +493,8 @@ const thingHtml=x=>'<div class="thing hd'+(x.done?" fin":"")+'" data-x="'+x.id+'
 const WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],MO=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const longDate=s=>WD[dt(s).getDay()]+", "+dt(s).getDate()+". "+MO[dt(s).getMonth()];
 const BRIEF="https://claude.ai/artifact/FamQtML2gr6h5pTiJE2wUn",ORT="Köln",MAILQ="in:inbox category:primary is:unread is:important newer_than:4d";
-const isTrain=t=>t<"2027-01-04"?["2026-12-26","2026-12-28","2026-12-30"].includes(t):[1,3,5].includes(dt(t).getDay());
+const planTag=t=>t==="2026-12-26"?3:t>="2026-12-28"?{1:1,3:2,5:3}[dt(t).getDay()]||0:0,isTrain=t=>planTag(t)>0;
+const TMUS={1:"Rücken, Brust, Schultern, Bizeps",2:"Rücken und Schultern",3:"Oberkörper, Beine und Bauch"};
 const dueNow=()=>openT().filter(x=>x.due&&diff(x.due)<=0);
 const notes=()=>Object.keys(S.notizen).filter(id=>!S.notizen[id].deleted).map(id=>({id,...S.notizen[id]})).sort((a,b)=>b.u-a.u||b.t-a.t);
 const projs=()=>Object.keys(S.projekte).filter(id=>!S.projekte[id].deleted).map(id=>({id,...S.projekte[id]})).sort((a,b)=>b.t-a.t);
@@ -554,7 +556,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798288196";
+const APPV="1798290155";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -748,8 +750,11 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   else if(ev.length)o+='<div class="exs">'+ev.map(evHtml).join("")+"</div>";
   else o+='<p class="sub">Heute steht kein Termin im Kalender.'+(ev2.length?"":kal?" Auch in den nächsten 30 Tagen nicht.":" Auch in den nächsten 7 Tagen nicht. Die App liest den Kalender deines Gmail-Kontos. Termine aus der Apple-Kalender-App erscheinen, wenn sie dort im Gmail-Kalender liegen.")+"</p>";
   if(du.length)o+='<div class="exs">'+du.slice(0,6).map(x=>'<div class="thing hd" data-x="'+x.id+'"><button class="tick" data-a="tick" data-v="'+x.id+'" aria-label="'+esc(x.name)+' abhaken"><i>✓</i></button><span class="name">'+esc(x.name)+"<small>"+x.area+'</small></span><span class="due now">'+dueTxt(x.due)+"</span></div>").join("")+"</div>";
+  const tr=[];for(let i=1;i<=7;i++){const x=add(t,i);if(isTrain(x))tr.push({day:x,time:"",tr:planTag(x)});}
+  if(isTrain(t)&&!(s&&s.done)){const g=suggest(t);o+='<div class="exs"><div class="evt"><b>Heute</b><span>Training: '+DN[g]+(TMUS[g]?"<small>"+TMUS[g]+"</small>":"")+"</span></div></div>";}
   if(!(s&&s.done)&&((s&&cnt(s))||isTrain(t)))o+='<button class="btn fill block" data-a="tab" data-v="sport">'+(s&&cnt(s)?"Training weitermachen":"Training starten: "+DN[suggest(t)])+"</button>";
-  if(ev2.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+ev2.map(evNext).join("")+"</div>";
+  const nx=ev2.concat(tr).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0);
+  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.tr?'<div class="evt"><b>'+nice(e.day)+"</b><span>Training: "+DN[e.tr]+"<small>"+TMUS[e.tr]+"</small></span></div>":evNext(e)).join("")+"</div>";
   if(kal){const kt=KAL.at?new Date(KAL.at):null;o+='<p class="kst"><span>'+(KAL.err&&F.cal?"Kalender gerade nicht erreichbar. ":"")+(kt?"Kalender: Stand "+(ymd(kt)===t?"":nice(ymd(kt))+", ")+pad(kt.getHours())+":"+pad(kt.getMinutes())+" Uhr":"Kalender")+'</span><button class="kre" data-a="kalre"'+(KAL.busy?" disabled":"")+">"+(KAL.busy?"Lädt …":"Aktualisieren")+"</button></p>";}
   o+='<button class="link" data-a="sub" data-v="planen">Erinnerungen und Projekte</button></section>';
   const so=solo();if(so)newsLocal();const na=so?NS.n:f?f.n:[];
@@ -1456,7 +1461,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="ladd"){let u=$("#l-u").value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;u=u.replace(/^http:/i,"https:");const c=clean.links({name:$("#l-n").value.trim()||hostOf(u),url:u,t:Date.now(),u:0});if(!c){ui.lnote="Füg einen ganzen Link ein, zum Beispiel https://claude.ai/…";render();return;}const id=newId();S.links[id]=c;ui.lnote="";touch("links",id);render();}
   else if(a==="upnow")upLoad(UP.neu||Math.floor(Date.now()/1000));
   else if(a==="lrm"){if(S.links[v]){S.links[v]={deleted:true,u:0};touch("links",v);render();}}
-  else if(a==="day"){ui.day=Number(v);ui.mini=false;ui.pick=null;const s=sess(today());if(s&&s.day!==ui.day){s.day=ui.day;touch("sessions",today());}render();}
+  else if(a==="day"){ui.day=Number(v);ui.dayT=today();ui.mini=false;ui.pick=null;const s=sess(today());if(s&&s.day!==ui.day){s.day=ui.day;touch("sessions",today());}render();}
   else if(a==="mini"){ui.mini=!ui.mini;ui.pick=null;render();}
   else if(a==="pick"){const i=Number(v);ui.pick=ui.pick&&ui.pick.k===k&&ui.pick.i===i?null:{k,i};ui.note=null;render();}
   else if(a==="reps")logSet(k,Number(b.dataset.i),Number(v),Number(b.dataset.n));
