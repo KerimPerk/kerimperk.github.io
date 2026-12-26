@@ -594,9 +594,8 @@ function werBin(L,sr){const n=L.length,t=today(),ab=daysTo(ABI),pause=n&&L[n-1]<
     gym=n<12?"Im Gym stehst du noch am Anfang":n<40?"Im Gym bist du mittendrin":n<100?"Im Gym bist du richtig angekommen":"Im Gym bist du zu Hause",
     abi=ab>60?", und das Fachabi rückt näher.":ab>7?", beim Fachabi auf der Zielgeraden.":ab>0?", und bis zum Fachabi sind es nur noch Tage.":ab===0?", und heute ist dein Fachabi-Tag.":", und die Zeit bis zum Fachabi liegt hinter dir.";
   return wer+" "+gym+abi;}
-/* „Dein Weg“ im Rückblick über den Tagen (Kerims Wunsch vom 26.12.2026): kurz, nur Zahlen, wächst mit. */
-function vWeg(){const L=live(),j=jDays(),erst=L.concat(j).filter(isId).sort()[0];if(!erst)return"";const K=kraft(),sr=serie(),w=geschafft(L).length+golden(L).length,z=[[L.length,L.length===1?"Training":"Trainings"],[sr,sr===1?"Woche am Stück":"Wochen am Stück"],[w,"Wappen"],[j.length,j.length===1?"Journal-Tag":"Journal-Tage"]];
-  return'<section class="hi hero weg"><h2>Dein Weg seit dem '+dt(erst).getDate()+". "+MO[dt(erst).getMonth()]+'</h2><p class="wer">'+werBin(L,sr)+'</p><div class="wgz">'+z.map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")+"</div>"+(K&&K.jetzt>=.5?'<p>Du bist <b>'+Math.round(K.jetzt)+" % stärker</b> als am Anfang.</p>":"")+"</section>";}
+/* „Dein Weg“ im Rückblick über den Tagen (Kerims Wunsch vom 26.12.2026): erst mit Zahlen, seit abends nur noch Worte. */
+function vWeg(){const L=live();if(!L.length&&!jDays().length)return"";return'<section class="hi hero weg"><h2>Dein Weg</h2><p class="wer">'+werBin(L,serie())+"</p></section>";}
 function vBuch(){const ids=live(),n=ids.length,t=today();
   if(!n)return'<section><h2 class="h2">Dein Trainingsbuch</h2><p class="sub">Noch leer. Sobald du unter „Training“ den ersten Satz einträgst, steht er hier.</p></section>';
   const sr=serie(),st=stand(ids);
@@ -703,7 +702,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798306886";
+const APPV="1798308210";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
