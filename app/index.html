@@ -342,16 +342,21 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 .rowbtn b.wrap{white-space:normal}
 /* Rechner: Anzeige im schwarzen Fenster (Rechnung klein, Zahl groß, Ergebnis in Limette), darunter 4 × 5 Tasten. Die große Zeile ist immer 60px hoch, auch wenn lange Zahlen kleiner gesetzt werden: so springen die Tasten nicht. */
 .rdisp{gap:2px}
-.rexpr{min-height:1.5em;font-size:15px;font-weight:500;text-align:right;white-space:nowrap;overflow:hidden;opacity:.82;font-variant-numeric:tabular-nums}
-.rbig{height:60px;overflow:hidden;font-family:var(--display);font-weight:800;font-size:clamp(44px,12.5vw,54px);line-height:60px;letter-spacing:-.03em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rexpr{min-height:1.5em;font-size:17px;font-weight:500;text-align:right;white-space:nowrap;overflow-x:auto;scrollbar-width:none;opacity:.82;font-variant-numeric:tabular-nums}
+.rbig{height:60px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-user-select:text;user-select:text;font-family:var(--display);font-weight:800;font-size:clamp(44px,12.5vw,54px);line-height:60px;letter-spacing:-.03em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rbig.s1{font-size:38px}.rbig.s2{font-size:30px}.rbig.s3{font-size:24px}.rbig.ok{color:var(--lime)}
+.rbig.s4{font-size:21px}.rdisp.eng{padding-top:10px!important;padding-bottom:8px!important}.eng .rexpr{margin-top:-12px}.eng .rbig{height:46px;line-height:46px}.rdisp{position:relative}.rkopf{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}.rkopf h1{margin:0;color:#fff}.rkopf button,.rkopf i{display:grid;place-items:center;flex:none;width:38px;height:38px;margin:0 -6px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}.rkopf i{background:none}.rkopf button:active,.rkopf button[aria-expanded="true"]{background:var(--lime);color:var(--ink)}.rkopf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rmenu{position:absolute;z-index:5;right:12px;top:56px;display:grid;min-width:210px;overflow:hidden;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--lime)}.rmenu button{padding:13px 16px;text-align:left;font-weight:600;font-size:16px}.rmenu button+button{border-top:1.5px solid var(--line)}.rmenu button:active,.rmenu button[aria-checked="true"]{background:var(--lime)}
+.rkeys.rsci{grid-template-columns:repeat(6,1fr);gap:6px}.rsci .rk{min-height:33px;border-width:1.5px;border-radius:11px;box-shadow:none;font-family:var(--font);font-size:14.500px;font-weight:600;letter-spacing:-.02em}.rsci .rk:active{transform:none;background:var(--line)}.rsci .rk.an{background:var(--ink);color:#fff}.rkeys.rkl{gap:8px}.rkl .rk{min-height:47px;font-size:23px}.rk.ac{font-size:21px}
+.rhz{display:flex;align-items:center;gap:4px}.rhz>button:first-child{flex:1;min-width:0;display:grid;gap:1px;padding:10px 0;text-align:right}.rhz span{overflow-wrap:anywhere;font-size:15px;color:var(--muted)}.rhz b{font:800 21px/1.2 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.uz{display:flex;align-items:center;gap:10px}.uz select{flex:none;max-width:46%;min-height:40px;padding:0 10px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;background:#2a2935;color:#fff;font:600 15px var(--font)}.ubig{flex:1;min-width:0;margin:0;font:800 38px/48px var(--display);letter-spacing:-.03em;text-align:right;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-user-select:text;user-select:text}.ubig.s1{font-size:27px}.ubig.s2{font-size:19px}.ubig.ok{color:var(--lime)}.utau{justify-self:start;width:38px;height:30px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:18px}.utau:active{background:var(--lime);color:var(--ink)}.unote{margin:0;font-size:13px;opacity:.75}.unote:empty{display:none}
 .rkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:calc(100% - 3px)}
 .rk{display:grid;place-items:center;min-height:62px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh2);font-family:var(--display);font-weight:800;font-size:25px;line-height:1;font-variant-numeric:tabular-nums;transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .rk:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .rk.f{background:var(--tint)}.rk.o{background:var(--lime)}
 .rk.o[aria-pressed="true"],.rk.e{background:var(--ink);color:#fff}.rk.e{box-shadow:3px 3px 0 var(--lime)}.rk.e:active{box-shadow:1px 1px 0 var(--lime)}
 .rk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-height:740px){.rk{min-height:48px;font-size:22px}.rkeys{gap:8px}.rbig{height:50px;line-height:50px}}
+@media (max-height:740px){.rsci .rk{min-height:30px}.rkl .rk{min-height:42px}.rk{min-height:48px;font-size:22px}.rkeys{gap:8px}.rbig{height:50px;line-height:50px}}
 </style>
 <form id="comp" hidden><div class="compin"><textarea id="msg" rows="1" maxlength="4000" placeholder="Deine Nachricht …" aria-label="Nachricht an deinen Coach"></textarea><button class="btn fill" id="send">Senden</button></div></form>
 <div id="rest" hidden><div class="restin"><span class="t" id="rt" role="timer"></span><button class="btn" data-a="more">+30 Sek.</button><button class="btn fill" data-a="skip">Weiter</button></div></div>
@@ -702,7 +707,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798308358";
+const APPV="1798314150";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -1516,60 +1521,6 @@ function vAlles(){const ed=!!ui.edit;
   if(!ed)o+='<button class="btn block" data-a="baredit">Leiste unten ändern</button><p class="sub">Unten stehen gerade: '+BAR.map(id=>berOf(id)[1]).concat("Alles").join(", ")+".</p>"+(pf&&pf.an?vPush():"")+vKal()+vDaten();
   return o;}
 
-/* Rechner: Taschenrechner mit Punkt vor Strich. RC.t = die Rechnung im Wechsel Zahl, Zeichen (+ - * /). RC.cur = die Zahl, die gerade getippt wird (Punkt statt Komma, höchstens 12 Ziffern). RC.res = Ergebnis nach „=“, NaN heißt Fehler (etwa geteilt durch 0). Gerechnet und gezeigt wird mit 12 gültigen Stellen, damit aus 0,1 + 0,2 genau 0,3 wird. Die Tasten ändern nur Anzeige und Markierung (rPaint), die Seite wird dafür nicht neu gezeichnet: sonst gingen schnelle Tipper verloren. */
-const RC={t:[],cur:"",res:null,done:false},ROP={"+":"+","-":"−","*":"×","/":"÷"};
-const rReset=()=>{RC.t=[];RC.cur="";RC.res=null;RC.done=false;},rRound=x=>Number.isFinite(x)?Number(x.toPrecision(12)):NaN;
-function rCalc(t){const a=t.map((x,i)=>i%2?x:Number(x));if(!a.length)return 0;
-  for(let i=1;i<a.length;){if(a[i]==="*"||a[i]==="/")a.splice(i-1,3,a[i]==="*"?a[i-1]*a[i+1]:a[i+1]===0?NaN:a[i-1]/a[i+1]);else i+=2;}
-  let r=a[0];for(let i=1;i<a.length;i+=2)r=a[i]==="+"?r+a[i+1]:r-a[i+1];return rRound(r);}
-const rShowNum=x=>{if(!Number.isFinite(x))return"Fehler";const a=Math.abs(x);
-  if(a!==0&&(a>=1e15||a<1e-9))return x.toExponential(11).replace(/\.?0+e/,"e").replace(".",",").replace("e+","e").replace(/-/g,"−");
-  return x.toLocaleString("de-DE",{maximumSignificantDigits:12}).replace(/-/g,"−");};
-const rShowCur=c=>{const neg=c[0]==="-",p=(neg?c.slice(1):c).split(".");return(neg?"−":"")+(p[0]||"0").replace(/\B(?=(\d{3})+(?!\d))/g,".")+(p.length>1?","+p[1]:"");};
-/* Eine Zahl aus der Rechnung, die sich wieder Ziffer für Ziffer bearbeiten lässt, sonst "". */
-const rPlain=s=>/^-?\d+(\.\d*)?$/.test(s)&&s.replace(/[-.]/g,"").length<=12?s:"";
-/* Holt die Zahl heraus, auf die ± und % wirken: das Ergebnis, die getippte Zahl oder die letzte Zahl der Rechnung. null, wenn keine da ist. */
-const rTake=()=>{const R=RC;if(R.done){const x=R.res;rReset();return x;}if(R.cur){const x=Number(R.cur);R.cur="";return x;}return R.t.length%2===1?Number(R.t.pop()):null;};
-/* Die kleine Zeile zeigt die Rechnung erst, wenn ein Rechenzeichen dabei ist oder das Ergebnis steht: eine einzelne Zahl stünde sonst doppelt da. */
-const rExpr=()=>{const R=RC;if(!R.done&&R.t.length<2)return"";let s=R.t.map((x,i)=>i%2?ROP[x]:rShowNum(Number(x))).join(" ");if(R.cur)s+=" "+rShowCur(R.cur);if(R.done)s+=" =";return s.length>34?"…"+s.slice(-33):s;};
-const rOk=()=>RC.done&&!Number.isNaN(RC.res);
-const rBig=()=>{const R=RC,n=R.t.length;return R.done?rShowNum(R.res):R.cur?rShowCur(R.cur):n?rShowNum(Number(R.t[n-(n%2?1:2)])):"0";};
-const rSize=s=>s.length>16?" s3":s.length>12?" s2":s.length>9?" s1":"",rOp=()=>!RC.done&&!RC.cur&&RC.t.length&&RC.t.length%2===0?RC.t[RC.t.length-1]:"";
-function rPaint(){const e=$("#rexpr"),b=$("#rbig");if(!e||!b)return;const s=rBig(),op=rOp();e.textContent=rExpr()||"\u00a0";b.textContent=s;b.className="rbig"+(rOk()?" ok":"")+rSize(s);
-  view.querySelectorAll(".rk.o").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===op)));}
-function rKey(k){const R=RC,n=()=>R.t.length,num=()=>R.t.length%2===1;
-  if(R.done&&Number.isNaN(R.res)){rReset();if(!/^[0-9.]$/.test(k))return rPaint();}
-  if(/^[0-9.]$/.test(k)){
-    if(!R.cur&&num()){if(R.done||n()===1)rReset();else R.t.pop();}
-    const neg=R.cur[0]==="-",b=neg?R.cur.slice(1):R.cur;
-    if(k==="."){if(!b.includes("."))R.cur=(neg?"-":"")+(b||"0")+".";}
-    else if(b.replace(".","").length<12)R.cur=(neg?"-":"")+(b==="0"?k:b+k);}
-  else if(k==="c")rReset();
-  else if(k==="del"){
-    if(R.done){R.done=false;R.res=null;const x=R.t.pop(),p=rPlain(x||"");if(p)R.cur=p;else if(x!==undefined)R.t.push(x);}
-    else if(R.cur){R.cur=R.cur.slice(0,-1);if(R.cur==="-")R.cur="";}
-    else if(n()&&!num()){R.t.pop();const x=R.t.pop(),p=rPlain(x);if(p)R.cur=p;else R.t.push(x);}
-    else if(n())R.t.pop();}
-  else if(k==="="){if(R.done)return rPaint();if(R.cur){R.t.push(R.cur);R.cur="";}if(!n())return rPaint();if(!num())R.t.pop();R.res=rCalc(R.t);R.done=true;}
-  else if(k==="+"||k==="-"||k==="*"||k==="/"){
-    if(R.done){R.t=[String(R.res)];R.res=null;R.done=false;}
-    if(R.cur){R.t.push(R.cur);R.cur="";}
-    if(!n())R.t.push("0");
-    if(num())R.t.push(k);else R.t[n()-1]=k;}
-  else if(k==="neg"){
-    if(!R.done&&R.cur)R.cur=R.cur[0]==="-"?R.cur.slice(1):"-"+R.cur;
-    else{const x=rTake();if(x===null)R.cur="-0";else R.t.push(String(rRound(-x)));}}
-  else if(k==="pct"){const x=rTake();if(x!==null){const op=n()?R.t[n()-1]:"";R.t.push(String(rRound(op==="+"||op==="-"?rCalc(R.t.slice(0,-1))*x/100:x/100)));}}
-  rPaint();}
-const RBK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L3.5 12z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>';
-/* Tasten: [Wert, Aufschrift, Name zum Vorlesen, Art]. Art f = Funktion, o = Rechenzeichen, e = Ergebnis. */
-const RKEYS=[["c","C","Alles löschen","f"],["neg","±","Vorzeichen wechseln","f"],["pct","%","Prozent","f"],["/","÷","Geteilt durch","o"],["7"],["8"],["9"],["*","×","Mal","o"],["4"],["5"],["6"],["-","−","Minus","o"],["1"],["2"],["3"],["+","+","Plus","o"],["0"],[".",",","Komma"],["del",RBK,"Letzte Ziffer löschen","f"],["=","=","Ist gleich","e"]];
-function vRechner(){const s=rBig(),op=rOp();
-  return'<section class="hi hero rdisp"><h1 class="eyebrow">Rechner</h1><p class="rexpr" id="rexpr">'+(esc(rExpr())||"&nbsp;")+'</p><p class="rbig'+(rOk()?" ok":"")+rSize(s)+'" id="rbig" role="status">'+esc(s)+'</p></section><div class="rkeys" role="group" aria-label="Tasten">'+RKEYS.map(k=>'<button class="rk'+(k[3]?" "+k[3]:"")+'" data-a="rk" data-v="'+k[0]+'"'+(k[2]?' aria-label="'+k[2]+'"':"")+(k[3]==="o"?' aria-pressed="'+(k[0]===op)+'"':"")+">"+(k[1]||k[0])+"</button>").join("")+"</div>";}
-/* Am Rechner mit echter Tastatur tippen (Mac). Nur dort, nie in einem Eingabefeld und nie mit Befehlstaste. */
-document.addEventListener("keydown",e=>{if(ui.tab!=="rechner"||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;const t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
-  const k=/^[0-9]$/.test(e.key)?e.key:{",":".",".":".","+":"+","-":"-","*":"*","x":"*","X":"*","/":"/",":":"/","Enter":"=","=":"=","Backspace":"del","Delete":"c","Escape":"c","c":"c","C":"c","%":"pct"}[e.key];if(!k)return;e.preventDefault();rKey(k);});
-
 /* Beruf: Fragen zur Orientierung (die Antwort wird eine eigene Notiz) und offizielle Seiten (Links im Web geprüft am 24.12.2026, Texte in eigenen Worten). */
 const BFR=["Bei welcher Arbeit vergesse ich die Zeit?","Wofür fragen mich andere um Hilfe?","Was will ich auf keinen Fall jeden Tag machen?","Arbeite ich lieber mit Menschen, mit Dingen oder mit Ideen?","Wie sieht ein guter Arbeitstag für mich aus?","Was ist mir wichtiger: Sicherheit, Freiheit oder Sinn?"];
 const BLINK=[["Check-U","Kostenloser Test der Arbeitsagentur. Er zeigt deine Stärken und welche Ausbildungen und Studienfächer dazu passen. Dauert etwa 80 Minuten.","Bundesagentur für Arbeit","https://www.arbeitsagentur.de/bildung/welche-ausbildung-welches-studium-passt"],
@@ -1608,6 +1559,113 @@ const TOOLS=[
  {name:"notiz_speichern",description:"Speichert eine neue Notiz unter Alles, Notizen. Die erste Zeile ist der Titel.",inputSchema:{type:"object",properties:{text:{type:"string"}},required:["text"]},execute(i){const x=cut(i.text,5000).trim();if(!x)throw new Error("Text fehlt");const id=newId();S.notizen[id]={text:x,t:Date.now(),u:0};touch("notizen",id);return{gespeichert:true};}},
  {name:"projekt_anlegen",description:"Legt ein neues Projekt mit ersten Schritten an.",inputSchema:{type:"object",properties:{name:{type:"string"},bereich:{type:"string",enum:AREAS},schritte:{type:"array",items:{type:"string"}}},required:["name"]},execute(i){const p=addProj(i.name,i.bereich,Array.isArray(i.schritte)?i.schritte:[]);if(!p)throw new Error("Name fehlt");return{angelegt:p.name,schritte:p.steps.length};}},
  {name:"projekt_schritt",description:"Fügt einem bestehenden Projekt einen Schritt hinzu. Projektname genau wie in den Daten.",inputSchema:{type:"object",properties:{projekt:{type:"string"},schritt:{type:"string"}},required:["projekt","schritt"]},execute(i){if(!loaded("projekte"))throw new Error("Projekte laden noch");const p=projs().find(y=>y.name.toLowerCase()===String(i.projekt).toLowerCase());if(!p)throw new Error("Projekt nicht gefunden");if(!addStep(p.id,i.schritt))throw new Error("Schritt fehlt");return{hinzugefuegt:true};}}];
+/* Rechner nach dem Vorbild vom iPhone (Kerims Wunsch vom 26.12.2026: Funktionen wie bei Apple, Farben wie bisher). Drei Arten: Einfach, Wissenschaftlich, Umrechnen, dazu ein Verlauf.
+   RC.x = die Rechnung als Liste von Teilen: Zahlen als Text ("12.5", "-3", "5E3"), Rechenzeichen + - * / ^, Klammern, Funktionen ("sin", …, sie bringen ihre Klammer mit) und Zeichen hinter der Zahl ("%", "sq", …). RC.ed = die letzte Zahl wird gerade getippt. Nach „=“ steht das Ergebnis in RC.res, ein weiteres „=“ wiederholt den letzten Schritt (RC.rep).
+   Prozent wie bei Apple: 100 + 10 % = 110. Gerechnet wird mit 15 gültigen Stellen, damit aus 0,1 + 0,2 genau 0,3 wird. Die Tasten ändern nur die Anzeige (rPaint), die Seite wird dafür nicht neu gezeichnet. */
+const RKEY="plc-rechner",RC={x:[],ed:false,done:false,res:null,rep:null,m:0,art:"e",zwei:false,deg:true,kat:"laenge",von:{},nach:{},hist:[],kurs:null,offen:""};
+try{const o=JSON.parse(localStorage.getItem(RKEY)||"null");if(o&&typeof o==="object"){for(const k of["m","art","deg","kat","von","nach","kurs"])if(o[k]!==undefined)RC[k]=o[k];if(Array.isArray(o.hist))RC.hist=o.hist.filter(h=>h&&Array.isArray(h.x)&&typeof h.r==="number").slice(0,200);}}catch(e){}
+const rSave=()=>{try{const{m,art,deg,kat,von,nach,kurs,hist}=RC;localStorage.setItem(RKEY,JSON.stringify({m,art,deg,kat,von,nach,kurs,hist}));}catch(e){}};
+const rN=t=>/^-?\d/.test(t||""),RFN={sin:"sin",cos:"cos",tan:"tan",asin:"sin⁻¹",acos:"cos⁻¹",atan:"tan⁻¹",sinh:"sinh",cosh:"cosh",tanh:"tanh",asinh:"sinh⁻¹",acosh:"cosh⁻¹",atanh:"tanh⁻¹",ln:"ln",log:"log₁₀",log2:"log₂",sqrt:"√",cbrt:"∛"},RPO={"%":"%",sq:"²",cu:"³",inv:"⁻¹","!":"!"},ROP={"+":"+","-":"−","*":"×","/":"÷","^":"^",root:"ʸ√",logy:"logᵧ"},
+ rBin=t=>ROP[t]!==undefined,rPrim=t=>t!==undefined&&(rN(t)||t==="pi"||t==="e"||t==="("||t==="neg"||!!RFN[t]);
+const rRound=x=>{if(!Number.isFinite(x))return NaN;const y=Number(x.toPrecision(15));return Math.abs(y)<1e-15&&y!==0&&Math.abs(x)<1e-15?0:y;};
+const rFak=n=>{if(n<0||n>170||n!==Math.floor(n))return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r;};
+function rFn(f,v){const w=RC.deg?Math.PI/180:1,g=x=>Math.abs(x)<1e-15?0:x;switch(f){case"sin":return g(Math.sin(v*w));case"cos":return g(Math.cos(v*w));case"tan":return Math.abs(Math.cos(v*w))<1e-15?NaN:g(Math.tan(v*w));case"asin":return Math.asin(v)/w;case"acos":return Math.acos(v)/w;case"atan":return Math.atan(v)/w;case"ln":return Math.log(v);case"log":return Math.log10(v);default:return Math[f](v);}}
+/* Rechnet die Teile aus. Offene Klammern gelten am Ende als geschlossen, ein loses Rechenzeichen am Ende zählt nicht. */
+function rCalc(tok){const x=tok.slice();while(x.length&&(rBin(x[x.length-1])||RFN[x[x.length-1]]||x[x.length-1]==="("||x[x.length-1]==="neg"))x.pop();if(!x.length)return 0;let i=0;
+  const ex=()=>{let a=te().v;while(x[i]==="+"||x[i]==="-"){const o=x[i++],b=te(),v=b.p?a*b.v:b.v;a=o==="+"?a+v:a-v;}return a;},
+   te=()=>{let a=po();for(;;){if(x[i]==="*"||x[i]==="/"){const o=x[i++],b=po().v;a={v:o==="*"?a.v*b:b===0?NaN:a.v/b};}else if(rPrim(x[i])&&x[i]!=="neg")a={v:a.v*po().v};else return a;}},
+   po=()=>{if(x[i]==="neg"){i++;return{v:-po().v};}const a=pr();if(x[i]==="^"){i++;const b=po().v;return{v:Math.pow(a.v,b)};}if(x[i]==="root"){i++;const b=po().v;return{v:a.v<0&&Math.abs(b%2)===1?-Math.pow(-a.v,1/b):Math.pow(a.v,1/b)};}if(x[i]==="logy"){i++;const b=po().v;return{v:Math.log(a.v)/Math.log(b)};}return a;},
+   pr=()=>{const t=x[i++];let v,p=false;if(rN(t))v=Number(t.replace(/E-?$/,""));else if(t==="pi")v=Math.PI;else if(t==="e")v=Math.E;else if(t==="("||RFN[t]){v=ex();if(x[i]===")")i++;if(t!=="(")v=rFn(t,v);}else throw 0;
+     while(RPO[x[i]]!==undefined){const q=x[i++];if(q==="%"){v/=100;p=true;}else{p=false;v=q==="sq"?v*v:q==="cu"?v*v*v:q==="inv"?(v===0?NaN:1/v):rFak(v);}}return{v,p};};
+  try{const r=ex();return i<x.length?NaN:rRound(r);}catch(e){return NaN;}}
+const rShowNum=x=>{if(!Number.isFinite(x))return"Fehler";const a=Math.abs(x);
+  if(a!==0&&(a>=1e15||a<1e-9))return x.toExponential(9).replace(/\.?0+e/,"e").replace(".",",").replace("e+","e").replace(/-/g,"−");
+  return x.toLocaleString("de-DE",{maximumSignificantDigits:12}).replace(/-/g,"−");};
+const rShowCur=c=>{const [k,e]=c.split("E"),neg=k[0]==="-",p=(neg?k.slice(1):k).split(".");return(neg?"−":"")+(p[0]||"0").replace(/\B(?=(\d{3})+(?!\d))/g,".")+(p.length>1?","+p[1]:"")+(e!==undefined?"e"+e.replace("-","−"):"");};
+const rTeil=(t,ed)=>rN(t)?(ed||/E-?$/.test(t)?rShowCur(t):rShowNum(Number(t))):t==="pi"?"π":t==="e"?"e":t==="neg"?"−":RFN[t]?RFN[t]+"(":RPO[t]!==undefined?RPO[t]:rBin(t)?ROP[t]:t;
+const rText=(x,ed)=>x.map((t,i)=>{const s=rTeil(t,ed&&i===x.length-1);return rBin(t)&&t!=="^"?" "+s+" ":s;}).join("").replace(/ +/g," ");
+const rOk=()=>RC.done&&!Number.isNaN(RC.res),rBig=()=>RC.done?rShowNum(RC.res):RC.x.length?rText(RC.x,RC.ed).trimEnd():"0",rExpr=()=>RC.done?rText(RC.x,false).trim():"",
+ rSize=s=>s.length>22?" s4":s.length>16?" s3":s.length>12?" s2":s.length>9?" s1":"",rOp=()=>{const l=RC.x[RC.x.length-1];return!RC.done&&"+-*/".includes(l)&&l?l:"";};
+const rReset=()=>{RC.x=[];RC.ed=false;RC.done=false;RC.res=null;RC.rep=null;};
+const rWert=()=>RC.done?RC.res:rCalc(RC.x);
+function rPaint(){if(RC.art==="u")return uPaint();const e=$("#rexpr"),b=$("#rbig");if(!e||!b)return;const s=rBig(),op=rOp();e.textContent=rExpr()||"\u00a0";b.textContent=s;b.className="rbig"+(rOk()?" ok":"")+rSize(s);b.scrollLeft=b.scrollWidth;e.scrollLeft=e.scrollWidth;
+  view.querySelectorAll(".rk.o").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===op)));}
+/* Wo der letzte Wert in der Rechnung anfängt (für das Vorzeichen). */
+function rStart(){const x=RC.x;let i=x.length-1;while(i>=0&&RPO[x[i]]!==undefined)i--;if(i<0)return-1;if(x[i]===")"){let d=0;for(;i>=0;i--){if(x[i]===")")d++;else if(x[i]==="("||RFN[x[i]]){d--;if(!d)return i;}}return-1;}return rN(x[i])||x[i]==="pi"||x[i]==="e"?i:-1;}
+function rKey(k){const R=RC,L=()=>R.x[R.x.length-1],neu=()=>{if(R.done)rReset();},weiter=()=>{if(R.done){const v=R.res;rReset();R.x=[String(v).replace("e+","E").replace("e","E")];}},wert=()=>R.x.length&&(rN(L())||L()===")"||L()==="pi"||L()==="e"||RPO[L()]!==undefined);
+  if(R.done&&Number.isNaN(R.res)&&k!=="del")rReset();
+  if(/^[0-9.]$/.test(k)){neu();if(!R.ed||!rN(L())){if(k!=="."&&L()==="-0"&&R.ed);else{R.x.push(k==="."?"0.":k);R.ed=true;return rPaint();}}
+    let c=L();const E=c.includes("E");if(k==="."){if(!c.includes(".")&&!E)c+=".";}else if(E){if(c.split("E")[1].replace("-","").length<3)c+=k;}else if(c.replace(/[-.]/g,"").length<15)c=c==="0"?k:c==="-0"?"-"+k:c+k;R.x[R.x.length-1]=c;}
+  else if(k==="c")rReset();
+  else if(k==="del"){if(R.done){R.done=false;R.res=null;R.rep=null;R.ed=rN(L())&&!/E/.test(L());}else if(R.ed&&rN(L())){const c=L().slice(0,-1);if(!c||c==="-"){R.x.pop();R.ed=false;}else R.x[R.x.length-1]=c;}else{R.x.pop();}
+    if(!R.done&&rN(L()))R.ed=true;}
+  else if(k==="="){if(R.done){if(!R.rep)return rPaint();R.x=[String(R.res).replace("e+","E").replace("e","E"),...R.rep];}else{if(!R.x.length)return rPaint();while(R.x.length&&(rBin(L())||L()==="neg"||L()==="("||RFN[L()]))R.x.pop();if(!R.x.length){rReset();return rPaint();}
+      let d=0;for(const t of R.x)if(t==="("||RFN[t])d++;else if(t===")")d--;while(d-->0)R.x.push(")");const n=R.x.length;R.rep=n>2&&rN(R.x[n-1])&&"+-*/".includes(R.x[n-2])?R.x.slice(-2):null;}
+    R.res=rCalc(R.x);R.done=true;R.ed=false;if(R.x.length>1&&!Number.isNaN(R.res)){R.hist.unshift({t:Date.now(),x:R.x.slice(),r:R.res});if(R.hist.length>200)R.hist.length=200;rSave();}}
+  else if(rBin(k)){weiter();if(!R.x.length)R.x.push("0");if(L()==="("||RFN[L()]||L()==="neg"){if(k!=="-")return rPaint();if(L()!=="neg")R.x.push("neg");}else if(rBin(L()))R.x[R.x.length-1]=k;else R.x.push(k);R.ed=false;}
+  else if(k==="neg"){weiter();if(R.ed&&rN(L())){let c=L();if(c.includes("E")){const[a,b]=c.split("E");c=a+"E"+(b[0]==="-"?b.slice(1):"-"+b);}else c=c[0]==="-"?c.slice(1):"-"+c;R.x[R.x.length-1]=c;}
+    else{const i=wert()?rStart():-1;if(i<0){R.x.push("-0");R.ed=true;}else if(rN(R.x[i]))R.x[i]=R.x[i][0]==="-"?R.x[i].slice(1):"-"+R.x[i];else if(R.x[i-1]==="neg")R.x.splice(i-1,1);else R.x.splice(i,0,"neg");}}
+  else if(RPO[k]!==undefined){weiter();if(!R.x.length)R.x.push("0");if(wert())R.x.push(k);R.ed=false;}
+  else if(RFN[k]||k==="("){neu();R.x.push(k);R.ed=false;}
+  else if(k===")"){if(R.done)return rPaint();let d=0;for(const t of R.x)if(t==="("||RFN[t])d++;else if(t===")")d--;if(d>0&&wert())R.x.push(")");R.ed=false;}
+  else if(k==="pi"||k==="e"){neu();R.x.push(k);R.ed=false;}
+  else if(k==="ehoch"){neu();R.x.push("e","^");R.ed=false;}
+  else if(k==="zhoch"||k==="zwhoch"){neu();R.x.push(k==="zhoch"?"10":"2","^");R.ed=false;}
+  else if(k==="ee"){weiter();if(rN(L())&&!L().includes("E")){R.x[R.x.length-1]=L()+"E";R.ed=true;}}
+  else if(k==="rand"){neu();if(wert())return rPaint();R.x.push(String(Math.round(Math.random()*1e12)/1e12));R.ed=false;}
+  else if(k==="mc"){R.m=0;rSave();}else if(k==="mp"||k==="mm"){const v=rWert();if(Number.isFinite(v)){R.m=rRound(R.m+(k==="mp"?v:-v));rSave();}}
+  else if(k==="mr"){neu();if(!wert())R.x.push(String(R.m).replace("e+","E").replace("e","E"));R.ed=false;}
+  if(/^m[cpmr]$/.test(k)){const b=view.querySelector('[data-v="mr"]');if(b)b.classList.toggle("an",R.m!==0);}
+  rPaint();}
+const RBK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500h10a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500H9L3.500 12z"/><path d="M12 9.500l5 5M17 9.500l-5 5"/></svg>',RUH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5H8"/></svg>',RRE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/></svg>';
+/* Tasten: [Wert, Aufschrift, Name zum Vorlesen, Art]. Art f = Funktion, o = Rechenzeichen, e = Ergebnis. Reihenfolge wie bei Apple. */
+const RKEYS=[["del",RBK,"Letztes Zeichen löschen","f"],["c","AC","Alles löschen","f"],["%","%","Prozent","f"],["/","÷","Geteilt durch","o"],["7"],["8"],["9"],["*","×","Mal","o"],["4"],["5"],["6"],["-","−","Minus","o"],["1"],["2"],["3"],["+","+","Plus","o"],["neg","⁺∕₋","Vorzeichen wechseln"],["0"],[".",",","Komma"],["=","=","Ist gleich","e"]],
+ RSCI=z=>[["(","("],[")",")"],["mc","mc","Speicher löschen"],["mp","m+","Zum Speicher dazu"],["mm","m−","Vom Speicher abziehen"],["mr","mr","Speicher einsetzen"],
+  ["zwei","2ⁿᵈ","Zweite Belegung"],["sq","x²","Quadrat"],["cu","x³","Hoch drei"],["^","xʸ","Hoch"],z?["zwhoch","2ˣ","Zwei hoch"]:["ehoch","eˣ","e hoch"],["zhoch","10ˣ","Zehn hoch"],
+  ["inv","¹∕ₓ","Kehrwert"],["sqrt","²√x","Wurzel"],["cbrt","³√x","Dritte Wurzel"],["root","ʸ√x","y-te Wurzel"],z?["logy","logᵧ","Logarithmus zur Basis y"]:["ln","ln","Natürlicher Logarithmus"],z?["log2","log₂","Logarithmus zur Basis 2"]:["log","log₁₀","Zehner-Logarithmus"],
+  ["!","x!","Fakultät"],z?["asin","sin⁻¹"]:["sin","sin"],z?["acos","cos⁻¹"]:["cos","cos"],z?["atan","tan⁻¹"]:["tan","tan"],["e","e"],["ee","EE","Mal zehn hoch"],
+  ["rand","Rand","Zufallszahl"],z?["asinh","sinh⁻¹"]:["sinh","sinh"],z?["acosh","cosh⁻¹"]:["cosh","cosh"],z?["atanh","tanh⁻¹"]:["tanh","tanh"],["pi","π","Pi"],["deg",RC.deg?"Deg":"Rad",RC.deg?"Rechnet in Grad, umschalten":"Rechnet in Bogenmaß, umschalten"]];
+/* Umrechnen: [Einheit, Name, Faktor zur Grundeinheit]; Temperatur und Währung laufen gesondert. Kurse: Referenzkurse der EZB über frankfurter.dev. */
+const UE={geld:["Währung",[["EUR","Euro"],["USD","US-Dollar"],["GBP","Britisches Pfund"],["TRY","Türkische Lira"],["CHF","Schweizer Franken"],["JPY","Japanischer Yen"],["PLN","Polnischer Złoty"],["CZK","Tschechische Krone"],["DKK","Dänische Krone"],["SEK","Schwedische Krone"],["NOK","Norwegische Krone"],["HUF","Ungarischer Forint"],["RON","Rumänischer Leu"],["AUD","Australischer Dollar"],["CAD","Kanadischer Dollar"],["CNY","Chinesischer Yuan"],["INR","Indische Rupie"],["KRW","Südkoreanischer Won"],["THB","Thailändischer Baht"],["BRL","Brasilianischer Real"],["MXN","Mexikanischer Peso"],["ZAR","Südafrikanischer Rand"],["ILS","Israelischer Schekel"],["SGD","Singapur-Dollar"],["HKD","Hongkong-Dollar"],["NZD","Neuseeland-Dollar"]]],
+ laenge:["Länge",[["mm","Millimeter",.001],["cm","Zentimeter",.01],["m","Meter",1],["km","Kilometer",1000],["in","Zoll",.0254],["ft","Fuß",.3048],["yd","Yard",.9144],["mi","Meile",1609.344],["sm","Seemeile",1852]],"cm","in"],
+ gewicht:["Gewicht",[["mg","Milligramm",1e-6],["g","Gramm",.001],["kg","Kilogramm",1],["t","Tonne",1000],["oz","Unze",.028349523125],["lb","Pfund (lb)",.45359237],["pfd","Pfund (500 g)",.5]],"kg","lb"],
+ temp:["Temperatur",[["C","Celsius"],["F","Fahrenheit"],["K","Kelvin"]],"C","F"],
+ flaeche:["Fläche",[["cm2","Quadratzentimeter",1e-4],["m2","Quadratmeter",1],["ar","Ar",100],["ha","Hektar",1e4],["km2","Quadratkilometer",1e6],["ft2","Quadratfuß",.09290304],["ac","Acre",4046.8564224]],"m2","ft2"],
+ volumen:["Volumen",[["ml","Milliliter",.001],["cl","Zentiliter",.01],["l","Liter",1],["m3","Kubikmeter",1000],["tl","Teelöffel (5 ml)",.005],["el","Esslöffel (15 ml)",.015],["cup","US-Tasse",.2365882365],["floz","US-Flüssigunze",.0295735295625],["gal","US-Gallone",3.785411784]],"ml","cup"],
+ tempo:["Tempo",[["kmh","Kilometer pro Stunde",1/3.6],["ms","Meter pro Sekunde",1],["mph","Meilen pro Stunde",.44704],["kn","Knoten",1852/3600]],"kmh","mph"],
+ zeit:["Zeit",[["ms","Millisekunden",.001],["s","Sekunden",1],["min","Minuten",60],["h","Stunden",3600],["d","Tage",86400],["w","Wochen",604800],["a","Jahre (365 Tage)",31536000]],"h","min"],
+ daten:["Daten",[["bit","Bit",.125],["B","Byte",1],["kB","Kilobyte",1e3],["MB","Megabyte",1e6],["GB","Gigabyte",1e9],["TB","Terabyte",1e12],["MiB","Mebibyte",1048576],["GiB","Gibibyte",1073741824]],"GB","MB"],
+ energie:["Energie",[["J","Joule",1],["kJ","Kilojoule",1000],["kcal","Kilokalorien",4184],["Wh","Wattstunden",3600],["kWh","Kilowattstunden",3.6e6]],"kcal","kJ"],
+ leistung:["Leistung",[["W","Watt",1],["kW","Kilowatt",1000],["PS","Pferdestärken (PS)",735.49875],["hp","Horsepower",745.6998715822702]],"PS","kW"],
+ druck:["Druck",[["Pa","Pascal",1],["hPa","Hektopascal",100],["bar","Bar",1e5],["psi","PSI",6894.757293168],["atm","Atmosphäre",101325]],"bar","psi"],
+ winkel:["Winkel",[["deg","Grad",1],["rad","Radiant",180/Math.PI],["gon","Gon",.9]],"deg","rad"]};
+const uKat=()=>UE[RC.kat]?RC.kat:"laenge",uIn=(w)=>{const k=uKat(),L=UE[k][1],d=k==="geld"?["EUR","USD"]:[UE[k][2],UE[k][3]],s=RC[w][k];return L.some(x=>x[0]===s)?s:d[w==="von"?0:1];};
+function uRech(v,k,a,b){if(!Number.isFinite(v))return NaN;if(a===b)return v;if(k==="temp"){const c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;return rRound(b==="C"?c:b==="F"?c*9/5+32:c+273.15);}
+  if(k==="geld"){const q=RC.kurs&&RC.kurs.r,f=x=>x==="EUR"?1:q&&q[x];return f(a)&&f(b)?v/f(a)*f(b):NaN;}const f=x=>UE[k][1].find(y=>y[0]===x)[2];return rRound(v*f(a)/f(b));}
+const uZahl=(v,k)=>!Number.isFinite(v)?"–":k==="geld"?v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:Math.abs(v)<1&&v!==0?4:2}).replace(/-/g,"−"):rShowNum(Number(v.toPrecision(8)));
+async function uKurse(){if(RC.kurs&&Date.now()-RC.kurs.at<432e5||RC.kb||typeof fetch!=="function")return;RC.kb=true;try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base=EUR"),o=r.ok?await r.json():null;if(o&&o.rates&&o.rates.USD){RC.kurs={at:Date.now(),d:String(o.date||""),r:o.rates};rSave();}}catch(e){}RC.kb=false;if(ui.tab==="rechner"&&RC.art==="u")uPaint();}
+function uPaint(){const a=$("#uvon"),b=$("#unach"),n=$("#unote");if(!a||!b)return;const k=uKat(),v=rWert(),s=rBig();a.textContent=s;a.className="ubig"+(s.length>15?" s2":s.length>9?" s1":"");const z=uZahl(uRech(v,k,uIn("von"),uIn("nach")),k);b.textContent=z;b.className="ubig ok"+(z.length>15?" s2":z.length>9?" s1":"");a.scrollLeft=a.scrollWidth;
+  if(n)n.textContent=k==="geld"?(RC.kurs?"Kurse der Europäischen Zentralbank"+(isId(RC.kurs.d)?" vom "+nice(RC.kurs.d):""):RC.kb?"Kurse laden …":"Die Kurse sind gerade nicht erreichbar."):"";}
+const rTasten=l=>l.map(k=>'<button class="rk'+(k[3]?" "+k[3]:"")+(k[1]==="AC"?" ac":"")+'" data-a="rk" data-v="'+k[0]+'"'+(k[2]?' aria-label="'+k[2]+'"':"")+(k[3]==="o"?' aria-pressed="'+(k[0]===rOp())+'"':"")+">"+(k[1]||k[0])+"</button>").join("");
+function vRechner(){const s=rBig(),art=RC.art,k=uKat();if(art==="u"&&k==="geld")setTimeout(uKurse,0);setTimeout(rPaint,0);
+  const kopf='<div class="rkopf"><button data-a="rauf" data-v="hist" aria-label="Verlauf" aria-expanded="'+(RC.offen==="hist")+'">'+RUH+'</button><h1 class="eyebrow">'+({e:"Einfach",w:"Wissenschaftlich",u:"Umrechnen"}[art])+'</h1><button data-a="rauf" data-v="art" aria-label="Art des Rechners" aria-expanded="'+(RC.offen==="art")+'">'+RRE+"</button></div>"+(RC.offen==="art"?'<div class="rmenu" role="menu">'+[["e","Einfach"],["w","Wissenschaftlich"],["u","Umrechnen"]].map(x=>'<button role="menuitemradio" aria-checked="'+(art===x[0])+'" data-a="rart" data-v="'+x[0]+'">'+x[1]+(art===x[0]?" ✓":"")+"</button>").join("")+"</div>":"");
+  if(RC.offen==="hist"){let h="",tag="";for(const[i,x]of RC.hist.entries()){const d=ymd(new Date(x.t));if(d!==tag){if(tag)h+="</div></section>";tag=d;h+='<section class="wpe"><h2 class="h2">'+(d===today()?"Heute":d===add(today(),-1)?"Gestern":nice(d))+'</h2><div class="exs">';}h+='<div class="rhz"><button data-a="rhist" data-v="'+i+'"><span>'+esc(rText(x.x,false).trim())+"</span><b>"+esc(rShowNum(x.r))+'</b></button><button class="tick" data-a="rhdel" data-v="'+i+'" aria-label="Löschen">×</button></div>';}if(tag)h+="</div></section>";
+    return'<section class="hi hero rdisp"><div class="rkopf"><button data-a="rauf" data-v="" aria-label="Zurück zum Rechner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><h1 class="h2">Verlauf</h1><i></i></div></section>'+(h?h+'<button class="link" data-a="rhalle">'+(RC.weg?"Wirklich alles löschen?":"Alles löschen")+"</button>":'<p class="sub">Noch leer. Was du ausrechnest, steht danach hier.</p>');}
+  if(art==="u"){const opt=w=>UE[k][1].map(x=>'<option value="'+x[0]+'"'+(x[0]===uIn(w)?" selected":"")+">"+x[1]+"</option>").join("");
+    return'<section class="hi hero rdisp">'+kopf+'<div class="uz"><select id="u-von" aria-label="Von">'+opt("von")+'</select><p class="ubig" id="uvon">0</p></div><button class="utau" data-a="utau" aria-label="Tauschen">⇅</button><div class="uz"><select id="u-nach" aria-label="In">'+opt("nach")+'</select><p class="ubig ok" id="unach" role="status">0</p></div><p class="unote" id="unote"></p></section><select class="sel" id="u-kat" aria-label="Was umrechnen?">'+Object.keys(UE).map(x=>'<option value="'+x+'"'+(x===k?" selected":"")+">"+UE[x][0]+'</option>').join("")+'</select><div class="rkeys rkl" role="group" aria-label="Tasten">'+rTasten(RKEYS)+"</div>";}
+  return'<section class="hi hero rdisp'+(art==="w"?" eng":"")+'">'+kopf+'<p class="rexpr" id="rexpr">'+(esc(rExpr())||"&nbsp;")+'</p><p class="rbig'+(rOk()?" ok":"")+rSize(s)+'" id="rbig" role="status">'+esc(s)+"</p></section>"+(art==="w"?'<div class="rkeys rsci" role="group" aria-label="Wissenschaftliche Tasten">'+RSCI(RC.zwei).map(x=>'<button class="rk f'+(x[0]==="zwei"&&RC.zwei||x[0]==="mr"&&RC.m?" an":"")+'" data-a="rk" data-v="'+x[0]+'"'+(x[2]?' aria-label="'+x[2]+'"':"")+">"+x[1]+"</button>").join("")+"</div>":"")+'<div class="rkeys'+(art==="w"?" rkl":"")+'" role="group" aria-label="Tasten">'+rTasten(RKEYS)+"</div>";}
+function rAkt(a,v){const neu=()=>{render();$("#main").scrollTop=0;};
+  if(a==="rk"){if(v==="zwei"||v==="deg"){if(v==="deg"){RC.deg=!RC.deg;rSave();}else RC.zwei=!RC.zwei;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}else rKey(v);}
+  else if(a==="rauf"){RC.offen=RC.offen===v?"":v;RC.weg=false;neu();}
+  else if(a==="rart"){RC.art=v;RC.offen="";rSave();neu();}
+  else if(a==="rhist"){const h=RC.hist[Number(v)];if(h){rReset();RC.x=h.x.slice();RC.res=h.r;RC.done=true;}RC.offen="";neu();}
+  else if(a==="rhdel"){RC.hist.splice(Number(v),1);rSave();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="rhalle"){if(RC.weg){RC.hist=[];rSave();}RC.weg=!RC.weg;const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="utau"){const k=uKat(),x=uIn("von"),y=uIn("nach");RC.von[k]=y;RC.nach[k]=x;rSave();render();}}
+document.addEventListener("change",e=>{const i=e.target.id;if(i!=="u-kat"&&i!=="u-von"&&i!=="u-nach")return;if(i==="u-kat")RC.kat=e.target.value;else RC[i.slice(2)][uKat()]=e.target.value;rSave();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;});
+/* Am Rechner mit echter Tastatur tippen (Mac). Nur dort, nie in einem Eingabefeld und nie mit Befehlstaste. */
+document.addEventListener("keydown",e=>{if(ui.tab!=="rechner"||RC.offen||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;const t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
+  const k=/^[0-9]$/.test(e.key)?e.key:{",":".",".":".","+":"+","-":"-","*":"*","x":"*","X":"*","/":"/",":":"/","^":"^","(":"(",")":")","!":"!","Enter":"=","=":"=","Backspace":"del","Delete":"c","Escape":"c","c":"c","C":"c","%":"%"}[e.key];if(!k)return;e.preventDefault();rKey(k);});
 /* Spiele (Kerims Wunsch vom 25.12.2026): eine kleine Sammlung, das erste Spiel ist Tower Defense. Alles läuft in der Seite, ohne Netz, mit dem Finger.
    Tower Defense: Gegner laufen in Wellen einen festen Weg von oben nach unten. Auf freie Felder kommen Türme (Schnell, Stark, Frost), jeder hat drei Stufen und lässt sich verkaufen (60 % zurück). Treffer bringen Gold, jede geschaffte Welle einen Bonus. Kommt ein Gegner durch, kostet das Leben; bei 0 ist Schluss. Die Wellen hören nie auf und werden stärker, gezählt wird die erreichte Welle (Bestwert auf dem Gerät: plc-td-best).
    Der Spielstand (Welle, Gold, Leben, Türme) wird auf dem Gerät gemerkt (plc-td): immer zwischen den Wellen und beim Start einer Welle. Wird die Seite mitten in einer Welle neu geladen, geht es am Anfang dieser Welle weiter.
@@ -1771,7 +1829,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="pok"){pSch({an:1});ui.pc=false;pStand();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="poff")pAus();
   else if(a==="jr"||a==="jz"){ui[a]=v;ui.all=false;render();$("#main").scrollTop=0;if(v==="r")pPost();}
-  else if(a==="rk")rKey(v);
+  else if(["rk","rauf","rart","rhist","rhdel","rhalle","utau"].includes(a))rAkt(a,v);
   else if(a==="auslre")auslLive(true);
   else if(a==="kalre")kalLive(true);
   else if(a==="kaloff"){kalOff();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
