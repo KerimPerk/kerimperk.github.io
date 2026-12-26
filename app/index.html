@@ -47,6 +47,7 @@ section.hero.srk.heiss{position:relative;overflow:hidden;background:#160603;box-
 .heiss h2,.heiss .sr1{text-shadow:0 0 3px #160603,0 1px 8px #160603,0 0 16px #160603}.heiss .sr1{font-weight:600}.heiss .srf .fl{fill:#ffcf3d;stroke:#160603;stroke-width:1.200;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,140,0,.9));transform-origin:50% 100%;animation:zuck 1.100s ease-in-out infinite alternate}
 .srk.heiss .pk i,.srk.heiss .pk i.on{border:2px solid #160603;background:#ffcf3d;color:#160603}.srk.heiss .pk i.gd{flex:1.250;background:#160603;border-color:#ffcf3d}.pk i.gd svg{width:21px;height:23px;fill:#ffcf3d}
 @keyframes zuck{0%{transform:scale(1,1) rotate(-1deg)}40%{transform:scale(.97,1.040) rotate(1deg)}100%{transform:scale(1.020,.98) rotate(-.5deg)}}
+.rlist{display:grid;gap:9px;margin:2px 0 0;padding:0;list-style:none;font-size:16.500px;line-height:1.35}.rlist li{padding-left:30px;text-indent:-30px}.rpost{margin-top:4px;padding-top:10px;border-top:1.5px solid var(--line)}.rpost p{margin:2px 0 0}
 .pst{display:grid;gap:18px;margin:4px 0;padding:0;list-style:none;counter-reset:p}.pst li{position:relative;display:grid;gap:10px;padding-left:42px;counter-increment:p}.pst li::before{content:counter(p);position:absolute;left:0;top:-3px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px}.pst p{margin:0}.pst a.btn{display:grid;place-items:center;text-decoration:none;color:inherit}
 .grw{display:flex;align-items:center;gap:12px;width:100%}.grw h1{flex:1;min-width:0}.swp{flex:none;width:58px;margin:-8px 4px -8px 0;filter:drop-shadow(0 3px 4px rgba(20,19,28,.25))}.swp svg{display:block;width:100%;height:auto}.swp:active{transform:scale(.93)}
 button.md:active{transform:scale(.95)}
@@ -432,7 +433,7 @@ const clean = {
 function merge(data){let ch=false;for(const n of COLS){const src=data&&data[n];if(!src||typeof src!=="object")continue;for(const id of Object.keys(src)){if(!okId(n,id))continue;const c=clean[n](src[id]),l=S[n][id];if(c&&(!l||c.u>l.u)){S[n][id]=c;ch=true;}}}return ch;}
 const LS="breit-training.v1";let lsOk=true;
 const loadL=()=>{try{const r=localStorage.getItem(LS);if(r)merge(JSON.parse(r));}catch(e){lsOk=false;}};
-const saveL=()=>{try{localStorage.setItem(LS,JSON.stringify(S));lsOk=true;}catch(e){lsOk=false;}};
+const saveL=()=>{try{localStorage.setItem(LS,JSON.stringify(S));lsOk=true;pBald();}catch(e){lsOk=false;}};
 
 let db=null,tried=false,err=false,slow=false,ft=0;const ready={},dirty={},wr={};for(const n of COLS){ready[n]=false;dirty[n]=new Set();}const allReady=()=>COLS.every(n=>ready[n]),loaded=n=>ready[n]||slow||err||(tried&&!db);
 const FINAL=["invalid_argument","quota_exceeded","revoked","not_granted","capability_disabled","capability_removed","transform_error"];
@@ -679,7 +680,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798301686";
+const APPV="1798302076";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -974,7 +975,7 @@ function brMsg(k){const f=brFacts(),ab=daysTo(ABI),at=(a,i)=>a[((i%a.length)+a.l
   return{p,end:at(BEND.filter(x=>hat||!x[1]).map(x=>x[0]),k)};}
 const BOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function heroStart(k,h){const t=today();if(ui.bpd!==t){ui.bpd=t;ui.bp=null;}const done=brDone();if((ui.bp||(done?"g":"b"))==="g")return zenBox();
-  const m=brMsg(k);
+  const m=brMsg(k);brMerk(t,m);
   return'<section class="hi hero zen brf"><p class="eyebrow">'+longDate(t)+'</p><h2 class="zt">Tagesbriefing</h2>'+m.p.map(x=>'<p class="zx">'+esc(x)+"</p>").join("")+'<p class="zq">'+esc(m.end)+'</p><div class="bnav"><button class="bok" data-a="brtick" aria-pressed="'+done+'">'+BOK+(done?"Abgehakt":"Abhaken")+'</button><button class="znext" data-a="bp" data-v="g">Gedanke ›</button></div></section>';}
 const FI={cap:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.3c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.3M21.5 9.5v5.2"/></svg>',dumb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6.5 7.5v9M17.5 7.5v9M3.5 9.5v5M20.5 9.5v5"/></svg>'};
 function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t],w=f&&f.w,s=sess(t),k=Math.floor(dt(t).getTime()/864e5),ab=daysTo(ABI);
@@ -1024,7 +1025,7 @@ function vChat(){if(solo())return'<section class="hi">'+back()+'<p class="eyebro
   return o;}
 
 const PROMPTS=["Was war heute der beste Moment?","Wofür bin ich heute dankbar?","Was hat mich heute genervt, und warum?","Was habe ich heute nur für mich getan?","Was habe ich heute gelernt?","Worauf bin ich heute stolz?","Was würde ich morgen anders machen?","Was beschäftigt mich gerade am meisten?","Wem möchte ich diese Woche etwas Gutes tun?","Was hat mir heute Energie gegeben, und was hat sie mir genommen?","Was schiebe ich gerade vor mir her?","Was wünsche ich mir für morgen?"];
-function vJournalTab(){return vJournal();}
+function vJournalTab(){return'<div class="seg" role="group" aria-label="Journal">'+[["j","Einträge"],["r","Rückblick"]].map(x=>'<button data-a="jr" data-v="'+x[0]+'" aria-pressed="'+((ui.jr==="r"?"r":"j")===x[0])+'">'+x[1]+"</button>").join("")+"</div>"+(ui.jr==="r"?vRueck():vJournal());}
 function vJournal(){const t=today(),lt=loaded("tagebuch"),days=jDays();
   let o='<section class="hi"><h1 class="h2 jd">'+dmy(t)+'</h1><textarea class="ta" id="jnew" maxlength="8000" aria-label="Neuer Journal-Eintrag"'+(lt?"":" disabled")+' placeholder="'+(lt?"Was geht ab? Was war los?":"Lädt …")+'">'+esc(ui.jdraft||"")+'</textarea><button class="btn fill block" data-a="jsend"'+(lt?"":" disabled")+">Abschicken</button></section>";
   if(!days.length)return o+'<p class="sub">Noch nichts abgeschickt. Was du abschickst, steht danach hier unten.</p>';
@@ -1366,11 +1367,12 @@ const barSave=()=>{try{localStorage.setItem("plc-leiste",JSON.stringify(BAR));}c
 const navBtn=(id,l,p,on)=>id==="coach"&&solo()?'<a href="'+VOLL+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+" ↗</a>":'<button data-a="tab" data-v="'+id+'"'+(on?' aria-current="page"':"")+'><svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"+l+"</button>";
 const navHtml=cur=>BAR.map(id=>{const b=berOf(id);return navBtn(id,b[1],b[3],id===cur);}).join("")+navBtn("alles","Alles",HUBI,!BAR.includes(cur));
 /* Daten mitnehmen: alle Einträge als Text zum Kopieren und zum Einfügen auf einem anderen Gerät oder in einer anderen Fassung. Beim Einfügen prüft merge() jeden Eintrag und behält pro Eintrag den neueren. */
-const DCOL=()=>COLS.filter(n=>n!=="feed"),dataText=()=>{const o={plc:1,at:Date.now()};for(const n of DCOL())o[n]=S[n];return JSON.stringify(o);};
+const DCOL=()=>COLS.filter(n=>n!=="feed"),dataText=()=>{const o={plc:1,at:Date.now()};for(const n of DCOL())o[n]=S[n];o.br=brAlle();return JSON.stringify(o);};
 function dataIn(txt){let o=null;try{o=JSON.parse(String(txt||"").trim());}catch(e){}if(!o||typeof o!=="object"||o.plc!==1)return null;const d={};for(const n of DCOL())if(o[n]&&typeof o[n]==="object"&&!Array.isArray(o[n]))d[n]=o[n];
   /* Gleicher Tag auf beiden Seiten: Übungen zusammenlegen statt überschreiben. */
   for(const id of Object.keys(d.sessions||{})){const a=S.sessions[id],b=clean.sessions(d.sessions[id]);if(!a||a.deleted||!b||b.deleted)continue;const L={...a.log};for(const k of Object.keys(b.log))if(!L[k]||b.log[k].length>L[k].length)L[k]=b.log[k];
     d.sessions[id]={...a,...b,log:L,fin:{...a.fin,...b.fin},p:[...new Set((a.p||[]).concat(b.p||[]))],a:a.a||b.a||0,u:Math.max(a.u||0,b.u||0,Date.now())+1};if(!Object.keys(d.sessions[id].fin).length)delete d.sessions[id].fin;delete d.sessions[id].b;}
+  if(o.br&&typeof o.br==="object"&&!Array.isArray(o.br)){const a=brAlle();for(const t of Object.keys(o.br))if(isId(t)&&!a[t]&&o.br[t]&&Array.isArray(o.br[t].p))a[t]={p:o.br[t].p.map(String).slice(0,6),e:String(o.br[t].e||"")};try{localStorage.setItem(BRF,JSON.stringify(a));}catch(e){}}
   merge(d);saveL();
   for(const n of Object.keys(d))for(const id of Object.keys(d[n]))if(S[n][id]&&dirty[n])dirty[n].add(id);clearTimeout(ft);ft=setTimeout(flush,600);
   const z=n=>d[n]?Object.keys(d[n]).filter(id=>S[n][id]&&!S[n][id].deleted).length:0;return{tr:z("sessions"),no:z("notizen"),jo:z("tagebuch"),pr:z("projekte"),er:z("dinge")};}
@@ -1411,9 +1413,37 @@ const PKEY="plc-push",PGH="https://github.com/KerimPerk/kerimperk.github.io/sett
  pLes=()=>{try{const o=JSON.parse(localStorage.getItem(PKEY)||"null");return o&&typeof o==="object"?o:null;}catch(e){return null;}},pSch=o=>{try{if(o)localStorage.setItem(PKEY,JSON.stringify(o));else localStorage.removeItem(PKEY);}catch(e){}},
  pKann=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,
  pB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-function pStand(){if(!APPV||!pLes()||!window.indexedDB)return;const t=today(),m=mon(t),L=live(),n=jeWoche(L)[m]||0,x=geschafft(L).find(y=>y.m===m),o={m,n,w:x?wname(x.nr):"",gold:n>=4?gname(golden(L).length):""};
+/* Wochenrückblick für sonntags 22 Uhr (Kerims Wunsch vom 26.12.2026): nur, was wirklich eingetragen ist. */
+const pWoche=m=>pZeit(m,add(m,6),true),pMonat=ym=>pZeit(ym+"-01",ym+"-31",false);
+function pZeit(von,bis,wo){const inz=d=>d>=von&&d<=bis,L=live(),w=L.filter(inz),o=[],G=geschafft(L).filter(y=>wo?y.m===von:inz(add(y.m,6))),go=golden(L).filter(y=>wo?y.m===von:inz(add(y.m,6))),sa=w.reduce((a,id)=>a+cnt(S.sessions[id]),0),rk=w.flatMap(id=>rekorde(id));
+  if(w.length)o.push("🏋️ "+w.length+" Mal im Gym, "+sa+(sa===1?" Satz":" Sätze"));
+  if(go.length)o.push("👑 "+(go.length===1?"Goldenes Wappen „"+gname(go[0].nr)+"“ geholt":go.length+" goldene Wappen geholt: "+go.map(y=>gname(y.nr)).join(", ")));
+  if(G.length&&!(wo&&go.length))o.push("🏅 "+(G.length===1?"Wappen „"+wname(G[0].nr)+"“ geholt":G.length+" Wappen geholt: "+G.map(y=>wname(y.nr)).join(", ")));
+  if(rk.length){const z=rk[rk.length-1];o.push("📈 "+(rk.length===1?"Neuer Rekord: ":rk.length+" neue Rekorde, zuletzt ")+EX[z.k].n+" mit "+satz(z.neu));}
+  const j=jDays().filter(inz).length;if(j)o.push("✍️ An "+j+(j===1?" Tag":" Tagen")+" ins Journal geschrieben");
+  const d=things().filter(y=>y.done&&inz(y.done)).length;if(d)o.push("✅ "+(d===1?"Eine Sache":d+" Sachen")+" abgehakt");
+  return o;}
+/* Rückblick im Journal (Kerims Wunsch vom 26.12.2026): alle Tagesbriefings, Wochen und Monate zum Runterscrollen. Wochen und Monate rechnet die App aus den Einträgen. Das Briefing wird beim Anzeigen gemerkt (plc-briefe, höchstens 400 Tage); war die App an dem Tag zu, steht da die Mitteilung vom Morgen, die sw.js ablegt. */
+const BRF="plc-briefe",brAlle=()=>{if(!ui.brf){try{ui.brf=JSON.parse(localStorage.getItem(BRF)||"{}")||{};}catch(e){ui.brf={};}}return ui.brf;};
+function brMerk(t,m){const a=brAlle(),n=JSON.stringify({p:m.p,e:m.end});if(JSON.stringify(a[t])===n)return;a[t]=JSON.parse(n);const k=Object.keys(a).sort();for(const x of k.slice(0,Math.max(0,k.length-400)))delete a[x];try{localStorage.setItem(BRF,JSON.stringify(a));}catch(e){}}
+function pPost(){if(!APPV||!pLes()||!window.indexedDB)return;try{const q=indexedDB.open(PKEY,1);q.onupgradeneeded=()=>q.result.createObjectStore("s");q.onsuccess=()=>{const d=q.result,g=d.transaction("s").objectStore("s").get("post");g.onsuccess=()=>{d.close();if(Array.isArray(g.result))ui.post=g.result;if(ui.tab==="journal"&&ui.jr==="r")render(true);};g.onerror=()=>d.close();};}catch(e){}}
+function vRueck(){const z=["t","w","m"].includes(ui.jz)?ui.jz:"t",t=today(),post=Array.isArray(ui.post)?ui.post:[],kurz=d=>dt(d).getDate()+". "+dt(d).toLocaleDateString("de-DE",{month:"long"}),leer=x=>'<p class="sub">'+x+"</p>",liste=(ti,kl,r)=>'<section><h2 class="h2">'+ti+"</h2>"+(kl?'<p class="sub">'+kl+"</p>":"")+'<ul class="rlist">'+r.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></section>";
+  let o='<div class="seg" role="group" aria-label="Zeitraum">'+[["t","Tage"],["w","Wochen"],["m","Monate"]].map(x=>'<button data-a="jz" data-v="'+x[0]+'" aria-pressed="'+(z===x[0])+'">'+x[1]+"</button>").join("")+"</div>",h="";
+  if(z==="t"){const a=brAlle(),T=[...new Set(Object.keys(a).concat(post.map(x=>x.d)))].filter(isId).sort().reverse(),mehr=T.length>30&&!ui.all;
+    for(const d of(mehr?T.slice(0,30):T)){const b=a[d],mo=post.find(x=>x.d===d&&x.a==="morgen"),st=post.filter(x=>x.d===d&&x.a==="stups");if(!b&&!mo&&!st.length)continue;
+      h+='<section><h2 class="h2">'+(d===t?"Heute":d===add(t,-1)?"Gestern":longDate(d))+"</h2>"+(b?b.p.map(x=>"<p>"+esc(x)+"</p>").join("")+"<p><b>"+esc(b.e)+"</b></p>":mo?String(mo.b).split("\n").map(x=>"<p>"+esc(x)+"</p>").join(""):"")+st.map(x=>'<div class="rpost"><b>'+esc(x.t)+"</b><p>"+esc(x.b)+"</p></div>").join("")+"</section>";}
+    if(mehr)h+='<button class="link" data-a="all">Alle '+T.length+" Tage zeigen</button>";
+    return o+(h||leer("Noch leer. Ab jetzt sammelt sich hier jeden Tag dein Tagesbriefing."));}
+  const alle=live().concat(jDays(),things().filter(x=>x.done).map(x=>x.done)).filter(isId).sort(),erst=alle[0];
+  if(!erst)return o+leer("Noch leer. Sobald du etwas einträgst, steht es hier.");
+  if(z==="w"){for(let m=mon(t),i=0;m>=mon(erst)&&i<160;m=add(m,-7),i++){const r=pWoche(m);if(r.length)h+=liste(m===mon(t)?"Diese Woche":m===add(mon(t),-7)?"Letzte Woche":kurz(m)+" bis "+kurz(add(m,6)),m>=add(mon(t),-7)?kurz(m)+" bis "+kurz(add(m,6)):"",r);}}
+  else{let ym=t.slice(0,7);for(let i=0;i<60&&ym>=erst.slice(0,7);i++){const r=pMonat(ym);if(r.length)h+=liste(dt(ym+"-01").toLocaleDateString("de-DE",{month:"long",year:"numeric"}),ym===t.slice(0,7)?"Läuft noch":"",r);ym=add(ym+"-01",-1).slice(0,7);}}
+  return o+(h||leer("Noch leer. Sobald du etwas einträgst, steht es hier."));}
+let pTi=0;const pBald=()=>{if(!APPV)return;clearTimeout(pTi);pTi=setTimeout(pStand,700);};
+function pStand(){if(!APPV||!pLes()||!window.indexedDB)return;const t=today(),m=mon(t),L=live(),n=jeWoche(L)[m]||0,x=geschafft(L).find(y=>y.m===m),o={m,n,w:x?wname(x.nr):"",gold:n>=4?gname(golden(L).length):"",r:pWoche(m)};
   try{const q=indexedDB.open(PKEY,1);q.onupgradeneeded=()=>q.result.createObjectStore("s");q.onsuccess=()=>{const d=q.result;try{const x=d.transaction("s","readwrite");x.objectStore("s").put(o,"stand");x.oncomplete=()=>d.close();}catch(e){d.close();}};}catch(e){}}
-function pInit(){if(!APPV||!pKann()||!pLes())return;navigator.serviceWorker.register("sw.js").catch(()=>{});pStand();document.addEventListener("visibilitychange",()=>{if(document.hidden)pStand();});}
+function pRueck(){ui.tab="journal";ui.sub=null;ui.jr="r";ui.jz="w";render();$("#main").scrollTop=0;}
+function pInit(){if(!APPV||!pKann()||!pLes())return;pPost();if(location.hash==="#rueck"){history.replaceState(null,"",location.pathname);pRueck();}navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="woche")pRueck();});navigator.serviceWorker.register("sw.js").catch(()=>{});pStand();document.addEventListener("visibilitychange",()=>{if(document.hidden)pStand();else pPost();});}
 async function pAn(){ui.pn="";ui.pb=true;try{const ja=await Notification.requestPermission();if(ja!=="granted"){ui.pn="Dein iPhone hat nicht zugestimmt. Öffne die iPhone-Einstellungen, geh auf „Mitteilungen“, dann auf „PocketLifeCoach“ und erlaube sie dort.";return;}
     await navigator.serviceWorker.register("sw.js");const reg=await navigator.serviceWorker.ready,alt=await reg.pushManager.getSubscription();if(alt)await alt.unsubscribe();
     const k=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]),p=await crypto.subtle.exportKey("raw",k.publicKey),j=await crypto.subtle.exportKey("jwk",k.privateKey),a=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(p)}),q=a.toJSON();
@@ -1424,9 +1454,9 @@ async function pAus(){try{const r=await navigator.serviceWorker.getRegistration(
 function pWappen(){const o=pLes();if(!APPV||!o||!pKann()||Notification.permission!=="granted")return;const n=jeWoche(live())[mon(today())]||0,x=geschafft(live()).pop();if(!x)return;navigator.serviceWorker.ready.then(r=>r.showNotification(n>=4?"👑 "+gname(golden(live()).length):"🏅 "+wname(x.nr),{body:n>=4?"Viermal in einer Woche. Das goldene Wappen gehört dir.":"Drei von drei. Dieses Wappen hast du dir verdient, Kerim.",icon:"icon.png",tag:"wappen-"+x.m+"-"+n})).catch(()=>{});}
 function vPush(){if(!APPV)return"";const o=pLes();let h='<section><h2 class="h2">Mitteilungen</h2>';
   if(!pKann())h+='<p class="sub">Mitteilungen gehen nur in der App auf deinem Home-Bildschirm, nicht hier im Browser.</p>';
-  else if(!o)h+='<p>Morgens dein Tagesbriefing und einmal am Tag überraschend ein Spruch oder dein Wappen.</p><button class="btn fill block" data-a="pan"'+(ui.pb?" disabled":"")+">"+(ui.pb?"Moment …":"Mitteilungen einschalten")+"</button>";
+  else if(!o)h+='<p>Morgens dein Tagesbriefing, einmal am Tag überraschend ein Spruch oder dein Wappen und sonntags um 22 Uhr deine Woche.</p><button class="btn fill block" data-a="pan"'+(ui.pb?" disabled":"")+">"+(ui.pb?"Moment …":"Mitteilungen einschalten")+"</button>";
   else if(!o.an)h+='<p>Dein iPhone ist bereit. Jetzt muss GitHub noch wissen, wohin es schicken soll. Das machst du nur einmal.</p><ol class="pst"><li><p>Kopier deinen Code.</p><button class="btn fill block" data-a="pco">'+(ui.pc?"✓ Kopiert":"Code kopieren")+'</button></li><li><p>Öffne GitHub. Bei <b>Name</b> schreibst du <b>PLC_PUSH</b>, bei <b>Secret</b> fügst du den Code ein. Dann tippst du auf „Add secret“.</p><a class="btn block" href="'+PGH+'" target="_blank" rel="noopener">GitHub öffnen ↗</a></li><li><p>Komm zurück und tipp hier.</p><button class="btn block" data-a="pok">Erledigt</button></li></ol><p class="sub">Schick den Code niemandem, auch nicht in einen Chat.</p><button class="link" data-a="poff">Abbrechen</button>';
-  else h+='<p>Eingeschaltet. Morgens kommt dein Tagesbriefing und einmal am Tag etwas zwischendurch.</p><button class="link" data-a="poff">Ausschalten</button>';
+  else h+='<p>Eingeschaltet. Morgens kommt dein Tagesbriefing, einmal am Tag etwas zwischendurch und sonntags um 22 Uhr, was du die Woche geschafft hast.</p><button class="link" data-a="poff">Ausschalten</button>';
   return h+(ui.pn?'<p class="note bad" role="status">'+ui.pn+"</p>":"")+"</section>";}
 function vAlles(){const ed=!!ui.edit;
   let o='<section class="hi hero"><p class="eyebrow">Alle Bereiche</p><h1 class="h2">Alles</h1></section>',pf=pLes();if(!ed&&!(pf&&pf.an))o+=vPush();
@@ -1689,6 +1719,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="pco"){const o=pLes();if(o&&o.c)navigator.clipboard.writeText(o.c).then(()=>{ui.pc=true;b.textContent="✓ Kopiert";}).catch(()=>{ui.pn="Kopieren ging nicht. Tipp noch mal auf „Code kopieren“.";render();});}
   else if(a==="pok"){pSch({an:1});ui.pc=false;pStand();const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="poff")pAus();
+  else if(a==="jr"||a==="jz"){ui[a]=v;ui.all=false;render();$("#main").scrollTop=0;if(v==="r")pPost();}
   else if(a==="rk")rKey(v);
   else if(a==="auslre")auslLive(true);
   else if(a==="kalre")kalLive(true);

@@ -1,5 +1,5 @@
 # Mitteilungen für PocketLifeCoach. Zeiten in UTC. Der erste Eintrag ist das Tagesbriefing (wartet bis 7:30 Uhr in Köln),
-# von den anderen vier wird jeden Tag nur einer benutzt.
+# von den nächsten vier wird jeden Tag nur einer benutzt. Der letzte ist sonntags der Wochenrückblick (wartet bis 22 Uhr).
 name: Mitteilungen
 on:
   schedule:
@@ -8,12 +8,13 @@ on:
     - cron: "41 12 * * *"
     - cron: "11 14 * * *"
     - cron: "41 15 * * *"
+    - cron: "13 19 * * 0"
   workflow_dispatch:
     inputs:
       art:
         description: Was soll kommen?
         type: choice
-        options: [test, morgen, stups]
+        options: [test, morgen, stups, woche]
   push:
     branches: [main]
     paths: [".github/push/probe.txt"]
