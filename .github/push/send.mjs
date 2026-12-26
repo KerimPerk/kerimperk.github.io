@@ -29,11 +29,11 @@ export async function inhalt(art,tag,lies=holen){const m=montag(tag),g={a:art,d:
 export function dran(ereignis,plan,wunsch,j,stupse){
   if(ereignis==="workflow_dispatch")return{art:wunsch||"test",warte:0};
   if(ereignis==="push")return{art:"test",warte:0};
-  if(plan===WOCHE)return j.min>=18*60?{art:"woche",warte:Math.max(0,22*60-j.min)}:null; // nach Mitternacht nicht mehr
+  if(plan===WOCHE)return j.min>=16*60?{art:"woche",warte:Math.max(0,20*60-j.min)}:null; // nach Mitternacht nicht mehr
   const i=stupse.indexOf(plan);
   if(i>=0){const h=crypto.createHash("sha256").update("plc"+j.tag).digest()[0]%stupse.length;return h===i&&j.min<21*60?{art:"stups",warte:0}:null;}
   return j.min<13*60?{art:"morgen",warte:Math.max(0,450-j.min)}:null;}
-export const WOCHE="13 19 * * 0";
+export const WOCHE="13 17 * * 0";
 export const STUPSE=["11 11 * * *","41 12 * * *","11 14 * * *","41 15 * * *"];
 if(process.argv[1]&&import.meta.url===new URL("file://"+process.argv[1]).href){
   const roh=(process.env.PLC_PUSH||"").trim();
