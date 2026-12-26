@@ -329,7 +329,7 @@ const EX = {
 const DAYS = {
   1:[["latzug-breit",4],["seitheben",4],["brustpresse",3],["rudern",3],["bizeps",3]],
   2:[["latzug-breit",4],["seitheben",4],["schulterdruecken",3],["hintere-schulter",3]],
-  3:[["latzug-breit",3],["seitheben",4],["schraegbank",3],["beinpresse",3],["beinbeuger",2],["bauch",3]],
+  3:[["latzug-breit",3],["seitheben",4],["brustpresse",3],["beinpresse",3],["beinbeuger",2],["bauch",3]],
   4:[["seitheben",4],["hintere-schulter",3],["bizeps",3],["bauch",3]]
 };
 const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
@@ -557,7 +557,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798292552";
+const APPV="1798295240";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -862,7 +862,7 @@ function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),own=AUSL[wd],a=o
 const GER={"bizeps":"Gerät 29 · Curl-Maschine 49 und 50","latzug-breit":"Gerät 39 bis 43","latzug-eng":"Gerät 39 bis 43","rudern":"Kraftgerät: hinsetzen, Griffe zum Bauch ziehen","beinbeuger":"Rückseite der Oberschenkel, oft „Leg Curl“"};
 /* Extra-Tag (Tag 4): kein fester Plan. Nur am 24.12.2026 gilt noch die feste Liste aus DAYS[4]. Danach fragt die App kurz nach der Lage und den schon trainierten Muskelgruppen und baut daraus den Plan für den Tag; er steht dann in der Trainingseinheit unter x. XPOOL in Reihenfolge des Vorrangs: [Übung, Gruppe, Sätze], höchstens zwei Übungen je Gruppe. */
 const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],XG=[["R","Rücken"],["B","Brust"],["S","Schultern"],["A","Arme"],["L","Beine"],["C","Bauch"]],
- XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["latzug-breit","R",3],["schraegbank","B",3],["rudern","R",3],["bauch","C",3],["plank","C",3],["beinbeuger","L",2],["beinpresse","L",2]],
+ XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["latzug-breit","R",3],["brustpresse","B",3],["rudern","R",3],["bauch","C",3],["plank","C",3],["beinbeuger","L",2],["beinpresse","L",2]],
  XGRP={"latzug-breit":"R","latzug-eng":"R","rudern":"R","rudern-kabel":"R","facepulls":"S","hintere-schulter":"S","seitheben":"S","schulterdruecken":"S","brustpresse":"B","schraegbank":"B","bizeps":"A","beinpresse":"L","beinbeuger":"L","rdl":"L","bauch":"C","plank":"C"};
 const dayList=(d,s,t)=>d!==4?DAYS[d]:t===XFIX?DAYS[4]:s&&s.x?s.x:null;
 function xPlan(l,done){const n=l==="fit"?4:l==="platt"?2:3,per={},o=[];for(const[k,g,z]of XPOOL){if(done.includes(g)||(per[g]||0)>=2||o.length>=n)continue;per[g]=(per[g]||0)+1;o.push([k,l==="platt"?2:l==="ok"?Math.min(3,z):z]);}return o;}
