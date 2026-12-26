@@ -1,0 +1,35 @@
+# Mitteilungen für PocketLifeCoach. Zeiten in UTC. Der erste Eintrag ist das Tagesbriefing (wartet bis 7:30 Uhr in Köln),
+# von den anderen vier wird jeden Tag nur einer benutzt.
+name: Mitteilungen
+on:
+  schedule:
+    - cron: "37 5 * * *"
+    - cron: "11 11 * * *"
+    - cron: "41 12 * * *"
+    - cron: "11 14 * * *"
+    - cron: "41 15 * * *"
+  workflow_dispatch:
+    inputs:
+      art:
+        description: Was soll kommen?
+        type: choice
+        options: [test, morgen, stups]
+  push:
+    branches: [main]
+    paths: [".github/push/probe.txt"]
+permissions:
+  contents: read
+jobs:
+  schicken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/push/send.mjs
+        env:
+          PLC_PUSH: ${{ secrets.PLC_PUSH }}
+          EREIGNIS: ${{ github.event_name }}
+          PLAN: ${{ github.event.schedule }}
+          ART: ${{ inputs.art }}
