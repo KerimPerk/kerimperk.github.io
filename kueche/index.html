@@ -91,7 +91,7 @@ body.nacht.wach #alles{opacity:1;transition:opacity .3s}
 </div>
 <script>
 "use strict";
-const V="1798248969",$=id=>document.getElementById(id),MIN=6e4;
+const V="1798249062",$=id=>document.getElementById(id),MIN=6e4;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 
 /* Begrüßung und Sprüche: je Tageszeit eine Liste, jeden Tag der nächste Spruch. */
@@ -100,7 +100,7 @@ const ZEITEN=[
  {ab:11,g:"Mahlzeit, Kerim.",s:["Mach kurz Pause, du hast sie dir verdient.","Iss was Gutes. Du brauchst Energie.","Halbzeit. Läuft doch.","Setz dich hin und nimm dir Zeit.","Was du bis jetzt geschafft hast, zählt.","Der Kopf arbeitet besser, wenn der Bauch voll ist.","Kurz abschalten ist auch Arbeit an dir.","Du machst das gut.","Zehn Minuten nur für dich.","Gönn dir was, das dir schmeckt.","Ruhig bleiben. Es ist noch viel Tag übrig.","Heute reicht dein normales Tempo."]},
  {ab:14,g:"Schönen Nachmittag, Kerim.",s:["Du bist weiter, als du gerade denkst.","Bleib dran, es lohnt sich.","Eine Sache noch, dann reicht es auch.","Aus deinen Ideen wird was.","Vergleich dich nur mit dir von gestern.","Gute Dinge brauchen ein bisschen Zeit.","Du darfst stolz auf dich sein.","Mach es einfach. Perfekt wird es später.","Was du heute lernst, bleibt bei dir.","Geh kurz raus, der Kopf dankt es dir.","Dein Weg muss niemandem sonst gefallen.","Du kannst das. Hast du schon oft gezeigt."]},
  {ab:18,g:"Guten Abend, Kerim.",s:["Schön, dass du zu Hause bist.","Was heute gut war, darfst du behalten.","Der Tag war lang genug. Komm runter.","Koch dir was Leckeres und mach Musik an.","Heute musst du nichts mehr retten.","Du hast heute genug getan.","Leg das Handy mal weg. Außer mich.","Der Abend gehört dir.","Auch kleine Schritte waren heute Schritte.","Sei nett zu dir, du hast viel gemacht.","Lass den Tag ruhig zu Ende gehen.","Morgen ist wieder Platz für alles andere."]},
- {ab:23,g:"Gute Nacht, Kerim.",s:["Was heute liegen blieb, darf bis morgen warten.","Schlaf gut. Du hast es dir verdient.","Der Rest hat Zeit.","Licht aus, Kopf aus.","Heute war genug. Du warst genug.","Morgen sieht vieles leichter aus.","Ruh dich aus, du wirst noch gebraucht.","Im Schlaf wächst alles, auch die Muskeln.","Gut, dass du heil zu Hause bist.","Nichts läuft dir weg. Schlaf ruhig.","Träum was Schönes.","Bis morgen."]}];
+ {ab:23,g:"Gute Nacht, Kerim.",s:["Was heute liegen blieb, darf bis morgen warten.","Mach es dir gemütlich. Der Tag ist vorbei.","Der Rest hat Zeit.","Licht aus, Kopf aus.","Du hast heute viel geschafft. Schlaf gut.","Morgen sieht vieles leichter aus.","Ruh dich aus, du wirst noch gebraucht.","Im Schlaf wächst alles, auch die Muskeln.","Gut, dass du heil zu Hause bist.","Nichts läuft dir weg. Schlaf ruhig.","Träum was Schönes.","Bis morgen."]}];
 
 const TAG=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const tagNr=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
