@@ -321,7 +321,7 @@ const EX = {
   "brustpresse":{n:"Brustpresse",lo:8,hi:12,st:1,p:120},"rudern":{n:"Rudermaschine",lo:8,hi:12,st:1,p:120},
   "beinpresse":{n:"Beinpresse",lo:8,hi:12,st:1,p:120},"schulterdruecken":{n:"Schulterdrücken",lo:8,hi:12,st:1,p:120},
   "latzug-eng":{n:"Latzug, enger Griff",lo:10,hi:12,st:1,p:120},"beinbeuger":{n:"Beinbeuger",lo:10,hi:15,st:1,p:90},
-  "schraegbank":{n:"Schräge Brustpresse",lo:8,hi:12,st:1,p:120},"hintere-schulter":{n:"Hintere Schulter",lo:12,hi:15,st:1,p:60},
+  "schraegbank":{n:"Schräge Brustpresse",lo:8,hi:12,st:1,p:120},"hintere-schulter":{n:"Butterfly Reverse",lo:12,hi:15,st:1,p:60},
   "bizeps":{n:"Bizeps-Maschine",lo:10,hi:12,st:1,p:60},"bauch":{n:"Bauch",lo:12,hi:15,st:1,p:60},
   "rudern-kabel":{n:"Rudern am Kabel",lo:10,hi:12,st:1,p:120},"facepulls":{n:"Face Pulls",lo:12,hi:15,st:1,p:60},
   "rdl":{n:"Rumänisches Kreuzheben",lo:8,hi:12,st:1,p:120},"plank":{n:"Plank",lo:30,hi:45,st:1,p:60}
@@ -557,7 +557,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798295551";
+const APPV="1798295679";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -859,7 +859,7 @@ function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),own=AUSL[wd],a=o
   return o;}
 
 /* Gerätenummern im Studio, so wie Kerim sie genannt hat (24.12.2026). Stehen unter dem Übungsnamen, damit er das Gerät findet. */
-const GER={"brustpresse":"Gerät 25 und 27","bizeps":"Gerät 29 · Curl-Maschine 49 und 50","latzug-breit":"Gerät 39 bis 43","latzug-eng":"Gerät 39 bis 43","rudern":"Kraftgerät: hinsetzen, Griffe zum Bauch ziehen","beinbeuger":"Rückseite der Oberschenkel, oft „Leg Curl“"};
+const GER={"hintere-schulter":"Hintere Schulter und oberer Rücken","brustpresse":"Gerät 25 und 27","bizeps":"Gerät 29 · Curl-Maschine 49 und 50","latzug-breit":"Gerät 39 bis 43","latzug-eng":"Gerät 39 bis 43","rudern":"Kraftgerät: hinsetzen, Griffe zum Bauch ziehen","beinbeuger":"Rückseite der Oberschenkel, oft „Leg Curl“"};
 /* Extra-Tag (Tag 4): kein fester Plan. Nur am 24.12.2026 gilt noch die feste Liste aus DAYS[4]. Danach fragt die App kurz nach der Lage und den schon trainierten Muskelgruppen und baut daraus den Plan für den Tag; er steht dann in der Trainingseinheit unter x. XPOOL in Reihenfolge des Vorrangs: [Übung, Gruppe, Sätze], höchstens zwei Übungen je Gruppe. */
 const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],XG=[["R","Rücken"],["B","Brust"],["S","Schultern"],["A","Arme"],["L","Beine"],["C","Bauch"]],
  XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["latzug-breit","R",3],["brustpresse","B",3],["rudern","R",3],["bauch","C",3],["plank","C",3],["beinbeuger","L",2],["beinpresse","L",2]],
