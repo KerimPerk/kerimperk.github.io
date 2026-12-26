@@ -463,7 +463,7 @@ const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
 function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:mitExtra(dayList(d,s,t),s);
   let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["1","2","3","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
-  if(s&&s.done&&cnt(s))h=vFertig(t)+h;
+  if(s&&s.done)h+='<p class="rub" role="status">✓ Heutiges Training erledigt</p>';
 
   if(!list)return h+xAsk(t)+"</section>";
   if(d===4&&t!==XFIX&&s&&s.x&&!cnt(s))h+='<button class="link" data-a="xredo">Extra-Plan neu erstellen</button>';
@@ -555,16 +555,6 @@ const mitExtra=(l,s)=>!l||!s?l:l.concat([...new Set((s.p||[]).concat(Object.keys
 const vDazu=l=>'<select class="sel dz" id="dazu" aria-label="Übung dazunehmen"><option value="">+ Andere Übung dazunehmen</option>'+Object.keys(EX).filter(k=>!/^(latzug-eng|plank|rdl|facepulls|rudern-kabel)$/.test(k)&&!l.some(x=>x[0]===k)).map(k=>'<option value="'+k+'">'+EX[k].n+"</option>").join("")+"</select>";
 /* Der Tag des Trainings ist der, dessen Übungen am meisten eingetragen sind; bei Gleichstand der geplante. */
 function tagPass(s,t){if(s.x)return;const p=planTag(t),w=d=>DAYS[d].filter(x=>s.log[x[0]]).length+(d===p?.6:d===s.day?.3:0);s.day=[1,2,3].reduce((m,d)=>w(d)>w(m)?d:m,s.day<4?s.day:1);}
-/* Karte nach dem Training: Serie, Wappen der Woche und was heute herauskam. */
-function vFertig(t){const s=sess(t),L=live().filter(d=>d<=t),nr=L.length,R=rekorde(t),c=cnt(s),wd=wdh(t),B=neuBes(t),W=geschafft(L),m=mon(t),n=jeWoche(L)[m]||0,x=W.find(y=>y.m===m),sr=serie(),nx=W.length+(x?0:1);
-  let o='<section class="hi hero fit"><p class="sub">Training Nummer '+nr+'</p><h1 class="st">'+LOB[nr%LOB.length]+"</h1>";
-  o+='<div class="wk1">'+(n>3?goldwappen(golden(L).length):x?wbild(x):wnr(nx,0))+"<div><b>"+(n===2?"Wappen verdient!":n===3?"Jetzt in Grün!":n>3?"Goldene Woche!":"Dein Wappen der Woche")+"</b><span>"+(n>3?"„"+gname(golden(L).length)+"“. ":x?"„"+wname(x.nr)+"“. ":"")+(n===1?"Noch 1 Training, dann gehört es dir.":n===2?"Noch 1 Training, dann wird es grün.":n===3?"Alle drei geschafft. Ein viertes macht die Woche golden.":n+" Trainings, geplant waren drei. Das ist eine andere Dimension.")+"</span>"+punkte(n)+"</div></div>";
-  o+='<div class="bz"><div><b>'+c+"</b><span>"+(c===1?"Satz":"Sätze")+"</span></div>"+(wd?"<div><b>"+zahl(wd)+"</b><span>Wiederholungen</span></div>":"")+(R.length?"<div><b>"+R.length+"</b><span>"+(R.length===1?"Rekord":"Rekorde")+"</span></div>":"")+"</div>";
-  const e=[];if(sr)e.push("🔥 <b>"+sr+(sr===1?" Woche":" Wochen")+" am Stück.</b>");if(n===2&&x&&WB[x.nr])e.push("<b>Gönn dir was:</b> "+WB[x.nr]);
-  for(const b of B)e.push("🏅 <b>"+b.x[1]+":</b> Neues Wappen im Trainingsbuch.");
-  if(comeback(t))e.push("<b>Zurückgekommen:</b> Nach einer Lücke wieder hinzugehen ist das Schwerste. Hast du gemacht.");if(s.a)e.push("<b>Aufgewärmt:</b> 10 Minuten.");
-  for(const x of R)e.push("<b>"+EX[x.k].n+":</b> "+satz(x.alt)+" → "+satz(x.neu));
-  return o+'<ul class="er">'+e.map(x=>"<li>"+x+"</li>").join("")+'</ul><button class="btn fill block" data-a="sport" data-v="buch">Alle Wappen ansehen</button></section>';}
 /* Trainingsbuch (Kerims Wunsch vom 26.12.2026): was er wann trainiert hat. Oben Zahlen und die letzten vier und die nächste Woche als Raster, dann die Entwicklung je Übung mit Kurve, darunter jedes Training zum Aufklappen. Alles aus seinen eigenen Einträgen. */
 function vBuch(){const ids=live(),n=ids.length,t=today();
   if(!n)return'<section><h2 class="h2">Dein Trainingsbuch</h2><p class="sub">Noch leer. Sobald du unter „Training“ den ersten Satz einträgst, steht er hier.</p></section>';
@@ -672,7 +662,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798299439";
+const APPV="1798299495";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
