@@ -145,6 +145,11 @@ details ul{margin:8px 0;padding:0;list-style:none;font-size:14.5px;color:var(--m
 .bz{display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;gap:12px;margin-top:4px}.bz b{display:block;color:var(--lime);font-family:var(--display);font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-.03em}.bz span{font-size:14px;opacity:.85}
 .bk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.bk i{font-style:normal;font-size:12.5px;color:var(--muted)}.bk b{display:grid;place-items:center;height:36px;border:1.5px solid transparent;border-radius:11px;background:var(--line);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}.bk .zu{background:none;color:var(--muted)}.bk .pl{border:1.5px dashed var(--ink);color:var(--ink)}.bk .on{background:var(--lime);border-color:var(--ink);color:var(--ink);font-weight:700}.bk .now{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .bf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1.5px solid var(--line)}.bf span{font-weight:600}.bf small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}.bf b{font-size:14px;font-weight:600;white-space:nowrap;color:var(--muted)}.bf .up{padding:2px 9px;border-radius:999px;background:var(--lime);color:var(--ink)}
+.note.rec{background:var(--lime);color:var(--ink);font-weight:600;animation:rec .5s cubic-bezier(.2,1.6,.4,1)}@keyframes rec{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.er{margin:2px 0;padding:0;list-style:none;display:grid;gap:7px;font-size:15.5px;line-height:1.4}.er b{color:var(--lime);font-weight:600}
+.zl{display:grid;gap:7px}.zl .tape i,.mu .tape i{background:var(--lime)}.zl p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px}.zl b{font-weight:600}.zl span{color:var(--muted);text-align:right}
+.mu{display:grid;grid-template-columns:auto 1fr 24px;gap:9px 12px;align-items:center;font-size:15px}.mu b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bl em{margin-left:6px;padding:1px 7px;border-radius:6px;background:var(--lime);font-style:normal;font-size:12px;font-weight:600}
 .bl li{display:flex;flex-direction:column;padding:6px 0}.bl li b{color:var(--ink);font-weight:600}
 .evb{width:100%;text-align:left;font:inherit;color:inherit;background:none;border-width:1.5px 0 0;border-radius:0;cursor:pointer}
 .evt span{font-weight:500;overflow-wrap:anywhere}.evt small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
@@ -434,7 +439,7 @@ function logSet(k,i,r,total){const e=EX[k],t=today(),w=num(weight(k,total));if(w
   let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};else if(!cnt(s)&&!s.fin&&!s.x)s.day=day();
   const a=s.log[k]||(s.log[k]=[]),neu=i>=a.length;if(neu)a.push({w,r});else a[i]={w:a[i].w,r};
   ui.pick=null;delete ui.w[k];
-  ui.note={k,t:r>e.hi+2?"Zu leicht. Nimm beim nächsten Satz etwas mehr.":r<e.lo?"Etwas schwer. Geh beim nächsten Satz runter.":"Passt genau. Bleib dabei."};
+  ui.note={k,t:r>e.hi+2?"Zu leicht. Nimm beim nächsten Satz etwas mehr.":r<e.lo?"Etwas schwer. Geh beim nächsten Satz runter.":"Passt genau. Bleib dabei."};if(neu)recNote(k);
   if(neu&&a.length<total)ui.rest={end:Date.now()+e.p*1000,b:false};else if(neu)ui.rest={end:Date.now()+Math.max(90,e.p)*1000,b:false};
   touch("sessions",t);render();}
 function dropSet(k,i){const t=today(),s=sess(t);if(!s||!s.log[k])return;s.log[k].splice(i,1);if(!s.log[k].length)delete s.log[k];ui.pick=null;ui.note=null;touch("sessions",t);render();}
@@ -442,7 +447,7 @@ const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
 function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList(d,s,t);
   let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["1","2","3","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
-  if(s&&s.done)h+='<p class="rub" role="status">✓ Heutiges Training erledigt</p>';
+  if(s&&s.done&&cnt(s))h=vFertig(t)+h;
 
   if(!list)return h+xAsk(t)+"</section>";
   if(d===4&&t!==XFIX&&s&&s.x&&!cnt(s))h+='<button class="link" data-a="xredo">Extra-Plan neu erstellen</button>';
@@ -455,7 +460,7 @@ function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList
     for(let i=0;i<Math.max(n,a.length);i++)h+='<button class="set'+(a[i]?" on":"")+(p===i?" sel":"")+'" data-a="pick" data-k="'+k+'" data-v="'+Math.min(i,a.length)+'" aria-label="Satz '+(i+1)+(a[i]?": "+(a[i].r===null?"geschafft":a[i].r+" Wiederholungen")+(a[i].w?" mit "+fmt(a[i].w)+" kg":""):" eintragen")+'">'+(a[i]?"<span>"+(a[i].r===null?"✓":a[i].r)+"</span>"+(a[i].w?"<small>"+fmt(a[i].w)+" kg</small>":""):"–")+"</button>";
     h+="</div></div>";
     if(p>=0){h+='<div class="pick"><span class="sub">Satz '+(p+1)+': Wie viele Wiederholungen?</span><div class="chips">';const f=Math.max(1,e.lo-4);for(let x=f;x<f+18&&x<=e.hi+6;x++)h+='<button class="'+(x>=e.lo&&x<=e.hi?"in":"")+'" data-a="reps" data-k="'+k+'" data-n="'+n+'" data-i="'+p+'" data-v="'+x+'">'+x+"</button>";h+="</div>"+(a[p]?'<button class="link" data-a="drop" data-k="'+k+'" data-i="'+p+'">Satz löschen</button>':"")+"</div>";}
-    if(ui.note&&ui.note.k===k)h+='<p class="note'+(ui.note.bad?" bad":"")+'" role="status">'+esc(ui.note.t)+"</p>";
+    if(ui.note&&ui.note.k===k)h+='<p class="note'+(ui.note.bad?" bad":ui.note.rec?" rec":"")+'" role="status">'+(ui.note.rec?"🏆 ":"")+esc(ui.note.t)+"</p>";
     h+="</div>";}
   if(open.length)h+="</div>";
   h+="</section>";
@@ -469,11 +474,33 @@ function chart(p,unit){const W=340,H=150,L=44,R=14,T=16,B=26;if(!p.length)return
   const pts=p.map((x,i)=>X(i).toFixed(1)+","+Y(x[1]).toFixed(1)).join(" ");if(p.length>1)h+='<polyline points="'+pts+'" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>';
   const n=p.length-1;h+='<circle cx="'+X(n)+'" cy="'+Y(v[n])+'" r="5" fill="var(--acc)" stroke="var(--paper)" stroke-width="2"/><text x="'+(p.length===1?X(0):L)+'" y="'+(H-8)+'" text-anchor="'+(p.length===1?"middle":"start")+'">'+nice(p[0][0])+"</text>";
   if(n)h+='<text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end">'+nice(p[n][0])+"</text>";return h+"</svg>";}
+/* Erfolge (Kerims Wunsch vom 26.12.2026: kurzfristig und langfristig sehen, dass sich etwas tut). Grundlage, im Web gelesen am 26.12.2026: Aufschreiben hilft beim Erreichen von Zielen (Harkin 2016, 138 Studien); Rückkehr nach einem verpassten Training zu belohnen wirkte in einer großen Studie am besten (Milkman 2021); Rekord sofort beim Eintragen und Wochen-Serie wie bei Hevy. Eine Woche zählt ab zwei Trainings, damit ein verpasster Tag nichts zerstört. Es wird nie geschimpft. */
+const besser=(x,y)=>x.w>y.w||x.w===y.w&&(x.r||0)>(y.r||0),spitze=l=>l.reduce((m,x)=>!m||besser(x,m)?x:m,null),
+ vorher=(k,id)=>spitze(live().filter(d=>d<id).flatMap(d=>S.sessions[d].log[k]||[])),
+ rekorde=id=>Object.keys(S.sessions[id].log).map(k=>({k,neu:spitze(S.sessions[id].log[k]),alt:vorher(k,id)})).filter(x=>x.neu&&x.alt&&besser(x.neu,x.alt)),
+ tonnen=id=>Object.values(S.sessions[id].log).reduce((b,l)=>b+l.reduce((c,x)=>c+(x.w||0)*(x.r||0),0),0),
+ satz=x=>(x.w>0?fmt(x.w)+" kg":"")+(x.r?(x.w>0?" × ":"")+x.r+(x.w>0?"":" Wdh."):""),zahl=x=>Math.round(x).toLocaleString("de-DE"),
+ serie=()=>{const L=live(),n=m=>L.filter(id=>id>=m&&id<=add(m,6)).length;let m=mon(today()),c=0;if(n(m)>=2)c++;m=add(m,-7);while(n(m)>=2){c++;m=add(m,-7);}return c;},
+ comeback=id=>{const v=live().filter(d=>d<id),p=v[v.length-1];if(!p)return false;for(let d=add(p,1);d<id;d=add(d,1))if(d>="2026-12-28"&&isTrain(d))return true;return false;};
+const ZT=[[1,"Der Anfang ist gemacht"],[3,"Eine volle Woche"],[5,"Fünf Mal hingegangen"],[10,"Zweistellig"],[18,"Sechs Wochen Programm"],[25,"Ein Viertelhundert"],[50,"Halbes Hundert"],[78,"Ein halbes Jahr nach Plan"],[100,"Hundert Trainings"],[156,"Ein ganzes Jahr nach Plan"],[250,"Kaum zu glauben"]],
+ ZK=[[1e3,"ein Kleinwagen"],[5e3,"ein Elefant"],[1e4,"zwei Elefanten"],[4e4,"ein voll beladener Lkw"],[8e4,"eine Lokomotive"],[18e4,"ein leerer Jumbojet"],[4e5,"ein startbereiter Jumbojet"],[1e6,"tausend Kleinwagen"]],
+ HK=[[70,"ein erwachsener Mensch"],[500,"ein Konzertflügel"],[1200,"ein Kleinwagen"],[2500,"ein großer Geländewagen"],[6000,"ein Elefant"],[12000,"zwei Elefanten"],[18000,"drei Elefanten"]],
+ LOB=["Stark, Kerim.","Das sitzt.","Sauber durchgezogen.","Wieder eins mehr.","Genau so wird man breit.","Gut gemacht, Kerim.","Das nimmt dir keiner mehr."];
+function recNote(k){const s=sess(today()),l=s&&s.log[k];if(!l||!ui.note||ui.note.k!==k||ui.note.bad)return;const x=l[l.length-1],a=vorher(k,today()),v=spitze(l.slice(0,-1));if(!a||!besser(x,a)||v&&!besser(x,v))return;ui.note={k,rec:true,t:"Neuer Rekord: "+satz(x)+". Vorher "+satz(a)+"."};}
+/* Karte nach dem Training: was heute herauskam. Der Satz oben wechselt, der Vergleich steht nur da, wenn er besser ist. */
+function vFertig(t){const s=sess(t),L=live(),nr=L.indexOf(t)+1,kg=tonnen(t),R=rekorde(t),c=cnt(s),v=L.filter(d=>d<t&&S.sessions[d].day===s.day&&s.day<4),p=v.length?v[v.length-1]:null,mehr=p?kg-tonnen(p):0,h=HK.filter(x=>x[0]<=kg).pop(),z=ZT.find(x=>x[0]===nr),nz=ZT.find(x=>x[0]>nr);
+  let o='<section class="hi hero fit"><p class="sub">Training Nummer '+nr+'</p><h1 class="st">'+LOB[nr%LOB.length]+'</h1><div class="bz"><div><b>'+c+"</b><span>"+(c===1?"Satz":"Sätze")+"</span></div>"+(kg?"<div><b>"+zahl(kg)+"</b><span>kg bewegt</span></div>":"")+(R.length?"<div><b>"+R.length+"</b><span>"+(R.length===1?"Rekord":"Rekorde")+"</span></div>":"")+"</div>";
+  const e=[];if(z)e.push("<b>Ziel erreicht:</b> "+z[1]+".");if(comeback(t))e.push("<b>Zurückgekommen:</b> Nach einer Lücke wieder hinzugehen ist das Schwerste. Hast du gemacht.");
+  for(const x of R)e.push("<b>"+EX[x.k].n+":</b> "+satz(x.alt)+" → "+satz(x.neu));
+  if(mehr>=1)e.push(zahl(mehr)+" kg mehr als beim letzten Training "+s.day+".");if(h)e.push("Zusammen mehr, als "+h[1]+" wiegt.");if(nz)e.push("Noch "+(nz[0]-nr)+" bis Training Nummer "+nz[0]+".");
+  return o+'<ul class="er">'+e.map(x=>"<li>"+x+"</li>").join("")+'</ul><button class="btn fill block" data-a="sport" data-v="buch">Trainingsbuch ansehen</button></section>';}
 /* Trainingsbuch (Kerims Wunsch vom 26.12.2026): was er wann trainiert hat. Oben Zahlen und die letzten vier und die nächste Woche als Raster, dann die Entwicklung je Übung mit Kurve, darunter jedes Training zum Aufklappen. Alles aus seinen eigenen Einträgen. */
 function vBuch(){const ids=live(),n=ids.length,t=today();
   if(!n)return'<section><h2 class="h2">Dein Trainingsbuch</h2><p class="sub">Noch leer. Sobald du unter „Training“ den ersten Satz einträgst, steht er hier.</p></section>';
-  const all=ids.map(id=>S.sessions[id]),sets=all.reduce((a,s)=>a+cnt(s),0),kg=all.reduce((a,s)=>a+Object.values(s.log).reduce((b,l)=>b+l.reduce((c,x)=>c+(x.w||0)*(x.r||0),0),0),0),z=x=>Math.round(x).toLocaleString("de-DE");
-  let h='<section class="hi hero fit"><h1 class="st">Trainingsbuch</h1><div class="bz"><div><b>'+n+"</b><span>"+(n===1?"Training":"Trainings")+"</span></div><div><b>"+sets+"</b><span>"+(sets===1?"Satz":"Sätze")+"</span></div>"+(kg?"<div><b>"+z(kg)+"</b><span>kg bewegt</span></div>":"")+"</div></section>";
+  const all=ids.map(id=>S.sessions[id]),kg=all.reduce((a,s)=>a+Object.values(s.log).reduce((b,l)=>b+l.reduce((c,x)=>c+(x.w||0)*(x.r||0),0),0),0),z=0;
+  const sr=serie(),rz=ids.reduce((c,id)=>c+rekorde(id).length,0),bar=(L,x,f,u)=>{const i=L.findIndex(y=>y[0]>x),y=i<0?null:L[i],l=i>0?L[i-1]:null;return(y?'<div class="zl"><p><b>'+f(x)+" von "+f(y[0])+" "+u+"</b><span>"+y[1]+'</span></p><div class="tape" role="img" aria-label="'+f(x)+" von "+f(y[0])+" "+u+'"><i style="--fill:'+(x/y[0]*100).toFixed(1)+'%"></i></div></div>':"")+(l&&i!==0?'<p class="sub">Geschafft: '+f(l[0])+" "+(l[0]===1?"Training":u)+", "+l[1]+"</p>":"");};
+  let h='<section class="hi hero fit"><h1 class="st">Trainingsbuch</h1><div class="bz"><div><b>'+n+"</b><span>"+(n===1?"Training":"Trainings")+"</span></div><div><b>"+sr+"</b><span>"+(sr===1?"Woche":"Wochen")+' am Stück</span></div><div><b>'+rz+"</b><span>"+(rz===1?"Rekord":"Rekorde")+"</span></div></div></section>";
+  h+='<section><h2 class="h2">Nächste Ziele</h2>'+bar(ZT,n,zahl,"Trainings")+(kg?bar(ZK,kg,zahl,"kg"):"")+'<p class="sub">Eine Woche zählt ab 2 Trainings für „am Stück“. Einmal auslassen macht also nichts kaputt.</p></section>';
   const a=add(mon(t),-21);h+='<section><h2 class="h2">Deine Wochen</h2><div class="bk" role="img" aria-label="'+ids.filter(id=>id>=a).length+' Trainings seit '+nice(a)+'">'+["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>"<i>"+x+"</i>").join("");
   for(let i=0;i<35;i++){const d=add(a,i);h+='<b class="'+(ids.includes(d)?"on":d>t&&isTrain(d)?"pl":"")+(d===t?" now":"")+(d>t?" zu":"")+'">'+dt(d).getDate()+"</b>";}
   h+='</div><p class="sub">Limette: trainiert. Gestrichelt: geplant.</p></section>';
@@ -483,8 +510,10 @@ function vBuch(){const ids=live(),n=ids.length,t=today();
     return'<div class="bf"><span>'+EX[k].n+"<small>"+(d.length<2?"Startwert "+(wt(f)||"eingetragen"):(wt(f)||"–")+" → "+(wt(l)||"–"))+"</small></span>"+(g?'<b class="'+(g==="gleich"?"":"up")+'">'+g+"</b>":"")+"</div>";}).join("")+"</div>";
   const kk=ks.filter(x=>x.d.some(id=>top(id,x.k).w>0)),ck=kk.some(x=>x.k===ui.chart)?ui.chart:kk.length?kk[0].k:null;
   if(ck){const p=kk.find(x=>x.k===ck).d.map(id=>[id,top(id,ck).w]).filter(x=>x[1]>0).slice(-20);h+='<label class="sub" for="chart">Kurve: schwerster Satz pro Training</label><select class="sel" id="chart">'+kk.map(x=>'<option value="'+x.k+'"'+(x.k===ck?" selected":"")+">"+EX[x.k].n+"</option>").join("")+"</select>"+(p.length>1?chart(p,"kg"):'<p class="sub">Bisher '+fmt(p[0][1])+" kg. Ab dem zweiten Training siehst du hier deine Kurve.</p>");}
+  const mw=mon(t),mz={};for(const id of ids.filter(d=>d>=mw&&d<=add(mw,6)))for(const k of Object.keys(S.sessions[id].log))mz[XGRP[k]]=(mz[XGRP[k]]||0)+S.sessions[id].log[k].length;
+  const mm=Math.max(1,...Object.values(mz));if(Object.keys(mz).length)h+='</section><section><h2 class="h2">Diese Woche trainiert</h2><div class="mu">'+XG.map(g=>"<span>"+g[1]+'</span><div class="tape" role="img" aria-label="'+g[1]+": "+(mz[g[0]]||0)+' Sätze"><i style="--fill:'+((mz[g[0]]||0)/mm*100).toFixed(0)+'%"></i></div><b>'+(mz[g[0]]||0)+"</b>").join("")+'</div><p class="sub">Sätze je Muskelgruppe. Rücken und Schultern machen dich breit.</p>';
   h+='</section><section><h2 class="h2">Alle Trainings</h2><div>';
-  ids.slice().reverse().slice(0,60).forEach((id,i)=>{const s=S.sessions[id];h+="<details"+(ui.del===id||!ui.del&&i===0?" open":"")+"><summary><span>"+(id===t?"Heute":nice(id))+" · "+(s.day<4?"Training "+s.day:"Extra")+"</span><span>"+cnt(s)+(cnt(s)===1?" Satz":" Sätze")+'</span></summary><ul class="bl">'+Object.keys(s.log).filter(k=>EX[k]&&s.log[k].length).map(k=>"<li><b>"+EX[k].n+"</b><span>"+esc(setsTxt(s.log[k]))+"</span></li>").join("")+"</ul>"+(ui.del===id?'<p class="sub">Dieses Training wirklich löschen?</p><div class="two"><button class="btn fill" data-a="delyes" data-v="'+id+'">Ja, löschen</button><button class="btn" data-a="delno">Abbrechen</button></div>':'<button class="link" data-a="del" data-v="'+id+'">Dieses Training löschen</button>')+"</details>";});
+  ids.slice().reverse().slice(0,60).forEach((id,i)=>{const s=S.sessions[id],rk=rekorde(id).map(x=>x.k);h+="<details"+(ui.del===id||!ui.del&&i===0?" open":"")+"><summary><span>"+(id===t?"Heute":nice(id))+" · "+(s.day<4?"Training "+s.day:"Extra")+"</span><span>"+cnt(s)+(cnt(s)===1?" Satz":" Sätze")+'</span></summary><ul class="bl">'+Object.keys(s.log).filter(k=>EX[k]&&s.log[k].length).map(k=>"<li><b>"+EX[k].n+(rk.includes(k)?' <em>Rekord</em>':"")+"</b><span>"+esc(setsTxt(s.log[k]))+"</span></li>").join("")+"</ul>"+(ui.del===id?'<p class="sub">Dieses Training wirklich löschen?</p><div class="two"><button class="btn fill" data-a="delyes" data-v="'+id+'">Ja, löschen</button><button class="btn" data-a="delno">Abbrechen</button></div>':'<button class="link" data-a="del" data-v="'+id+'">Dieses Training löschen</button>')+"</details>";});
   return h+"</div></section>";}
 function vEssen(){const d=S.days[today()]||{},pr=d.protein||0,ks=Object.keys(S.days).filter(id=>fin(S.days[id].kg)).sort(),kg=ks.length?S.days[ks[ks.length-1]].kg:null,z=kg?Math.round(kg*1.6):null;
   let h='<section><h2 class="h2">Eiweiß heute</h2><div class="big">'+fmt(pr)+(z?" von "+z:"")+" g</div>";
@@ -570,7 +599,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798295919";
+const APPV="1798296264";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
