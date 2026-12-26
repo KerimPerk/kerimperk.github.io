@@ -316,7 +316,7 @@ a.kach{color:var(--ink);text-decoration:none}.sugg a.ext{background:var(--card);
 "use strict";
 const EX = {
   "latzug-breit":{n:"Latzug",lo:8,hi:12,st:1,p:120,start:55},"seitheben":{n:"Seitheben",lo:12,hi:20,st:1,p:60,start:5},
-  "brustpresse":{n:"Brustpresse",lo:8,hi:12,st:1,p:120},"rudern":{n:"Rudern",lo:8,hi:12,st:1,p:120},
+  "brustpresse":{n:"Brustpresse",lo:8,hi:12,st:1,p:120},"rudern":{n:"Rudermaschine",lo:8,hi:12,st:1,p:120},
   "beinpresse":{n:"Beinpresse",lo:8,hi:12,st:1,p:120},"schulterdruecken":{n:"Schulterdrücken",lo:8,hi:12,st:1,p:120},
   "latzug-eng":{n:"Latzug, enger Griff",lo:10,hi:12,st:1,p:120},"beinbeuger":{n:"Beinbeuger",lo:10,hi:15,st:1,p:90},
   "schraegbank":{n:"Schräge Brustpresse",lo:8,hi:12,st:1,p:120},"hintere-schulter":{n:"Hintere Schulter",lo:12,hi:15,st:1,p:60},
@@ -325,9 +325,9 @@ const EX = {
   "rdl":{n:"Rumänisches Kreuzheben",lo:8,hi:12,st:1,p:120},"plank":{n:"Plank",lo:30,hi:45,st:1,p:60}
 };
 const DAYS = {
-  1:[["latzug-breit",4],["seitheben",4],["brustpresse",3],["rudern",3],["beinpresse",2]],
-  2:[["rudern",4],["seitheben",4],["schulterdruecken",3],["latzug-eng",3],["beinbeuger",2]],
-  3:[["latzug-breit",4],["seitheben",4],["schraegbank",3],["hintere-schulter",3],["beinpresse",2]],
+  1:[["latzug-breit",4],["seitheben",4],["brustpresse",3],["rudern",3],["bizeps",3]],
+  2:[["latzug-breit",4],["seitheben",4],["schulterdruecken",3],["hintere-schulter",3]],
+  3:[["latzug-breit",3],["seitheben",4],["schraegbank",3],["beinpresse",3],["beinbeuger",2],["bauch",3]],
   4:[["seitheben",4],["hintere-schulter",3],["bizeps",3],["bauch",3]]
 };
 const DN = {1:"Tag 1",2:"Tag 2",3:"Tag 3",4:"Extra"};
@@ -465,7 +465,7 @@ function chart(p,unit){const W=340,H=150,L=44,R=14,T=16,B=26;if(!p.length)return
   if(n)h+='<text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end">'+nice(p[n][0])+"</text>";return h+"</svg>";}
 function vFort(){const ids=live(),n=ids.length,goal=Math.min(12,n);
   let h='<section><h2 class="h2">Erstes Ziel: 12 Trainings</h2><div class="big">'+n+" von 12</div><div class=\"tape\" role=\"img\" aria-label=\""+n+' von 12 Trainings"><i style="--fill:'+(goal/12*100).toFixed(1)+'%"></i></div><p class="sub">'+(n>=12?"Geschafft. Du ziehst es wirklich durch.":"Nur hingehen zählt. Etwa vier Wochen, dreimal pro Woche.")+"</p></section>";
-  h+='<section><h2 class="h2">Deine Kurve</h2><label class="sub" for="chart">Übung</label><select class="sel" id="chart">'+["latzug-breit","seitheben","rudern","brustpresse","schulterdruecken","latzug-eng","schraegbank","hintere-schulter","beinpresse","beinbeuger","bizeps","bauch"].map(k=>'<option value="'+k+'"'+(k===ui.chart?" selected":"")+">"+EX[k].n+"</option>").join("")+"</select>";
+  h+='<section><h2 class="h2">Deine Kurve</h2><label class="sub" for="chart">Übung</label><select class="sel" id="chart">'+["latzug-breit","seitheben","rudern","brustpresse","schulterdruecken","latzug-eng","schraegbank","hintere-schulter","beinpresse","beinbeuger","bizeps","bauch"].filter(k=>k!=="latzug-eng"||Object.values(S.sessions).some(s=>s.log&&s.log[k])).map(k=>'<option value="'+k+'"'+(k===ui.chart?" selected":"")+">"+EX[k].n+"</option>").join("")+"</select>";
   const p=ids.filter(id=>S.sessions[id].log[ui.chart]).map(id=>[id,Math.max(...S.sessions[id].log[ui.chart].map(x=>x.w))]).filter(x=>x[1]>0).slice(-20);
   h+=p.length?chart(p,"kg")+'<p class="sub">Schwerster Satz pro Training in kg'+(p.length>1?", "+(p[p.length-1][1]>=p[0][1]?"+":"−")+fmt(Math.abs(p[p.length-1][1]-p[0][1]))+" kg seit Start":"")+".</p>":'<p class="note">Noch nichts eingetragen. Nach dem ersten Training startet hier deine Kurve.</p>';
   h+="</section>";
@@ -554,7 +554,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798214105";
+const APPV="1798288196";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -852,10 +852,10 @@ function ausl(){const d=new Date(),wd=d.getDay(),h=d.getHours(),own=AUSL[wd],a=o
   return o;}
 
 /* Gerätenummern im Studio, so wie Kerim sie genannt hat (24.12.2026). Stehen unter dem Übungsnamen, damit er das Gerät findet. */
-const GER={"bizeps":"Gerät 29 · Curl-Maschine 49 und 50","latzug-breit":"Gerät 39 bis 43","latzug-eng":"Gerät 39 bis 43"};
+const GER={"bizeps":"Gerät 29 · Curl-Maschine 49 und 50","latzug-breit":"Gerät 39 bis 43","latzug-eng":"Gerät 39 bis 43","rudern":"Kraftgerät: hinsetzen, Griffe zum Bauch ziehen","beinbeuger":"Rückseite der Oberschenkel, oft „Leg Curl“"};
 /* Extra-Tag (Tag 4): kein fester Plan. Nur am 24.12.2026 gilt noch die feste Liste aus DAYS[4]. Danach fragt die App kurz nach der Lage und den schon trainierten Muskelgruppen und baut daraus den Plan für den Tag; er steht dann in der Trainingseinheit unter x. XPOOL in Reihenfolge des Vorrangs: [Übung, Gruppe, Sätze], höchstens zwei Übungen je Gruppe. */
 const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],XG=[["R","Rücken"],["B","Brust"],["S","Schultern"],["A","Arme"],["L","Beine"],["C","Bauch"]],
- XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["bauch","C",3],["latzug-eng","R",3],["plank","C",3],["schraegbank","B",3],["rudern-kabel","R",3],["beinbeuger","L",2],["beinpresse","L",2]],
+ XPOOL=[["seitheben","S",4],["hintere-schulter","S",3],["bizeps","A",3],["latzug-breit","R",3],["schraegbank","B",3],["rudern","R",3],["bauch","C",3],["plank","C",3],["beinbeuger","L",2],["beinpresse","L",2]],
  XGRP={"latzug-breit":"R","latzug-eng":"R","rudern":"R","rudern-kabel":"R","facepulls":"S","hintere-schulter":"S","seitheben":"S","schulterdruecken":"S","brustpresse":"B","schraegbank":"B","bizeps":"A","beinpresse":"L","beinbeuger":"L","rdl":"L","bauch":"C","plank":"C"};
 const dayList=(d,s,t)=>d!==4?DAYS[d]:t===XFIX?DAYS[4]:s&&s.x?s.x:null;
 function xPlan(l,done){const n=l==="fit"?4:l==="platt"?2:3,per={},o=[];for(const[k,g,z]of XPOOL){if(done.includes(g)||(per[g]||0)>=2||o.length>=n)continue;per[g]=(per[g]||0)+1;o.push([k,l==="platt"?2:l==="ok"?Math.min(3,z):z]);}return o;}
