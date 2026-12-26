@@ -150,6 +150,8 @@ details ul{margin:8px 0;padding:0;list-style:none;font-size:14.5px;color:var(--m
 .zl{display:grid;gap:7px}.zl .tape i,.mu .tape i{background:var(--lime)}.zl p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px}.zl b{font-weight:600}.zl span{color:var(--muted);text-align:right}
 .mu{display:grid;grid-template-columns:auto 1fr 24px;gap:9px 12px;align-items:center;font-size:15px}.mu b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .bl em{margin-left:6px;padding:1px 7px;border-radius:6px;background:var(--lime);font-style:normal;font-size:12px;font-weight:600}
+.wm{border-top:0;border-bottom:1.5px solid var(--line)}.ws{display:flex;gap:4px}.ws span{white-space:nowrap;padding:8px 2px;border-radius:9px;background:var(--soft);text-align:center;font-size:12px;color:var(--muted)}.ws b{display:block;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.dz{margin-top:6px;border-style:dashed;font-weight:500}
 .bl li{display:flex;flex-direction:column;padding:6px 0}.bl li b{color:var(--ink);font-weight:600}
 .evb{width:100%;text-align:left;font:inherit;color:inherit;background:none;border-width:1.5px 0 0;border-radius:0;cursor:pointer}
 .evt span{font-weight:500;overflow-wrap:anywhere}.evt small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
@@ -378,7 +380,7 @@ const clean = {
       if(Array.isArray(v))a=v.filter(x=>x&&typeof x==="object").slice(0,10).map(x=>({w:fin(x.w)?x.w:0,r:fin(x.r)?x.r:null}));
       else if(fin(v))a=Array.from({length:Math.min(10,Math.max(0,Math.round(v)))},()=>({w:o.w&&fin(o.w[k])?o.w[k]:0,r:null}));
       if(a.length)log[k]=a; }
-    const q={day,log,u};if(o.done)q.done=true;if(Array.isArray(o.x)){const x=o.x.filter(p=>Array.isArray(p)&&EX[p[0]]&&fin(p[1])&&p[1]>=1&&p[1]<=6).slice(0,6).map(p=>[p[0],Math.round(p[1])]);if(x.length)q.x=x;}if(o.fin&&typeof o.fin==="object")for(const k of Object.keys(o.fin))if(EX[k]&&o.fin[k]===true)(q.fin||(q.fin={}))[k]=true;return q;
+    const q={day,log,u};if(o.a)q.a=1;if(Array.isArray(o.p))q.p=o.p.filter(k=>EX[k]).slice(0,8);if(o.done)q.done=true;if(Array.isArray(o.x)){const x=o.x.filter(p=>Array.isArray(p)&&EX[p[0]]&&fin(p[1])&&p[1]>=1&&p[1]<=6).slice(0,6).map(p=>[p[0],Math.round(p[1])]);if(x.length)q.x=x;}if(o.fin&&typeof o.fin==="object")for(const k of Object.keys(o.fin))if(EX[k]&&o.fin[k]===true)(q.fin||(q.fin={}))[k]=true;return q;
   },
   days(o){
     if(!o||typeof o!=="object")return null;
@@ -439,19 +441,20 @@ function logSet(k,i,r,total){const e=EX[k],t=today(),w=num(weight(k,total));if(w
   let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};else if(!cnt(s)&&!s.fin&&!s.x)s.day=day();
   const a=s.log[k]||(s.log[k]=[]),neu=i>=a.length;if(neu)a.push({w,r});else a[i]={w:a[i].w,r};
   ui.pick=null;delete ui.w[k];
-  ui.note={k,t:r>e.hi+2?"Zu leicht. Nimm beim nächsten Satz etwas mehr.":r<e.lo?"Etwas schwer. Geh beim nächsten Satz runter.":"Passt genau. Bleib dabei."};if(neu)recNote(k);
+  ui.note={k,t:r>e.hi+2?"Zu leicht. Nimm beim nächsten Satz etwas mehr.":r<e.lo?"Etwas schwer. Geh beim nächsten Satz runter.":"Passt genau. Bleib dabei."};if(neu)recNote(k);tagPass(s,t);
   if(neu&&a.length<total)ui.rest={end:Date.now()+e.p*1000,b:false};else if(neu)ui.rest={end:Date.now()+Math.max(90,e.p)*1000,b:false};
   touch("sessions",t);render();}
 function dropSet(k,i){const t=today(),s=sess(t);if(!s||!s.log[k])return;s.log[k].splice(i,1);if(!s.log[k].length)delete s.log[k];ui.pick=null;ui.note=null;touch("sessions",t);render();}
 const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
-function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList(d,s,t);
+function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:mitExtra(dayList(d,s,t),s);
   let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["1","2","3","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
   if(s&&s.done&&cnt(s))h=vFertig(t)+h;
 
   if(!list)return h+xAsk(t)+"</section>";
   if(d===4&&t!==XFIX&&s&&s.x&&!cnt(s))h+='<button class="link" data-a="xredo">Extra-Plan neu erstellen</button>';
   const isF=k=>!!(s&&s.fin&&s.fin[k]),open=list.filter(x=>!isF(x[0])),fins=list.filter(x=>isF(x[0]));
+  h+=vWarm(s);
   if(open.length)h+='<div class="exs">';
   for(const[k,n]of open){const e=EX[k],a=s&&s.log[k]||[],l=last(k),r=rec(k,n),p=ui.pick&&ui.pick.k===k?ui.pick.i:-1;
     h+='<div class="ex" data-x="'+k+'"><div class="hd"><button class="tick'+(a.length>=n?" go":"")+'" data-a="fin" data-k="'+k+'" aria-label="'+e.n+' abhaken"><i>✓</i></button><span class="name">'+e.n+'</span><span class="goal">'+n+" × "+e.lo+"–"+e.hi+"</span></div>"+(GER[k]?'<p class="ger">'+GER[k]+"</p>":"");
@@ -463,7 +466,7 @@ function vTraining(){const t=today(),d=day(),s=sess(t),list=ui.mini?MINI:dayList
     if(ui.note&&ui.note.k===k)h+='<p class="note'+(ui.note.bad?" bad":ui.note.rec?" rec":"")+'" role="status">'+(ui.note.rec?"🏆 ":"")+esc(ui.note.t)+"</p>";
     h+="</div>";}
   if(open.length)h+="</div>";
-  h+="</section>";
+  h+=vDazu(list)+"</section>";
   if(fins.length)h+='<section><h2 class="h2">Erledigt</h2><div class="exs">'+fins.map(([k])=>'<div class="ex fin" data-x="'+k+'"><div class="hd"><button class="tick ok" data-a="fin" data-k="'+k+'" aria-label="'+EX[k].n+' zurückholen"><i>✓</i></button><span class="name">'+EX[k].n+'</span></div><p class="last">'+(s.log[k]?esc(setsTxt(s.log[k])):"Kein Satz eingetragen")+"</p></div>").join("")+"</div></section>";
   h+=(s&&s.done?'<button class="link" data-a="undone">Doch noch nicht fertig</button>':'<button class="btn fill block" data-a="done">Training erledigt</button>')+(ui.note&&ui.note.k==="done"?'<p class="note bad" role="status">'+esc(ui.note.t)+'</p>':'');
   return h+'<p class="sub">Alles wird sofort gespeichert. Tippe nach jedem Satz auf das nächste Feld. Hör auf, wenn nur noch 1–2 saubere gehen würden.</p>';}
@@ -487,10 +490,18 @@ const ZT=[[1,"Der Anfang ist gemacht"],[3,"Eine volle Woche"],[5,"Fünf Mal hing
  HK=[[70,"ein erwachsener Mensch"],[500,"ein Konzertflügel"],[1200,"ein Kleinwagen"],[2500,"ein großer Geländewagen"],[6000,"ein Elefant"],[12000,"zwei Elefanten"],[18000,"drei Elefanten"]],
  LOB=["Stark, Kerim.","Das sitzt.","Sauber durchgezogen.","Wieder eins mehr.","Genau so wird man breit.","Gut gemacht, Kerim.","Das nimmt dir keiner mehr."];
 function recNote(k){const s=sess(today()),l=s&&s.log[k];if(!l||!ui.note||ui.note.k!==k||ui.note.bad)return;const x=l[l.length-1],a=vorher(k,today()),v=spitze(l.slice(0,-1));if(!a||!besser(x,a)||v&&!besser(x,v))return;ui.note={k,rec:true,t:"Neuer Rekord: "+satz(x)+". Vorher "+satz(a)+"."};}
+/* Aufwärmen, wie Kerim es macht (26.12.2026): Minuten und Geschwindigkeit. */
+const WARM=[[2,6],[6,10],[1,6],[1,4]];
+function vWarm(s){const on=!!(s&&s.a);return'<div class="ex wm'+(on?" fin":"")+'"><div class="hd"><button class="tick'+(on?" ok":"")+'" data-a="warm" aria-label="Aufwärmen '+(on?"zurückholen":"abhaken")+'"><i>✓</i></button><span class="name">Aufwärmen</span><span class="goal">'+WARM.reduce((a,x)=>a+x[0],0)+" Min.</span></div>"+(on?"":'<div class="ws">'+WARM.map(x=>'<span style="flex:'+Math.max(x[0],2.2)+'"><b>'+x[0]+" Min.</b>Tempo "+x[1]+"</span>").join("")+"</div>")+"</div>";}
+/* Was heute eingetragen oder dazugenommen wurde, steht immer in der Liste, egal welcher Tag gewählt ist. */
+const mitExtra=(l,s)=>!l||!s?l:l.concat([...new Set((s.p||[]).concat(Object.keys(s.log)))].filter(k=>EX[k]&&!l.some(x=>x[0]===k)).map(k=>[k,Math.max(3,(s.log[k]||[]).length)]));
+const vDazu=l=>'<select class="sel dz" id="dazu" aria-label="Übung dazunehmen"><option value="">+ Andere Übung dazunehmen</option>'+Object.keys(EX).filter(k=>!/^(latzug-eng|plank|rdl|facepulls|rudern-kabel)$/.test(k)&&!l.some(x=>x[0]===k)).map(k=>'<option value="'+k+'">'+EX[k].n+"</option>").join("")+"</select>";
+/* Der Tag des Trainings ist der, dessen Übungen am meisten eingetragen sind; bei Gleichstand der geplante. */
+function tagPass(s,t){if(s.x)return;const p=planTag(t),w=d=>DAYS[d].filter(x=>s.log[x[0]]).length+(d===p?.6:d===s.day?.3:0);s.day=[1,2,3].reduce((m,d)=>w(d)>w(m)?d:m,s.day<4?s.day:1);}
 /* Karte nach dem Training: was heute herauskam. Der Satz oben wechselt, der Vergleich steht nur da, wenn er besser ist. */
 function vFertig(t){const s=sess(t),L=live(),nr=L.indexOf(t)+1,kg=tonnen(t),R=rekorde(t),c=cnt(s),v=L.filter(d=>d<t&&S.sessions[d].day===s.day&&s.day<4),p=v.length?v[v.length-1]:null,mehr=p?kg-tonnen(p):0,h=HK.filter(x=>x[0]<=kg).pop(),z=ZT.find(x=>x[0]===nr),nz=ZT.find(x=>x[0]>nr);
   let o='<section class="hi hero fit"><p class="sub">Training Nummer '+nr+'</p><h1 class="st">'+LOB[nr%LOB.length]+'</h1><div class="bz"><div><b>'+c+"</b><span>"+(c===1?"Satz":"Sätze")+"</span></div>"+(kg?"<div><b>"+zahl(kg)+"</b><span>kg bewegt</span></div>":"")+(R.length?"<div><b>"+R.length+"</b><span>"+(R.length===1?"Rekord":"Rekorde")+"</span></div>":"")+"</div>";
-  const e=[];if(z)e.push("<b>Ziel erreicht:</b> "+z[1]+".");if(comeback(t))e.push("<b>Zurückgekommen:</b> Nach einer Lücke wieder hinzugehen ist das Schwerste. Hast du gemacht.");
+  const e=[];if(s.a)e.push("<b>Aufgewärmt:</b> 10 Minuten.");if(z)e.push("<b>Ziel erreicht:</b> "+z[1]+".");if(comeback(t))e.push("<b>Zurückgekommen:</b> Nach einer Lücke wieder hinzugehen ist das Schwerste. Hast du gemacht.");
   for(const x of R)e.push("<b>"+EX[x.k].n+":</b> "+satz(x.alt)+" → "+satz(x.neu));
   if(mehr>=1)e.push(zahl(mehr)+" kg mehr als beim letzten Training "+s.day+".");if(h)e.push("Zusammen mehr, als "+h[1]+" wiegt.");if(nz)e.push("Noch "+(nz[0]-nr)+" bis Training Nummer "+nz[0]+".");
   return o+'<ul class="er">'+e.map(x=>"<li>"+x+"</li>").join("")+'</ul><button class="btn fill block" data-a="sport" data-v="buch">Trainingsbuch ansehen</button></section>';}
@@ -513,7 +524,7 @@ function vBuch(){const ids=live(),n=ids.length,t=today();
   const mw=mon(t),mz={};for(const id of ids.filter(d=>d>=mw&&d<=add(mw,6)))for(const k of Object.keys(S.sessions[id].log))mz[XGRP[k]]=(mz[XGRP[k]]||0)+S.sessions[id].log[k].length;
   const mm=Math.max(1,...Object.values(mz));if(Object.keys(mz).length)h+='</section><section><h2 class="h2">Diese Woche trainiert</h2><div class="mu">'+XG.map(g=>"<span>"+g[1]+'</span><div class="tape" role="img" aria-label="'+g[1]+": "+(mz[g[0]]||0)+' Sätze"><i style="--fill:'+((mz[g[0]]||0)/mm*100).toFixed(0)+'%"></i></div><b>'+(mz[g[0]]||0)+"</b>").join("")+'</div><p class="sub">Sätze je Muskelgruppe. Rücken und Schultern machen dich breit.</p>';
   h+='</section><section><h2 class="h2">Alle Trainings</h2><div>';
-  ids.slice().reverse().slice(0,60).forEach((id,i)=>{const s=S.sessions[id],rk=rekorde(id).map(x=>x.k);h+="<details"+(ui.del===id||!ui.del&&i===0?" open":"")+"><summary><span>"+(id===t?"Heute":nice(id))+" · "+(s.day<4?"Training "+s.day:"Extra")+"</span><span>"+cnt(s)+(cnt(s)===1?" Satz":" Sätze")+'</span></summary><ul class="bl">'+Object.keys(s.log).filter(k=>EX[k]&&s.log[k].length).map(k=>"<li><b>"+EX[k].n+(rk.includes(k)?' <em>Rekord</em>':"")+"</b><span>"+esc(setsTxt(s.log[k]))+"</span></li>").join("")+"</ul>"+(ui.del===id?'<p class="sub">Dieses Training wirklich löschen?</p><div class="two"><button class="btn fill" data-a="delyes" data-v="'+id+'">Ja, löschen</button><button class="btn" data-a="delno">Abbrechen</button></div>':'<button class="link" data-a="del" data-v="'+id+'">Dieses Training löschen</button>')+"</details>";});
+  ids.slice().reverse().slice(0,60).forEach((id,i)=>{const s=S.sessions[id],rk=rekorde(id).map(x=>x.k);h+="<details"+(ui.del===id||!ui.del&&i===0?" open":"")+"><summary><span>"+(id===t?"Heute":nice(id))+" · "+(s.day<4?"Training "+s.day:"Extra")+"</span><span>"+cnt(s)+(cnt(s)===1?" Satz":" Sätze")+'</span></summary><ul class="bl">'+(s.a?"<li><b>Aufwärmen</b><span>10 Minuten</span></li>":"")+Object.keys(s.log).filter(k=>EX[k]&&s.log[k].length).map(k=>"<li><b>"+EX[k].n+(rk.includes(k)?' <em>Rekord</em>':"")+"</b><span>"+esc(setsTxt(s.log[k]))+"</span></li>").join("")+"</ul>"+(ui.del===id?'<p class="sub">Dieses Training wirklich löschen?</p><div class="two"><button class="btn fill" data-a="delyes" data-v="'+id+'">Ja, löschen</button><button class="btn" data-a="delno">Abbrechen</button></div>':'<button class="link" data-a="del" data-v="'+id+'">Dieses Training löschen</button>')+"</details>";});
   return h+"</div></section>";}
 function vEssen(){const d=S.days[today()]||{},pr=d.protein||0,ks=Object.keys(S.days).filter(id=>fin(S.days[id].kg)).sort(),kg=ks.length?S.days[ks[ks.length-1]].kg:null,z=kg?Math.round(kg*1.6):null;
   let h='<section><h2 class="h2">Eiweiß heute</h2><div class="big">'+fmt(pr)+(z?" von "+z:"")+" g</div>";
@@ -599,7 +610,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798296264";
+const APPV="1798296434";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -1485,6 +1496,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="jrmyes"){const p=v.split("|"),o=S.tagebuch[p[0]],tt=Number(p[1]);if(o){if(tt)o.e=(o.e||[]).filter(x=>x.t!==tt);else o.text="";touch("tagebuch",p[0]);}ui.del=null;render();}
   else if(a==="sport"){ui.sport=SPORT.includes(v)?v:"training";ui.pick=null;ui.del=null;render();}
   else if(a==="impuls"){const t=today(),e=S.tagebuch[t]||(S.tagebuch[t]={text:"",u:0});e.text=(e.text.trim()?e.text.replace(/\s+$/,"")+"\n\n":"")+PROMPTS[Number(v)]+"\n";touch("tagebuch",t);render();const d=$("#diary");if(d){d.focus();d.setSelectionRange(d.value.length,d.value.length);}}
+  else if(a==="warm"){const t=today(),s=sess(t)||(S.sessions[t]={day:day(),log:{},u:0});if(s.a)delete s.a;else s.a=1;touch("sessions",t);const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="nnew"){ui.nfrom=null;ui.nid="new";ui.del=null;render();$("#main").scrollTop=0;const x=$("#ned");if(x){x.focus();caretEnd(x.lastElementChild);}}
   else if(a==="nopen"){ui.nfrom=ui.tab==="start"?"start":null;if(ui.nfrom){ui.tab="notizen";ui.sub=null;}ui.nid=v;ui.del=null;render();$("#main").scrollTop=0;}
   else if(a==="nback"){const id=ui.nid,n=S.notizen[id];if(n&&!n.deleted&&(!bare(n.text)||BFR.includes(n.text.trim()))){S.notizen[id]={deleted:true,u:0};touch("notizen",id);}ui.nid=null;ui.del=null;if(ui.nfrom==="start")ui.tab="start";ui.nfrom=null;render();$("#main").scrollTop=0;}
@@ -1515,7 +1527,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="ladd"){let u=$("#l-u").value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;u=u.replace(/^http:/i,"https:");const c=clean.links({name:$("#l-n").value.trim()||hostOf(u),url:u,t:Date.now(),u:0});if(!c){ui.lnote="Füg einen ganzen Link ein, zum Beispiel https://claude.ai/…";render();return;}const id=newId();S.links[id]=c;ui.lnote="";touch("links",id);render();}
   else if(a==="upnow")upLoad(UP.neu||Math.floor(Date.now()/1000));
   else if(a==="lrm"){if(S.links[v]){S.links[v]={deleted:true,u:0};touch("links",v);render();}}
-  else if(a==="day"){ui.day=Number(v);ui.dayT=today();ui.mini=false;ui.pick=null;const s=sess(today());if(s&&s.day!==ui.day){s.day=ui.day;touch("sessions",today());}render();}
+  else if(a==="day"){ui.day=Number(v);ui.dayT=today();ui.mini=false;ui.pick=null;const s=sess(today());if(s&&s.day!==ui.day&&!cnt(s)){s.day=ui.day;touch("sessions",today());}render();}
   else if(a==="mini"){ui.mini=!ui.mini;ui.pick=null;render();}
   else if(a==="pick"){const i=Number(v);ui.pick=ui.pick&&ui.pick.k===k&&ui.pick.i===i?null:{k,i};ui.note=null;render();}
   else if(a==="reps")logSet(k,Number(b.dataset.i),Number(v),Number(b.dataset.n));
@@ -1524,7 +1536,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="fin"){const t=today();let s=sess(t);if(!s)s=S.sessions[t]={day:day(),log:{},u:0};else if(!cnt(s)&&!s.fin&&!s.x)s.day=day();const f=s.fin||(s.fin={});
     if(f[k]){delete f[k];delete s.done;if(!Object.keys(f).length)delete s.fin;}else{f[k]=true;if(cnt(s)&&(ui.mini?MINI:dayList(day(),s,t)||DAYS[4]).every(x=>f[x[0]])){s.done=true;ui.rest=null;}}
     ui.pick=null;ui.note=null;touch("sessions",t);const pos={};view.querySelectorAll("[data-x]").forEach(x=>pos[x.dataset.x]=x.getBoundingClientRect().top);render();slide(pos);}
-  else if(a==="done"){const s=sess(today());if(!cnt(s)){ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();}else{s.done=true;ui.rest=null;ui.pick=null;ui.note=null;touch("sessions",today());render();$("#main").scrollTop=0;}}
+  else if(a==="done"){const s=sess(today());if(!cnt(s)){ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();}else{tagPass(s,today());s.done=true;ui.rest=null;ui.pick=null;ui.note=null;touch("sessions",today());render();$("#main").scrollTop=0;}}
   else if(a==="undone"){const s=sess(today());if(s){delete s.done;touch("sessions",today());render();}}
   else if(a==="more"){if(ui.rest){ui.rest.end=Math.max(ui.rest.end,Date.now())+30000;ui.rest.b=false;rest();}}
   else if(a==="skip"){ui.rest=null;rest();}
@@ -1550,6 +1562,7 @@ for(const k of["pointerdown","mousedown"])view.addEventListener(k,e=>{if(e.targe
 view.addEventListener("click",e=>{const ln=boxZone(e);if(!ln)return;e.preventDefault();ln.classList.toggle("done");moveTodo(ln);saveEd($("#ned"));});
 view.addEventListener("beforeinput",e=>{if(e.target.id!=="ned"||e.inputType!=="insertParagraph")return;const ln=lineOf(e.target);if(ln&&ln.classList.contains("todo")&&!ln.textContent.trim()){e.preventDefault();ln.classList.remove("todo","done");saveEd(e.target);}});
 view.addEventListener("paste",e=>{const ed=e.target.closest&&e.target.closest("#ned");if(!ed)return;e.preventDefault();const tx=(e.clipboardData&&e.clipboardData.getData("text/plain")||"").slice(0,20000);if(!tx)return;try{document.execCommand("insertText",false,tx);}catch(x){}if(/\n/.test(tx))normEd(ed);saveEd(ed);});
+view.addEventListener("change",e=>{const v=e.target.value;if(e.target.id!=="dazu"||!EX[v])return;const t=today(),s=sess(t)||(S.sessions[t]={day:day(),log:{},u:0});(s.p||(s.p=[])).push(v);if(s.fin)delete s.fin[v];touch("sessions",t);render();const x=view.querySelector('[data-x="'+v+'"]');if(x)x.scrollIntoView({block:"center"});});
 view.addEventListener("change",e=>{if(e.target.id==="chart"&&EX[e.target.value]){ui.chart=e.target.value;render();}});
 view.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(pend)render(true);},60);});
 function start(h){loadL();if(h&&typeof h==="object"){merge(h);const u=h.ui;if(u&&typeof u.msg==="string")$("#msg").value=u.msg;if(u&&typeof u==="object"){if(TABS.includes(u.tab))ui.tab=u.tab;if(SUBS.includes(u.sub))ui.sub=u.sub;if(SPORT.includes(u.sport))ui.sport=u.sport;if(typeof u.nid==="string")ui.nid=u.nid;if(typeof u.pid==="string")ui.pid=u.pid;if(DAYS[u.day])ui.day=u.day;ui.mini=!!u.mini;if(EX[u.chart])ui.chart=u.chart;if(typeof u.kg==="string")ui.kg=u.kg;if(u.w&&typeof u.w==="object")for(const k of Object.keys(u.w))if(EX[k]&&typeof u.w[k]==="string")ui.w[k]=u.w[k];if(u.rest&&fin(u.rest.end))ui.rest={end:u.rest.end,b:!!u.rest.b};}}
