@@ -21,6 +21,7 @@ async function holen(u){try{const r=await fetch(u,{signal:AbortSignal.timeout(15
 export async function inhalt(art,tag,lies=holen){const m=montag(tag),g={a:art,d:tag,m};
   if(art==="test")return{...g,t:"Es klappt, Kerim! ❤️",b:"Ab jetzt melde ich mich morgens mit deinem Tagesbriefing und einmal am Tag einfach so."};
   if(art==="stups"){const s=JSON.parse(fs.readFileSync(new URL("./sprueche.json",import.meta.url),"utf8")),n=Math.floor(s.liste.length/3),k=Math.round((T(tag)-T(s.start))/864e5),x=s.liste[(((k%n)+n)%n)*3+1];return{...g,t:x[0],b:x[1],wz:((k%3)+3)%3===1};}
+  if(art==="woche")return{...g,t:"Deine Woche, Kerim ❤️",b:"Schau rein, was du alles geschafft hast."};
   const w=await lies("https://api.open-meteo.com/v1/forecast?latitude=50.94&longitude=6.96&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=1"),d=w&&w.daily,nw=await lies("https://kerimperk.github.io/app/news.json?t="+Date.now());
   const heute=new Date(T(tag)).getUTCDay();
   return{...g,t:"Guten Morgen, Kerim ❤️",b:d&&d.weather_code?"Köln heute: "+WET(d.weather_code[0])+", "+Math.round(d.temperature_2m_min[0])+" bis "+Math.round(d.temperature_2m_max[0])+" Grad.":"Dein Tagesbriefing ist da.",tr:tag>="2026-12-28"&&[1,3,5].includes(heute),s:nw&&nw.tag===tag&&typeof nw.s==="string"?nw.s.slice(0,220):""};}
@@ -28,9 +29,11 @@ export async function inhalt(art,tag,lies=holen){const m=montag(tag),g={a:art,d:
 export function dran(ereignis,plan,wunsch,j,stupse){
   if(ereignis==="workflow_dispatch")return{art:wunsch||"test",warte:0};
   if(ereignis==="push")return{art:"test",warte:0};
+  if(plan===WOCHE)return j.min>=18*60?{art:"woche",warte:Math.max(0,22*60-j.min)}:null; // nach Mitternacht nicht mehr
   const i=stupse.indexOf(plan);
   if(i>=0){const h=crypto.createHash("sha256").update("plc"+j.tag).digest()[0]%stupse.length;return h===i&&j.min<21*60?{art:"stups",warte:0}:null;}
   return j.min<13*60?{art:"morgen",warte:Math.max(0,450-j.min)}:null;}
+export const WOCHE="13 19 * * 0";
 export const STUPSE=["11 11 * * *","41 12 * * *","11 14 * * *","41 15 * * *"];
 if(process.argv[1]&&import.meta.url===new URL("file://"+process.argv[1]).href){
   const roh=(process.env.PLC_PUSH||"").trim();
