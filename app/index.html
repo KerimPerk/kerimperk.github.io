@@ -37,11 +37,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cl{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 11px;border:2px solid var(--ink);border-radius:999px;background:#d97757;color:#1f1410;box-shadow:2px 2px 0 var(--ink);text-decoration:none;font-weight:600;font-size:13.5px}
 button.md{font:400 13px/1.25 var(--font);color:inherit;cursor:pointer}.gsec em{margin-left:4px;padding:1px 10px;border-radius:999px;background:#ffcf3d;font-style:normal;font-size:.7em;vertical-align:.12em}.gm>div{width:92px;margin:-7px 0 1px}
 .pk i.gd{border-color:#ffcf3d;background:#ffcf3d;color:#2b1e00;font-size:17px}.pk:has(.gd){max-width:290px}
-section.hero.srk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 20px;padding:16px 20px;background:radial-gradient(circle at 62px 50%,rgba(214,247,74,.18) 0,transparent 120px),var(--ink)}
-.srk .srf{position:relative;grid-row:1/5;width:84px;height:96px}.srk .srf .fl{display:block;width:100%;height:100%}.srk .srf .in{display:none}.srk .srf b{position:absolute;left:0;right:0;bottom:11px;font:800 38px/1 var(--display);letter-spacing:-.04em;color:#14131c;text-align:center}
-.srk h2{margin:0;font:800 21px/1.1 var(--display);letter-spacing:-.03em;color:#fff}
-.srk .pk{width:100%;max-width:190px;margin:9px 0 8px}.srk .pk:has(.gd){max-width:210px}.srk .pk i{width:30px;height:30px;font-size:14px}.srk .pk i.on+s:has(+i.on){background:var(--lime)}
-.srk .sr1{margin:0;font-size:15px;font-weight:600;line-height:1.3;text-wrap:balance}.srk .sr2{margin:1px 0 0;font-size:13.5px;color:#b9b8c2}
+section.hero.srk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 18px;padding:18px 20px 20px;background:radial-gradient(circle at 62px 40%,rgba(214,247,74,.18) 0,transparent 120px),var(--ink)}
+.srk .srf{position:relative;width:88px;height:101px}.srk .srf .fl{display:block;width:100%;height:100%}.srk .srf .in{display:none}.srk .srf b{position:absolute;left:0;right:0;bottom:11px;font:800 41px/1 var(--display);letter-spacing:-.04em;color:#14131c;text-align:center}
+.srk h2{margin:0;font:800 clamp(23px,6.900vw,28px)/1.05 var(--display);letter-spacing:-.035em;color:#fff}
+.srk .sr1{margin:7px 0 0;font-size:17.500px;font-weight:500;line-height:1.28;text-wrap:balance}
+.srk .pk{grid-column:1/-1;width:100%;max-width:none!important;margin:16px 0 0;gap:7px}.srk .pk s{display:none}.srk .pk i{flex:1;width:auto;height:34px;border-radius:999px;font-size:17px;font-weight:700}
+section.hero.srk.heiss{position:relative;overflow:hidden;background:#160603;box-shadow:4px 4px 0 #ff9d1c}.heiss>*{position:relative;z-index:1}.heiss>.feuer{position:absolute;opacity:.86;z-index:0;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to top,#000 45%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to top,#000 45%,rgba(0,0,0,.55) 100%)}
+.heiss h2,.heiss .sr1{text-shadow:0 0 3px #160603,0 1px 8px #160603,0 0 16px #160603}.heiss .sr1{font-weight:600}.heiss .srf .fl{fill:#ffcf3d;stroke:#160603;stroke-width:1.200;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,140,0,.9));transform-origin:50% 100%;animation:zuck 1.100s ease-in-out infinite alternate}
+.srk.heiss .pk i,.srk.heiss .pk i.on{border:2px solid #160603;background:#ffcf3d;color:#160603}.srk.heiss .pk i.gd{flex:1.250;background:#160603;border-color:#ffcf3d}.pk i.gd svg{width:21px;height:23px;fill:#ffcf3d}
+@keyframes zuck{0%{transform:scale(1,1) rotate(-1deg)}40%{transform:scale(.97,1.040) rotate(1deg)}100%{transform:scale(1.020,.98) rotate(-.5deg)}}
+.swp{display:flex;align-items:center;gap:12px;width:calc(100% - 3px);padding:8px 14px 8px 12px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh2);text-align:left}.swp:active{background:var(--lime)}.swi{flex:none;width:44px}.swi svg{display:block;width:100%;height:auto}.swt{display:grid;gap:1px}.swt small{font-size:14px;color:var(--muted)}.swt b{font:800 19px/1.15 var(--display);letter-spacing:-.03em}
 button.md:active{transform:scale(.95)}
 #fest{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:#14131c;color:#fff;animation:fein .3s ease both}#fest.gold{background:radial-gradient(circle at 50% 38%,#ffe071 0,#f5b919 34%,#a86c00 74%,#5e3b00 100%);color:#241900}#fest.weg{opacity:0;transition:opacity .25s;animation:none}
 #fest canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}#fest .str{position:absolute;left:50%;top:38%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(214,247,74,.09) 0 9deg,transparent 9deg 18deg);animation:fdreh 40s linear infinite}#fest.gold .str{background:repeating-conic-gradient(rgba(255,255,255,.26) 0 9deg,transparent 9deg 18deg)}
@@ -534,7 +539,7 @@ function konfetti(c,F,n,ms){const r=Math.min(2,devicePixelRatio||1),B=innerWidth
 function fest(){const t=today(),s=sess(t);if(!s||!s.done||!cnt(s))return;const L=live(),n=jeWoche(L)[mon(t)]||0,art=n===4?4:n===3?3:0;if(!art)return;const k=mon(t)+"-"+art;let a=[];try{a=JSON.parse(localStorage.getItem(FKEY)||"[]");}catch(e){}if(!Array.isArray(a))a=[];if(a.includes(k))return;a.push(k);try{localStorage.setItem(FKEY,JSON.stringify(a.slice(-40)));}catch(e){}feier(art,art===4?golden(L).length:0);}
 /* Geschaffte Wochen in Reihenfolge: ab 2 Trainings gibt es das Wappen, es bleibt für immer. */
 const jeWoche=L=>{const w={};for(const id of L)w[mon(id)]=(w[mon(id)]||0)+1;return w;},geschafft=L=>{const w=jeWoche(L);return Object.keys(w).filter(m=>w[m]>=2).sort().map((m,i)=>({m,nr:i+1,st:Math.min(3,w[m])}));},
- punkte=n=>'<div class="pk" role="img" aria-label="'+n+(n>3?" Trainings diese Woche, geplant waren 3":" von 3 Trainings diese Woche")+'">'+[1,2,3].map(i=>'<i class="'+(n>=i?"on":"")+'">'+(n>=i?"✓":i)+"</i>").join("<s></s>")+(n>=4?'<s></s><i class="gd">★</i>':"")+"</div>",
+ punkte=n=>'<div class="pk" role="img" aria-label="'+n+(n>3?" Trainings diese Woche, geplant waren 3":" von 3 Trainings diese Woche")+'">'+[1,2,3].map(i=>'<i class="'+(n>=i?"on":"")+'">'+(n>=i?"✓":i)+"</i>").join("<s></s>")+(n>=4?'<s></s><i class="gd"><svg viewBox="-14 -17 28 34" aria-hidden="true"><path d="'+WZ.flamme+'"/></svg></i>':"")+"</div>",
  wtipp=y=>'<button class="md" data-a="feier3" data-v="'+y.nr+'" aria-label="'+wname(y.nr)+', Feier noch mal ansehen"><div>'+wbild(y)+"</div><b>"+wname(y.nr)+"</b><span>"+(y.st===3?"Grün":"Silber")+", ab "+nice(y.m).slice(4)+"</span></button>";
 const wnr=(nr,st)=>{const i=nr-1;return wappen(WR[i%WR.length],i+Math.floor(i/WR.length),nr,st);},wbild=x=>wnr(x.nr,x.st),
  /* Noch nicht geholt: das echte Wappen, aber blass, damit er sieht, was kommt (Kerim, 26.12.2026). */
@@ -560,11 +565,18 @@ const mitExtra=(l,s)=>!l||!s?l:l.concat([...new Set((s.p||[]).concat(Object.keys
 /* Der Tag des Trainings ist der, dessen Übungen am meisten eingetragen sind; bei Gleichstand der geplante. */
 function tagPass(s,t){if(s.x)return;const p=planTag(t),w=d=>DAYS[d].filter(x=>s.log[x[0]]).length+(d===p?.6:d===s.day?.3:0);s.day=[1,2,3].reduce((m,d)=>w(d)>w(m)?d:m,s.day<4?s.day:1);}
 /* Trainingsbuch (Kerims Wunsch vom 26.12.2026): was er wann trainiert hat. Oben Zahlen und die letzten vier und die nächste Woche als Raster, dann die Entwicklung je Übung mit Kurve, darunter jedes Training zum Aufklappen. Alles aus seinen eigenen Einträgen. */
+/* Ab dem vierten Training der Woche brennt die Karte (Kerims Wunsch vom 26.12.2026). Aufsteigendes, weiches Rauschen, unten heiß, nach oben kühler. Läuft nur, solange die Karte zu sehen ist. */
+const FEU={an:0,r:Array.from({length:4096},()=>Math.random())},FFARB=Array.from({length:64},(_,i)=>{const t=i/63;return[Math.min(255,t*640),Math.max(0,Math.min(238,(t-.2)*300)),Math.max(0,(t-.8)*620),Math.min(255,t*600)];});
+function rausch(x,y){const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);const n=(p,q)=>FEU.r[((q&63)<<6)|(p&63)],o=n(a,b),l=n(a,b+1);return o+(n(a+1,b)-o)*u+((l+(n(a+1,b+1)-l)*u)-(o+(n(a+1,b)-o)*u))*v;}
+function feuerBild(c){const B=c.width,H=c.height,z=c.getContext("2d");if(!z)return;const T=performance.now()/1000+20,im=z.createImageData(B,H);
+  for(let y=0;y<H;y++){const u=1-y/H;for(let x=0;x<B;x++){const w=(rausch(x*.06,y*.05+T*1.100)-.5)*7*u,n=rausch((x+w)*.105,y*.055+T*1.900)*.56+rausch((x+w)*.23+9,y*.115+T*3.100)*.3+rausch(x*.5+31,y*.24+T*4.600)*.14,
+    v=Math.max(0,Math.min(1,(n*1.850-.2-u*1.060)*1.080+.12*(1-u))),f=FFARB[Math.round(v*63)],o=(y*B+x)*4;im.data[o]=f[0];im.data[o+1]=f[1];im.data[o+2]=f[2];im.data[o+3]=f[3];}}z.putImageData(im,0,0);}
+function feuerAn(){const c=document.querySelector("canvas.feuer");if(!c||FEU.an)return;feuerBild(c);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;FEU.an=1;let al=0;const lauf=t=>{const k=document.querySelector("canvas.feuer");if(!k){FEU.an=0;return;}if(t-al>45){al=t;feuerBild(k);}requestAnimationFrame(lauf);};requestAnimationFrame(lauf);}
 function vBuch(){const ids=live(),n=ids.length,t=today();
   if(!n)return'<section><h2 class="h2">Dein Trainingsbuch</h2><p class="sub">Noch leer. Sobald du unter „Training“ den ersten Satz einträgst, steht er hier.</p></section>';
   const sr=serie(),st=stand(ids);
-  const W=geschafft(ids),wn=jeWoche(ids)[mon(t)]||0,x=W.find(y=>y.m===mon(t)),nx=W.length+1;
-  let h='<section class="hi hero fit srk"><div class="srf">'+flamme(sr>0)+"<b>"+sr+"</b></div><h2>"+(sr===1?"Woche":"Wochen")+" am Stück</h2>"+punkte(wn)+'<p class="sr1">'+(wn>=4?"Alles geschafft, und noch eins obendrauf.":wn===3?"Alles geschafft. Deine Woche ist fertig.":wn===2?"Diese Woche ist sicher. Noch 1, dann wird dein Wappen grün.":wn===1?"Noch 1 Training, dann ist diese Woche sicher.":sr?"Noch 2 Trainings, dann läuft deine Serie weiter.":"2 Trainings in einer Woche starten deine Serie.")+'</p><p class="sr2">Insgesamt warst du '+n+" Mal da.</p></section>";
+  const W=geschafft(ids),wn=jeWoche(ids)[mon(t)]||0,_f=wn>=4&&setTimeout(feuerAn,0),x=W.find(y=>y.m===mon(t)),nx=W.length+1;
+  let h='<section class="hi hero fit srk'+(wn>=4?" heiss":"")+'">'+(wn>=4?'<canvas class="feuer" width="120" height="68" aria-hidden="true"></canvas>':"")+'<div class="srf">'+flamme(sr>0)+"<b>"+sr+"</b></div><div><h2>"+(sr===1?"Woche":"Wochen")+" am Stück</h2>"+'<p class="sr1">'+(wn>=4?"Alles geschafft, und noch eins obendrauf.":wn===3?"Alles geschafft. Deine Woche ist fertig.":wn===2?"Diese Woche ist sicher. Noch 1, dann wird dein Wappen grün.":wn===1?"Noch 1 Training, dann ist diese Woche sicher.":sr?"Noch 2 Trainings, dann läuft deine Serie weiter.":"2 Trainings in einer Woche starten deine Serie.")+"</p></div>"+punkte(wn)+"</section>";
   h+='<section><h2 class="h2">Deine Wappen</h2>'+(W.length?"":"<p>Noch "+(2-wn)+(2-wn===1?" Training":" Trainings")+" diese Woche, dann hast du dein erstes.</p>")+'<div class="mz">'+golden(ids).reverse().map(y=>'<button class="md gm" data-a="feier" data-v="'+y.nr+'" aria-label="'+gname(y.nr)+', Feier noch mal ansehen"><div>'+goldwappen(y.nr)+"</div><b>"+gname(y.nr)+"</b><span>ab "+nice(y.m).slice(4)+"</span></button>").join("")+W.slice().reverse().slice(0,8).map(wtipp).join("")+'</div>'+(W.length>8?'<details class="alz"><summary><span>Alle Wappen</span><span>'+W.length+'</span></summary><div class="mz">'+W.slice(0,-8).reverse().map(wtipp).join("")+"</div></details>":"")+"</section>";
   const bis=Math.max(52,nx+8),kommt=[];for(let q=nx;q<=bis;q++)kommt.push(q);
   h+='<section><h2 class="h2">Das kommt noch</h2><div class="mz">'+kommt.slice(0,9).map((q,i)=>wzu(q,i?"":x?"Nächste Woche":"Noch "+(2-wn)+(2-wn===1?" Training":" Trainings"))).join("")+'</div><details class="alz"><summary><span>Alle bis zum ganzen Jahr</span><span>+'+(kommt.length-9)+'</span></summary><div class="mz">'+kommt.slice(9).map(q=>wzu(q)).join("")+"</div></details></section>";
@@ -665,7 +677,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798300163";
+const APPV="1798300777";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -786,15 +798,131 @@ const PHI=[["Stoa · Epiktet", "Was in deiner Macht liegt", "Kraft gehört nur a
 ["Stoa · Marc Aurel", "Die beste Rache", "Die beste Rache ist, nicht so zu werden wie der andere."],
 ["Nietzsche", "Amor fati", "Nicht nur ertragen, was sich nicht ändern lässt, sondern Ja dazu sagen."],
 ["Griechenland · Sokrates", "Das geprüfte Leben", "Welche Gewohnheit hast du noch nie hinterfragt?"]];
-const DENK=(()=>{const o=[];for(let i=0;i<Math.max(ZEN.length,PHI.length);i++){if(ZEN[i])o.push(ZEN[i]);if(PHI[i])o.push(PHI[i]);}return o;})();
-const ZKEY="plc-zen",ZSEC=12,ZS={h:null,p:-1,at:0};
-function zStep(d){if(!ZS.h){ZS.h=[];try{const a=JSON.parse(localStorage.getItem(ZKEY)||"[]");if(Array.isArray(a))ZS.h=a.filter(i=>Number.isInteger(i)&&i>=0&&i<DENK.length).slice(-20);}catch(e){}ZS.p=ZS.h.length-1;d=1;}
-  if(d<0){if(ZS.p>0)ZS.p--;}
-  else if(ZS.p<ZS.h.length-1)ZS.p++;
-  else{const n=DENK.length,ban=ZS.h.slice(-Math.min(n-1,24));let i=0,c=0;do{i=Math.floor(Math.random()*n);}while(ban.includes(i)&&++c<400);ZS.h.push(i);if(ZS.h.length>60)ZS.h.shift();ZS.p=ZS.h.length-1;try{localStorage.setItem(ZKEY,JSON.stringify(ZS.h.slice(-20)));}catch(e){}}
-  ZS.at=Date.now();}
-const zCur=()=>{if(!ZS.h)zStep(1);return DENK[ZS.h[ZS.p]];},zHead=z=>z[0].includes(" · ")?z[0]:z[0]+" · "+z[1];
-const zenBox=fade=>{const z=zCur();return'<section class="hi hero zen'+(fade?" zf":"")+'" id="zen"><p class="eyebrow">'+zHead(z)+'</p><p class="zs">'+z[2]+'</p><div class="bnav"><button class="znext" data-a="bp" data-v="b">‹ Tagesbriefing</button><span class="zpn"><button class="znext" data-a="zback"'+(ZS.p>0?"":" disabled")+'>‹ Zurück</button><button class="znext" data-a="spnext">Nächster ›</button></span></div></section>';};
+const NEU=[["Natur", "Mauersegler", "Mauersegler bleiben bis zu zehn Monate am Stück in der Luft."],
+["Natur", "Bambus", "Mancher Bambus wächst an einem Tag fast einen Meter."],
+["Natur", "Oktopus", "Ein Oktopus hat drei Herzen. Eins reicht dir locker."],
+["Natur", "Seeotter", "Seeotter halten sich im Schlaf manchmal an den Pfoten."],
+["Natur", "Schmetterling", "In der Puppe löst sich die Raupe fast ganz auf. Dann kommen die Flügel."],
+["Natur", "Küstenseeschwalbe", "Dieser kleine Vogel fliegt jedes Jahr von der Arktis zur Antarktis."],
+["Natur", "Kolibri", "Kolibris können rückwärts fliegen."],
+["Natur", "Löwenzahn", "Löwenzahn fragt den Asphalt nicht um Erlaubnis."],
+["Natur", "Mammutbaum", "Der höchste Baum der Welt fing als winziger Samen an."],
+["Natur", "Kaiserpinguine", "Pinguine wärmen sich im Kreis. Jeder darf mal in die Mitte."],
+["Natur", "Ameisen", "Ameisen tragen ein Vielfaches ihres eigenen Gewichts."],
+["Natur", "Lachse", "Lachse finden zurück in den Fluss, in dem sie geboren wurden."],
+["Natur", "Krähen", "Krähen merken sich, wer gut zu ihnen war."],
+["Natur", "Wildgänse", "Gänse wechseln sich vorne ab. Keiner muss immer führen."],
+["Natur", "Perle", "Eine Perle fängt mit einer Störung an."],
+["Natur", "Sonnenblume", "Junge Sonnenblumen drehen sich mit der Sonne mit."],
+["Natur", "Schneeflocke", "Fast jede Schneeflocke hat sechs Arme, und jede sieht anders aus."],
+["Natur", "Regenbogen", "Ein Regenbogen ist ein ganzer Kreis. Von unten siehst du nur die Hälfte."],
+["Natur", "Gecko", "Ein Gecko läuft an der Decke, ohne zu kleben."],
+["Natur", "Biene", "Eine Biene sammelt nur ein paar Tropfen Honig. Das Volk füllt das Glas."],
+["Natur", "Schildkröte", "Riesenschildkröten werden über 100 Jahre alt. Sie hetzen nie."],
+["Natur", "Eiche", "In jeder Eichel steckt ein ganzer Baum."],
+["Natur", "Fluss", "Ein Fluss macht aus Fels ein Tal, weil er nicht aufhört."],
+["Natur", "Winter", "Unter dem Schnee liegt schon der Frühling."],
+["Weltall", "Sonnenlicht", "Das Licht auf deinem Gesicht war acht Minuten unterwegs."],
+["Weltall", "Sternenstaub", "Das Kalzium in deinen Knochen ist in Sternen entstanden."],
+["Weltall", "Mond", "Der Mond rückt jedes Jahr knapp vier Zentimeter weiter weg."],
+["Weltall", "Voyager 1", "Seit 1977 fliegt Voyager 1. Sie sendet mit wenig Strom und kommt an."],
+["Weltall", "Sterne", "Dunkel muss es sein, damit man die Sterne sieht."],
+["Weltall", "Erde", "Du sitzt still und reist trotzdem mit 30 Kilometern pro Sekunde."],
+["Körper", "Muskeln", "Muskeln wachsen in der Pause, nicht beim Heben."],
+["Körper", "Herz", "Dein Herz schlägt rund 100.000 Mal am Tag, ganz ohne Lob."],
+["Körper", "Knochen", "Knochen werden stärker, wenn man sie belastet."],
+["Körper", "Gehirn", "Jedes Mal, wenn du etwas lernst, baut dein Gehirn sich ein Stück um."],
+["Körper", "Schlaf", "Im Schlaf sortiert dein Kopf, was du heute gelernt hast."],
+["Körper", "Lachen", "Lachen steckt an, sogar durchs Telefon."],
+["Körper", "Atem", "Lang ausatmen beruhigt. Probier es jetzt einmal."],
+["Körper", "Haltung", "Schultern runter, Kinn hoch. Merkst du den Unterschied?"],
+["Köln", "Dom", "Der Kölner Dom brauchte 632 Jahre. Du darfst dir Zeit lassen."],
+["Köln", "Et kütt wie et kütt", "Es kommt, wie es kommt. Und meistens geht es gut."],
+["Köln", "Et hätt noch immer jot jejange", "Es ist bisher noch immer gut gegangen."],
+["Köln", "Wat fott es, es fott", "Was weg ist, ist weg. Jammer den Dingen nicht nach."],
+["Köln", "Jeder Jeck es anders", "Jeder ist auf seine Art verrückt. Zum Glück."],
+["Sprichwort", "Türkei", "Tropfen für Tropfen wird es ein See."],
+["Sprichwort", "Türkei", "Wer einen Freund ohne Fehler sucht, bleibt ohne Freund."],
+["Sprichwort", "Persien", "Auch das geht vorbei."],
+["Sprichwort", "China", "Der beste Zeitpunkt für einen Baum war vor 20 Jahren. Der zweitbeste: jetzt."],
+["Sprichwort", "China", "Fürchte dich nicht vor dem Langsamgehen, nur vor dem Stehenbleiben."],
+["Sprichwort", "Italien", "Wer langsam geht, geht sicher und kommt weit."],
+["Sprichwort", "Spanien", "Schritt für Schritt kommt man weit."],
+["Sprichwort", "England", "Ruhige See hat noch nie einen guten Seemann gemacht."],
+["Sprichwort", "Irland", "Du pflügst kein Feld, indem du es im Kopf umgräbst."],
+["Sprichwort", "Schweden", "Geteilte Freude ist doppelte Freude."],
+["Sprichwort", "Norwegen", "Es gibt kein schlechtes Wetter, nur falsche Kleidung."],
+["Sprichwort", "Russland", "Wiederholung ist die Mutter des Lernens."],
+["Sprichwort", "Polen", "Nicht mein Zirkus, nicht meine Affen."],
+["Sprichwort", "Deutschland", "Übung macht den Meister, nicht das Talent."],
+["Sprichwort", "Rom", "Steter Tropfen höhlt den Stein."],
+["Sprichwort", "Rom", "Dem Mutigen hilft das Glück."],
+["Sprichwort", "Rom", "Eile mit Weile."],
+["Sprichwort", "Korea", "Auch Affen fallen mal vom Baum."],
+["Sprichwort", "Korea", "Angefangen ist halb geschafft."],
+["Wort", "Hygge", "Dänisch: eine Kerze, eine Decke, nichts müssen."],
+["Wort", "Lagom", "Schwedisch: nicht zu viel, nicht zu wenig, genau richtig."],
+["Wort", "Sisu", "Finnisch: weitermachen, wenn eigentlich nichts mehr geht."],
+["Wort", "Fika", "Schwedisch: Kaffeepause, die man wirklich macht."],
+["Wort", "Saudade", "Portugiesisch: schöne Sehnsucht nach etwas, das weit weg ist."],
+["Wort", "Keyif", "Türkisch: in Ruhe genießen, ohne schlechtes Gewissen."],
+["Wort", "Ubuntu", "Aus dem südlichen Afrika: Ich bin, weil wir sind."],
+["Wort", "Friluftsliv", "Norwegisch: draußen sein, einfach weil es guttut."],
+["Wort", "Meraki", "Griechisch: ein Stück von sich selbst in die Arbeit legen."],
+["Wort", "Komorebi", "Japanisch: Sonnenlicht, das durch die Blätter fällt."],
+["Wort", "Dolce far niente", "Italienisch: das süße Nichtstun."],
+["Wort", "Flow", "Wenn eine Stunde sich anfühlt wie zehn Minuten."],
+["Frage", "Heute", "Was wäre heute ein guter Tag, ganz ohne großes Ziel?"],
+["Frage", "Menschen", "Wem könntest du heute kurz schreiben, einfach so?"],
+["Frage", "Mut", "Was würdest du anfangen, wenn es nicht schiefgehen könnte?"],
+["Frage", "Stolz", "Was kannst du heute, was vor einem Jahr noch nicht ging?"],
+["Frage", "Ruhe", "Wann hast du zuletzt zehn Minuten nichts gemacht?"],
+["Frage", "Freude", "Worüber hast du diese Woche richtig gelacht?"],
+["Frage", "Kindheit", "Was hast du als Kind stundenlang gemacht?"],
+["Frage", "Aufräumen", "Welche eine Sache könntest du heute abschließen?"],
+["Frage", "Neugier", "Was wolltest du schon immer mal verstehen?"],
+["Frage", "Zukunft", "Was würde dein Ich in zehn Jahren dir heute danken?"],
+["Frage", "Grenzen", "Wozu darfst du heute freundlich Nein sagen?"],
+["Frage", "Dank", "Welche Kleinigkeit war heute besser als gedacht?"],
+["Frage", "Energie", "Nach welchen Menschen geht es dir besser als vorher?"],
+["Frage", "Angst", "Was hat dir mal Angst gemacht und ist heute normal?"],
+["Frage", "Zeit", "Wofür vergisst du gern die Uhr?"],
+["Frage", "Musik", "Welches Lied macht deinen Tag sofort besser?"],
+["Frage", "Orte", "An welchem Ort in Köln kommst du zur Ruhe?"],
+["Frage", "Anfang", "Was wäre der kleinste erste Schritt, der fast lächerlich leicht ist?"],
+["Handwerk", "Töpfern", "Ton muss man zentrieren, bevor daraus etwas werden kann."],
+["Handwerk", "Schreiner", "Zweimal messen, einmal sägen."],
+["Handwerk", "Schmied", "Eisen lässt sich formen, solange es heiß ist."],
+["Handwerk", "Bildhauer", "Manchmal entsteht etwas, indem man weglässt."],
+["Handwerk", "3D-Druck", "Auch das größte Teil entsteht Schicht für Schicht."],
+["Handwerk", "Garten", "Man zieht nicht am Gras, damit es schneller wächst."],
+["Handwerk", "Brot", "Guter Teig braucht vor allem Zeit."],
+["Handwerk", "Entwurf", "Der erste Entwurf muss nicht gut sein. Er muss nur da sein."],
+["Bühne", "Lampenfieber", "Aufregung heißt oft nur, dass dir etwas wichtig ist."],
+["Bühne", "Improvisation", "Die Regel beim Improvisieren: Sag Ja, und mach etwas daraus."],
+["Bühne", "Pause", "Die Stille vor dem Satz ist oft stärker als der Satz."],
+["Bühne", "Probe", "Bei der Probe darf alles schiefgehen. Dafür ist sie da."],
+["Musik", "Stimmen", "Vor jedem Konzert wird erst mal gestimmt."],
+["Musik", "Jazz", "Ein falscher Ton wird im Jazz einfach zum Anfang von etwas Neuem."],
+["Sport", "Aufwärmen", "Niemand startet kalt mit seinem besten Satz."],
+["Sport", "Marathon", "Auch 42 Kilometer läuft man einen Schritt nach dem anderen."],
+["Sport", "Klettern", "Schau auf den nächsten Griff, nicht auf den Gipfel."],
+["Sport", "Surfen", "Die Welle kannst du nicht machen. Aber bereit sein kannst du."],
+["Sport", "Boxen", "Wichtig ist nicht, nie zu wackeln, sondern wieder gut zu stehen."],
+["Sport", "Schach", "Jeder Bauer kann am Ende zur Dame werden."],
+["Alltag", "Handy", "Ein Morgen ohne Handy fühlt sich länger an. Im guten Sinn."],
+["Alltag", "Umweg", "Manche Umwege sind im Nachhinein der beste Teil vom Weg."],
+["Alltag", "Anfangen", "Lust kommt oft erst nach den ersten fünf Minuten."],
+["Alltag", "Vergleichen", "Vergleich dich mit dir von gestern, nicht mit anderen von heute."],
+["Alltag", "Ordnung", "Ein aufgeräumter Tisch macht auch den Kopf ein bisschen leerer."],
+["Alltag", "Komplimente", "Wenn du etwas Gutes über jemanden denkst, sag es ihm."],
+["Alltag", "Fehler", "Ein Fehler, über den du lachen kannst, ist schon halb verarbeitet."]];
+/* Jeden Tag genau drei Sprüche, jeden Tag andere (Kerims Wunsch vom 26.12.2026). Feste Mischung; erst wenn alle dran waren, geht es von vorn los. */
+const DENK=(()=>{const o=ZEN.concat(PHI,NEU);let x=20261226;for(let i=o.length-1;i>0;i--){x=(x*1103515245+12345)%2147483648;const j=Math.floor(x/2147483648*(i+1));[o[i],o[j]]=[o[j],o[i]];}return o;})();
+const ZSEC=12,ZS={p:0,at:0,t:""},zTag=t=>{const n=Math.floor(DENK.length/3),d=Math.round((dt(t)-dt("2026-12-26"))/864e5);return((d%n)+n)%n*3;};
+function zStep(d){ZS.p=(ZS.p+(d<0?2:1))%3;ZS.at=Date.now();}
+const zCur=()=>{const t=today();if(ZS.t!==t){ZS.t=t;ZS.p=0;ZS.at=Date.now();}return DENK[zTag(t)+ZS.p];},zHead=z=>z[0].includes(" · ")?z[0]:z[0]+" · "+z[1];
+const zenBox=fade=>{const z=zCur();return'<section class="hi hero zen'+(fade?" zf":"")+'" id="zen"><p class="eyebrow">'+zHead(z)+'</p><p class="zs">'+z[2]+'</p><div class="bnav"><button class="znext" data-a="bp" data-v="b">‹ Tagesbriefing</button><span class="zpn"><button class="znext" data-a="zback">‹ Zurück</button><button class="znext" data-a="spnext">Nächster ›</button></span></div></section>';};
 /* Tauscht nur den Kasten aus, nicht die ganze Seite: So springt nichts, und ein Text, den Kerim gerade tippt, bleibt unberührt. */
 function zSwap(){const el=document.getElementById("zen");if(!el)return false;const d=document.createElement("div");d.innerHTML=zenBox(true);el.replaceWith(d.firstChild);return true;}
 function zInit(){setInterval(()=>{if(ui.tab!=="start"||ui.sub||document.hidden)return;auslLive(false);if(document.getElementById("zen")&&Date.now()-ZS.at>=ZSEC*1e3){zStep(1);zSwap();}},1000);}
@@ -818,7 +946,12 @@ function brHeute(){const t=today(),f=S.feed[t],w=f&&f.w,a=[],d=new Date(),hm=pad
   return a;}
 /* Was wirklich in den Einträgen steht: ein Satz zum Sport (oder keiner) und die Sätze aus den anderen Bereichen. */
 function brFacts(){const t=today(),g=add(t,-1),m=mon(t),L=live(),s=sess(t),gest=L.includes(g),wk=L.filter(id=>id>=m&&id<=add(m,6)).length,ziel=wk>=3?", damit steht dein Wochenziel.":".",andere=[];
-  const sport=s&&s.done?"Im Gym warst du auch schon"+ziel:gest?(wk===2?"Gestern warst du im Gym, schon zum zweiten Mal diese Woche.":"Gestern warst du im Gym"+ziel):wk>=3?"Diese Woche warst du "+(["","","","dreimal","viermal","fünfmal","sechsmal","siebenmal"][wk]||wk+"-mal")+" im Gym, dein Wochenziel steht.":wk>=1?"Diese Woche warst du schon "+(wk===1?"einmal":"zweimal")+" im Gym.":L.length?"Seit dem Start warst du "+(L.length===1?"einmal":L.length+"-mal")+" im Gym.":"";
+  const W=geschafft(L),x=W[W.length-1],akt=x&&x.m===m?x:null,gd=wk>=4?golden(L).length:0,nm=gd?gname(gd):akt?wname(akt.nr):"",wo=t.charCodeAt(9)%3;
+  const sport=gd?["Vier Trainings in einer Woche, geplant waren drei. Dafür gehört dir jetzt das goldene Wappen „"+nm+"“. 👑","Du hast diese Woche einen draufgelegt: „"+nm+"“ in Gold ist deins. 👑","Drei waren der Plan, vier hast du gemacht. „"+nm+"“ glänzt in deiner Sammlung. 👑"][wo]
+    :wk===3?["Drei von drei: Du hast deine Trainingswoche voll gemacht und dir das Wappen „"+nm+"“ geholt. 🏅","Dein neues Wappen heißt „"+nm+"“. Dafür warst du dreimal im Gym, genau wie geplant. 🏅","Deine Trainingswoche ist komplett, und „"+nm+"“ hängt in deiner Sammlung. 🏅"][wo]
+    :wk===2?(gest?"Gestern warst du wieder im Gym":"Zweimal warst du diese Woche schon im Gym")+", das Wappen „"+nm+"“ hast du damit sicher. Beim nächsten Mal wird es grün."
+    :wk===1?(s&&cnt(s)?"Heute warst du schon trainieren. Noch einmal diese Woche, dann gehört dir das nächste Wappen.":gest?"Gestern warst du im Gym, ein guter Anfang für diese Woche.":"Einmal warst du diese Woche schon im Gym.")
+    :x&&x.m===add(m,-7)?(x.st===3?"Letzte Woche hast du dir das Wappen „"+wname(x.nr)+"“ geholt. Das nimmt dir keiner mehr. 🏅":"Das Wappen „"+wname(x.nr)+"“ von letzter Woche gehört dir für immer. 🏅"):L.length?"Seit dem Start warst du "+(L.length===1?"einmal":L.length+"-mal")+" im Gym.":"";
   let b=null;for(const k of Object.keys(EX)){const ids=L.filter(id=>(S.sessions[id].log[k]||[]).some(x=>x.w>0));if(ids.length<2)continue;const top=id=>Math.max(...S.sessions[id].log[k].map(x=>x.w||0)),a0=top(ids[0]),b0=top(ids[ids.length-1]);if(b0>a0&&(!b||(b0-a0)/a0>b.q))b={k,a:a0,b:b0,q:(b0-a0)/a0};}
   if(b)andere.push("Bei „"+EX[b.k].n+"“ schaffst du inzwischen "+fmt(b.b)+" statt "+fmt(b.a)+" Kilo.");
   const jd=jDays();if(jd.includes(t))andere.push("Ins Journal hast du auch schon geschrieben.");else if(jd.includes(g))andere.push("Im Journal steht ein frischer Eintrag von dir.");else if(jd.length>=3)andere.push("An "+jd.length+" Tagen hast du schon ins Journal geschrieben.");
@@ -828,12 +961,13 @@ function brFacts(){const t=today(),g=add(t,-1),m=mon(t),L=live(),s=sess(t),gest=
   return{sport,andere,abi};}
 function brMsg(k){const f=brFacts(),ab=daysTo(ABI),at=(a,i)=>a[((i%a.length)+a.length)%a.length],heute=brHeute(),ich=[],rest=f.andere.concat(f.abi||[]),klein=x=>x.charAt(0).toLowerCase()+x.slice(1);
   if(f.sport)ich.push(f.sport);for(let i=ich.length;i<2&&rest.length;i++)ich.push(rest.splice(((k+i)%rest.length+rest.length)%rest.length,1)[0]);
-  const hat=ich.some(x=>x!==f.abi),gen=(hat?BMIT:BOHNE).filter(x=>!x[1]||ab>0).map(x=>x[0]),kopf=heute.length?heute:ich.splice(0,1),p=[];
+  const hat=ich.some(x=>x!==f.abi),kopf=heute.length?heute:ich.splice(0,1),gen=(ich.some(x=>x!==f.abi)?BMIT:BOHNE).filter(x=>!x[1]||ab>0).map(x=>x[0]),p=[];
   p.push(kopf.length?"Kerim, "+klein(kopf[0])+(kopf.length>1?" "+kopf.slice(1).join(" "):""):"Kerim, kurz für dich:");
   /* Der allgemeine Satz darf kein Hauptwort wiederholen, das davor schon steht (Fachabi, gestern, Projekte, Schritte …): der erste passende ab dem Tagesplatz. */
   const leer=new Set("deine deinen deinem deiner diese dieser diesem schon nicht heute alles einen einem einer".split(" ")),key=x=>(x.toLowerCase().match(/[a-zäöüß]{5,}/g)||[]).filter(w=>!leer.has(w)).map(w=>w.slice(0,6)),vor=new Set(key(kopf.concat(ich).join(" ")));
   let al="";for(let i=0;i<gen.length&&!al;i++){const c=at(gen,k+i);if(!key(c).some(w=>vor.has(w)))al=c;}
-  p.push(ich.concat(al||at(gen,k)).join(" "));
+  /* Der Kommentar gehört zu dem, was er geschafft hat; das Fachabi steht danach. */
+  p.push(ich.filter(x=>x!==f.abi).concat(al||at(gen,k),ich.filter(x=>x===f.abi)).join(" "));
   const so=solo();if(so)newsLocal();if(so&&NS.s&&ymd(new Date(NS.at))===today())p.push("Und etwas Schönes: "+NS.s);
   return{p,end:at(BEND.filter(x=>hat||!x[1]).map(x=>x[0]),k)};}
 const BOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -846,6 +980,7 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   const wk=w?wxKind(w):"";
   const wm=mon(t),tn=live().filter(id=>id>=wm&&id<=add(wm,6)).length;
   o+='<div class="facts'+(ab>=0?" n3":"")+'">'+(ab>=0?'<div><span class="kick">'+FI.cap+'Fachabi</span><p><b>'+ab+"</b> "+(ab===1?"Tag":"Tage")+"</p></div>":"")+'<button data-a="tab" data-v="sport" aria-label="Training: '+tn+" von 3 diese Woche."+(AL.ok?" Das Gym ist zu "+AL.v+" Prozent ausgelastet.":"")+' Zum Sport"><span class="kick">'+FI.dumb+'Training</span><p><b>'+tn+"</b> / 3"+fau()+"</p></button><div><span class=\"kick\">"+(w?'<svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[wk]+"</svg>":"")+esc(w&&w.ort||ORT)+"</span>"+(w?'<p role="img" aria-label="'+esc(WXN[wk]+", "+(w.max!==null?"bis "+w.max+" Grad":"")+(w.min!==null?", tiefstens "+w.min+" Grad":""))+'"><b>'+(w.max!==null?w.max+"°":"–")+"</b>"+(w.min!==null?" / "+w.min+"°":"")+"</p>":'<p class="sm">'+(F.busy?"Lädt …":"–")+"</p>")+"</div></div>";
+  const zw=geschafft(live()).find(y=>y.m===wm);if(zw){const go=tn>=4?golden(live()).length:0;o+='<button class="swp" data-a="'+(go?"feier":"feier3")+'" data-v="'+(go||zw.nr)+'" aria-label="Dein Wappen diese Woche: '+(go?gname(go):wname(zw.nr))+'. Feier ansehen"><span class="swi">'+(go?goldwappen(go):wbild(zw))+'</span><span class="swt"><small>Dein Wappen diese Woche</small><b>'+(go?gname(go):wname(zw.nr))+"</b></span></button>";}
   o+=heroS;
   if(F.err)o+='<p class="note bad" role="status">'+esc(F.err)+"</p>";
   const ev=F.cal?F.cal.filter(e=>e.day===t):null,ev2=F.cal?F.cal.filter(e=>e.day>t).slice(0,5):[];
