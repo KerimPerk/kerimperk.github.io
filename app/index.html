@@ -707,7 +707,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798314150";
+const APPV="1798375548";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -759,6 +759,9 @@ function overview(){const t=today(),L=[];if(!loaded("dinge")||!loaded("sessions"
 const START=["Was steht heute bei mir an?","Gib mir einen Pflegetipp","Ich will was loswerden","Hilf mir, ein Projekt zu planen"];
 const chips=a=>'<div class="sugg">'+(a||START).map(x=>'<button data-a="askc">'+x+"</button>").join("")+"</div>";
 const evNext=e=>'<div class="evt"><b>'+nice(e.day)+"</b><span>"+esc(e.title)+"<small>"+(e.time?e.time+" Uhr":"Ganztags")+(e.loc?" · "+esc(e.loc):"")+"</small></span></div>";
+/* Steht das Training auch im Kalender, gibt es nur einen Eintrag: die Uhrzeit aus dem Kalender, Nummer und Muskeln aus dem Plan (Kerim, 27.12.2026: Training stand am Montag doppelt). */
+const kTrain=e=>!e.nt&&!e.tr&&/^\s*(kraft)?(training|gym)\b/i.test(e.title||"");
+const trZeile=(b,g,e)=>'<div class="evt"><b>'+b+"</b><span>Training"+(g<4?" "+g:": Extra")+"<small>"+[e&&b!==e.time&&e.time?e.time+" Uhr":"",TMUS[g]||"",e&&e.loc?esc(e.loc):""].filter(Boolean).join(" · ")+"</small></span></div>";
 const evHtml=e=>'<div class="evt"><b>'+(e.time||"Ganztags")+"</b><span>"+esc(e.title)+(e.loc?"<small>"+esc(e.loc)+"</small>":"")+"</span></div>";
 const jEntries=d=>{const o=S.tagebuch[d];if(!o)return[];const a=(o.e||[]).slice();if(o.text&&o.text.trim())a.push({t:0,x:o.text.trim()});return a.sort((x,y)=>y.t-x.t);};
 const jDays=()=>Object.keys(S.tagebuch).filter(d=>jEntries(d).length).sort().reverse();
@@ -1016,6 +1019,7 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   o+=heroS;
   if(F.err)o+='<p class="note bad" role="status">'+esc(F.err)+"</p>";
   const ev=F.cal?F.cal.filter(e=>e.day===t):null,ev2=F.cal?F.cal.filter(e=>e.day>t).slice(0,5):[];
+  const offen=isTrain(t)&&!(s&&s.done),kH=offen&&ev?ev.find(kTrain):null;
   o+='<section><h2 class="h2">Heute dran</h2>';const kal=kalOn();
   if(KAL.note&&!mcp)o+='<p class="note bad" role="status">'+esc(KAL.note)+"</p>";
   if(!mTried)o+='<p class="sub">Termine laden …</p>';
@@ -1023,15 +1027,15 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   else if(kal&&!F.cal)o+=KAL.err&&!KAL.busy?'<p class="note bad">Dein Kalender ist gerade nicht erreichbar. Tippe unten auf Aktualisieren.</p>':'<p class="sub">Termine laden …</p>';
   else if(F.calErr&&!F.cal)o+='<p class="note bad">'+esc(mErr(F.calErr,"Google Kalender"))+"</p>";
   else if(!ev)o+='<p class="sub">Termine laden …</p>';
-  else if(ev.length)o+='<div class="exs">'+ev.map(evHtml).join("")+"</div>";
+  else if(ev.length)o+='<div class="exs">'+ev.map(e=>e===kH?trZeile(e.time||"Heute",suggest(t),e):evHtml(e)).join("")+"</div>";
   else o+='<p class="sub">Heute steht kein Termin im Kalender.'+(ev2.length?"":kal?" Auch in den nächsten 30 Tagen nicht.":" Auch in den nächsten 7 Tagen nicht. Die App liest den Kalender deines Gmail-Kontos. Termine aus der Apple-Kalender-App erscheinen, wenn sie dort im Gmail-Kalender liegen.")+"</p>";
   if(du.length)o+='<div class="exs">'+du.slice(0,6).map(x=>'<div class="thing hd" data-x="'+x.id+'"><button class="tick" data-a="tick" data-v="'+x.id+'" aria-label="'+esc(x.name)+' abhaken"><i>✓</i></button><span class="name">'+esc(x.name)+"<small>"+x.area+'</small></span><span class="due now">'+dueTxt(x.due)+"</span></div>").join("")+"</div>";
   const nt=nTags(),nh=nt.filter(n=>n.tag<=t),nw=add(t,7);if(nh.length)o+='<div class="exs">'+nh.map(nEvt).join("")+"</div>";
-  const tr=nt.filter(n=>n.tag>t&&n.tag<=nw).map(n=>({day:n.tag,time:"",nt:n}));for(let i=1;i<=7;i++){const x=add(t,i);if(isTrain(x))tr.push({day:x,time:"",tr:planTag(x)});}
-  if(isTrain(t)&&!(s&&s.done)){const g=suggest(t);o+='<div class="exs"><div class="evt"><b>Heute</b><span>Training'+(g<4?" "+g:": Extra")+(TMUS[g]?"<small>"+TMUS[g]+"</small>":"")+"</span></div></div>";}
+  const tr=nt.filter(n=>n.tag>t&&n.tag<=nw).map(n=>({day:n.tag,time:"",nt:n}));for(let i=1;i<=7;i++){const x=add(t,i);if(isTrain(x)){const e=ev2.find(y=>y.day===x&&kTrain(y));tr.push({day:x,time:e&&e.time||"",tr:planTag(x),kal:e});}}
+  if(offen&&!kH){const g=suggest(t);o+='<div class="exs"><div class="evt"><b>Heute</b><span>Training'+(g<4?" "+g:": Extra")+(TMUS[g]?"<small>"+TMUS[g]+"</small>":"")+"</span></div></div>";}
   if(!(s&&s.done)&&((s&&cnt(s))||isTrain(t)))o+='<button class="btn fill block" data-a="tab" data-v="sport">'+(s&&cnt(s)?"Training weitermachen":"Training starten")+"</button>";
-  const nx=ev2.concat(tr).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:0);
-  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nEvt(e.nt):e.tr?'<div class="evt"><b>'+nice(e.day)+"</b><span>Training "+e.tr+"<small>"+TMUS[e.tr]+"</small></span></div>":evNext(e)).join("")+"</div>";
+  const nx=ev2.filter(e=>!tr.some(x=>x.kal===e)).concat(tr).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:(a.kal||b.kal)&&a.time&&b.time?(a.time<b.time?-1:1):0);
+  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nEvt(e.nt):e.tr?trZeile(nice(e.day),e.tr,e.kal):evNext(e)).join("")+"</div>";
   if(kal){const kt=KAL.at?new Date(KAL.at):null;o+='<p class="kst"><span>'+(KAL.err&&F.cal?"Kalender gerade nicht erreichbar. ":"")+(kt?"Kalender: Stand "+(ymd(kt)===t?"":nice(ymd(kt))+", ")+pad(kt.getHours())+":"+pad(kt.getMinutes())+" Uhr":"Kalender")+'</span><button class="kre" data-a="kalre"'+(KAL.busy?" disabled":"")+">"+(KAL.busy?"Lädt …":"Aktualisieren")+"</button></p>";}
   o+='<button class="link" data-a="sub" data-v="planen">Erinnerungen und Projekte</button></section>';
   const so=solo();if(so)newsLocal();const na=so?NS.n:f?f.n:[];
