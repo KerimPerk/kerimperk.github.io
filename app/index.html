@@ -187,6 +187,7 @@ details ul{margin:8px 0;padding:0;list-style:none;font-size:14.5px;color:var(--m
 .alz{border-top:1.5px solid var(--line);padding-bottom:0}.alz .ger{margin:16px 0 8px}
 .bl li{display:flex;flex-direction:column;padding:6px 0}.bl li b{color:var(--ink);font-weight:600}
 .evb{width:100%;text-align:left;font:inherit;color:inherit;background:none;border-width:1.5px 0 0;border-radius:0;cursor:pointer}
+.hkn{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 10px;align-items:center;border-top:1.5px solid var(--line)}.hkn .evb{border:0}.hkn .tick{margin:-8px -9px -8px 0;justify-self:end}.hkn.ok .evb b,.hkn.ok .evb span{color:var(--muted);text-decoration:line-through}.hkn.ok .ekw{opacity:.6;text-decoration:line-through}
 .evt.hk{grid-template-columns:76px 1fr 44px;align-items:center}.evt.hk .tick{margin:-8px -9px -8px 0;justify-self:end}.evt.hk.ok b,.evt.hk.ok span{color:var(--muted);text-decoration:line-through}.evt.hk.ok small{text-decoration:none}
 .evt span{font-weight:500;overflow-wrap:anywhere}.evt small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
@@ -554,8 +555,8 @@ function konfetti(c,F,n,ms){const r=Math.min(2,devicePixelRatio||1),B=innerWidth
 function kpop(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const a=document.getElementById("kpop");if(a)a.remove();const c=document.createElement("canvas");c.id="kpop";c.setAttribute("aria-hidden","true");document.body.appendChild(c);konfetti(c,["#d6f74a","#14131c","#d6f74a","#fff","#8fae1a"],150,3600);setTimeout(()=>c.remove(),3800);}
 /* Nach „Training erledigt“: immer Konfetti, dazu die große Feier beim dritten und beim vierten Training der Woche, jede Stufe einmal. */
 function fest(){const t=today(),s=sess(t);if(!s||!s.done||!cnt(s))return;const L=live(),n=jeWoche(L)[mon(t)]||0,art=n===4?4:n===3?3:0;if(!art)return kpop();const k=mon(t)+"-"+art;let a=[];try{a=JSON.parse(localStorage.getItem(FKEY)||"[]");}catch(e){}if(!Array.isArray(a))a=[];if(a.includes(k))return kpop();a.push(k);try{localStorage.setItem(FKEY,JSON.stringify(a.slice(-40)));}catch(e){}feier(art,art===4?golden(L).length:0);pStand();pWappen();}
-/* Geschaffte Wochen in Reihenfolge: ab 2 Trainings gibt es das Wappen, es bleibt für immer. */
-const jeWoche=L=>{const w={};for(const id of L)w[mon(id)]=(w[mon(id)]||0)+1;return w;},geschafft=L=>{const w=jeWoche(L);return Object.keys(w).filter(m=>w[m]>=2).sort().map((m,i)=>({m,nr:i+1,st:Math.min(3,w[m])}));},
+/* Geschaffte Wochen in Reihenfolge: Das Wappen gibt es für 3 Trainings in einer Woche (Kerim, 28.12.2026). Wochen davor behalten ihr silbernes Wappen, das es noch für 2 gab. */
+const jeWoche=L=>{const w={};for(const id of L)w[mon(id)]=(w[mon(id)]||0)+1;return w;},geschafft=L=>{const w=jeWoche(L);return Object.keys(w).filter(m=>w[m]>=(m>="2026-12-28"?3:2)).sort().map((m,i)=>({m,nr:i+1,st:Math.min(3,w[m])}));},
  punkte=n=>'<div class="pk" role="img" aria-label="'+n+(n>3?" Trainings diese Woche, geplant waren 3":" von 3 Trainings diese Woche")+'">'+[1,2,3].map(i=>'<i class="'+(n>=i?"on":"")+'">'+(n>=i?"✓":i)+"</i>").join("<s></s>")+(n>=4?'<s></s><i class="gd"><svg viewBox="-14 -17 28 34" aria-hidden="true"><path d="'+WZ.flamme+'"/></svg></i>':"")+"</div>",
  wtipp=y=>'<button class="md" data-a="feier3" data-v="'+y.nr+'" aria-label="'+wname(y.nr)+', Feier noch mal ansehen"><div>'+wbild(y)+"</div><b>"+wname(y.nr)+"</b><span>"+(y.st===3?"Grün":"Silber")+", ab "+nice(y.m).slice(4)+"</span></button>";
 const wnr=(nr,st)=>{const i=nr-1;return wappen(WR[i%WR.length],i+Math.floor(i/WR.length),nr,st);},wbild=x=>wnr(x.nr,x.st),
@@ -610,9 +611,9 @@ function vBuch(){const ids=live(),n=ids.length,t=today();
   if(!n)return'<section><h2 class="h2">Dein Trainingsbuch</h2><p class="sub">Noch leer. Sobald du unter „Training“ den ersten Satz einträgst, steht er hier.</p></section>';
   const sr=serie(),st=stand(ids);
   const W=geschafft(ids),wn=jeWoche(ids)[mon(t)]||0,_f=wn>=4&&setTimeout(feuerAn,0),x=W.find(y=>y.m===mon(t)),nx=W.length+1;
-  let h='<section class="hi hero fit srk'+(wn>=4?" heiss":"")+'">'+(wn>=4?'<canvas class="feuer" width="120" height="68" aria-hidden="true"></canvas>':"")+'<div class="srf">'+flamme(sr>0)+"<b>"+sr+"</b></div><div><h2>"+(sr===1?"Woche":"Wochen")+" am Stück</h2>"+'<p class="sr1">'+(wn>=4?"Alles geschafft, und noch eins obendrauf.":wn===3?"Alles geschafft. Deine Woche ist fertig.":wn===2?"Diese Woche ist sicher. Noch 1, dann wird dein Wappen grün.":wn===1?"Noch 1 Training, dann ist diese Woche sicher.":sr?"Noch 2 Trainings, dann läuft deine Serie weiter.":"2 Trainings in einer Woche starten deine Serie.")+"</p></div>"+punkte(wn)+"</section>";
+  let h='<section class="hi hero fit srk'+(wn>=4?" heiss":"")+'">'+(wn>=4?'<canvas class="feuer" width="120" height="68" aria-hidden="true"></canvas>':"")+'<div class="srf">'+flamme(sr>0)+"<b>"+sr+"</b></div><div><h2>"+(sr===1?"Woche":"Wochen")+" am Stück</h2>"+'<p class="sr1">'+(wn>=4?"Alles geschafft, und noch eins obendrauf.":wn===3?"Alles geschafft. Deine Woche ist fertig.":wn===2?"Deine Serie läuft weiter. Noch 1 Training, dann gehört dir das Wappen.":wn===1?sr?"Noch 1 Training, dann läuft deine Serie weiter. Bei 3 gibt es das Wappen.":"Noch 1 Training, dann startet deine Serie. Bei 3 gibt es das Wappen.":sr?"Noch 2 Trainings, dann läuft deine Serie weiter.":"2 Trainings in einer Woche starten deine Serie.")+"</p></div>"+punkte(wn)+"</section>";
   h+=vKraft();
-  h+='<section class="wpe"><h2 class="h2">Deine Wappen</h2>'+(W.length?"":"<p>Noch "+(2-wn)+(2-wn===1?" Training":" Trainings")+" diese Woche, dann hast du dein erstes.</p>")+'<div class="mz">'+golden(ids).reverse().map(y=>'<button class="md gm" data-a="feier" data-v="'+y.nr+'" aria-label="'+gname(y.nr)+', Feier noch mal ansehen"><div>'+goldwappen(y.nr)+"</div><b>"+gname(y.nr)+"</b><span>ab "+nice(y.m).slice(4)+"</span></button>").join("")+W.slice().reverse().slice(0,8).map(wtipp).join("")+'</div>'+(W.length>8?'<details class="alz"><summary><span>Alle Wappen</span><span>'+W.length+'</span></summary><div class="mz">'+W.slice(0,-8).reverse().map(wtipp).join("")+"</div></details>":"")+"</section>";
+  h+='<section class="wpe"><h2 class="h2">Deine Wappen</h2>'+(W.length?"":"<p>Noch "+(3-wn)+(3-wn===1?" Training":" Trainings")+" diese Woche, dann hast du dein erstes.</p>")+'<div class="mz">'+golden(ids).reverse().map(y=>'<button class="md gm" data-a="feier" data-v="'+y.nr+'" aria-label="'+gname(y.nr)+', Feier noch mal ansehen"><div>'+goldwappen(y.nr)+"</div><b>"+gname(y.nr)+"</b><span>ab "+nice(y.m).slice(4)+"</span></button>").join("")+W.slice().reverse().slice(0,8).map(wtipp).join("")+'</div>'+(W.length>8?'<details class="alz"><summary><span>Alle Wappen</span><span>'+W.length+'</span></summary><div class="mz">'+W.slice(0,-8).reverse().map(wtipp).join("")+"</div></details>":"")+"</section>";
   const bis=Math.max(52,nx+8),kommt=[];for(let q=nx;q<=bis;q++)kommt.push(q);
   h+='<section class="wpe"><h2 class="h2">Das kommt noch</h2><div class="mz">'+kommt.slice(0,9).map((q,i)=>wzu(q,i?"":x?"Nächste Woche":"Noch "+(2-wn)+(2-wn===1?" Training":" Trainings"))).join("")+'</div><details class="alz"><summary><span>Alle bis zum ganzen Jahr</span><span>+'+(kommt.length-9)+'</span></summary><div class="mz">'+kommt.slice(9).map(q=>wzu(q)).join("")+"</div></details></section>";
   h+='<section><h2 class="h2">Besondere Wappen</h2><div class="mz">'+Object.keys(BES).flatMap(k=>{const l=BES[k][1],d=l.filter(y=>st[k]>=y[0]),o=l.find(y=>st[k]<y[0]);return d.map(y=>'<div class="md"><div>'+wappen(BES[k][0],l.indexOf(y)+(k==="r"?1:3),kurz(y[0]),3)+"</div><b>"+y[1]+"</b><span>"+BES[k][2]+"</span></div>").concat(l.filter(y=>st[k]<y[0]).map(y=>'<div class="md zu"><div>'+wappen(BES[k][0],l.indexOf(y)+(k==="r"?1:3),kurz(y[0]),3)+"</div><b>"+y[1]+"</b><span>Noch "+zahl(y[0]-st[k])+"</span></div>"));}).join("")+"</div></section>";
@@ -712,7 +713,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798450971";
+const APPV="1798451381";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -767,10 +768,10 @@ const evNext=e=>'<div class="evt"><b>'+nice(e.day)+"</b><span>"+esc(e.title)+"<s
 /* Steht das Training auch im Kalender, gibt es nur einen Eintrag: die Uhrzeit aus dem Kalender, Nummer und Muskeln aus dem Plan (Kerim, 27.12.2026: Training stand am Montag doppelt). */
 const kTrain=e=>!e.nt&&!e.tr&&/^\s*(kraft)?(training|gym)\b/i.test(e.title||"");
 const trZeile=(b,g,e)=>'<div class="evt"><b>'+b+"</b><span>Training"+(g<4?" "+g:": Extra")+"<small>"+[e&&b!==e.time&&e.time?e.time+" Uhr":"",TMUS[g]||"",e&&e.loc?esc(e.loc):""].filter(Boolean).join(" · ")+"</small></span></div>";
-/* Kerim, 28.12.2026: Termine von heute lassen sich abhaken. Gemerkt wird nur der heutige Tag, nur auf dem Gerät; der Kalender selbst bleibt unverändert. Training hakt sich über „Training erledigt“ ab und braucht dafür einen Satz. */
-const ABK="plc-abgehakt",evKey=e=>(e.time||"")+"|"+(e.title||""),abLes=()=>{try{const o=JSON.parse(localStorage.getItem(ABK)||"null");return o&&o.t===today()&&Array.isArray(o.k)?o.k:[];}catch(e){return[];}},
+/* Kerim, 28.12.2026: Alles in der Liste lässt sich abhaken, auch was erst demnächst dran ist. Gemerkt wird je Termin mit Tag, nur auf dem Gerät, bis der Tag vorbei ist; der Kalender selbst bleibt unverändert. Kommende Trainings haben keinen Haken, die zählen erst am Tag selbst. Training hakt sich über „Training erledigt“ ab und braucht dafür einen Satz. */
+const ABK="plc-abgehakt",evKey=e=>e.day+"|"+(e.time||"")+"|"+(e.title||""),abLes=()=>{try{const o=JSON.parse(localStorage.getItem(ABK)||"null");return o&&Array.isArray(o.k)?o.k.map(x=>String(x)).map(x=>/^\d{4}-\d\d-\d\d\|/.test(x)?x:(o.t||"")+"|"+x).filter(x=>x.slice(0,10)>=today()):[];}catch(e){return[];}},
  trDone=()=>{const s=sess(today());return!!(s&&s.done);},evOk=e=>kTrain(e)?trDone():abLes().includes(evKey(e)),
- abTipp=k=>{const a=abLes(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);try{localStorage.setItem(ABK,JSON.stringify({t:today(),k:a}));}catch(e){}},
+ abTipp=k=>{const a=abLes(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);try{localStorage.setItem(ABK,JSON.stringify({k:a}));}catch(e){}},
  hak=(zeile,ok,akt,name)=>zeile.replace('<div class="evt">','<div class="evt hk'+(ok?" ok":"")+'">').replace(/<\/div>$/,()=>'<button class="tick'+(ok?" ok":"")+'" data-a="'+akt+'" data-v="'+esc(name[1])+'" aria-pressed="'+ok+'" aria-label="'+esc(name[0])+(ok?": erledigt":" abhaken")+'"><i>✓</i></button></div>');
 const evHtml=e=>'<div class="evt"><b>'+(e.time||"Ganztags")+"</b><span>"+esc(e.title)+(e.loc?"<small>"+esc(e.loc)+"</small>":"")+"</span></div>";
 const jEntries=d=>{const o=S.tagebuch[d];if(!o)return[];const a=(o.e||[]).slice();if(o.text&&o.text.trim())a.push({t:0,x:o.text.trim()});return a.sort((x,y)=>y.t-x.t);};
@@ -975,9 +976,61 @@ function brTick(){const on=!brDone();ui.brd=on?today():"";try{if(on)localStorage
 /* Das Briefing ist eine persönliche Nachricht an Kerim (seine Wünsche vom 25.12.2026): Vorn das Wetter und die Termine von heute. Dann, was er geschafft hat, und dass er stolz sein kann: höchstens ein Satz zum Sport, ein Satz aus einem anderen Bereich und ein Satz dazu, der natürlich klingen soll, damit sich kein Wort stapelt. Was er geschafft hat, rechnet die App aus seinen eigenen Einträgen auf dem Gerät, damit nichts behauptet wird, was nicht stimmt. Danach „etwas Schönes“: 1 bis 2 Sätze, die die tägliche Nachrichten-Aufgabe als Feld s in news.json schreibt (ausdrücklich nichts über Krieg, Gewalt oder Streit; fehlt es, fällt der Absatz weg). Am Ende in Limette ein Satz zum Stolz. Auswahl und Schluss wechseln jeden Tag. */
 const BWX={"Sonnig und klar":["wird es","sonnig und klar"],"Heiter":["wird es","heiter"],"Sonne und Wolken":["gibt es","Sonne und Wolken"],"Bedeckt":["bleibt es","bedeckt"],"Nebel":["ist es","neblig"],"Nieselregen":["nieselt es",""],"Regen":["regnet es",""],"Schnee":["schneit es",""],"Regenschauer":["gibt es","Regenschauer"],"Schneeschauer":["gibt es","Schneeschauer"],"Gewitter":["gibt es","Gewitter"],"Wolken":["ist es","bewölkt"]},
 /* Sätze, die so klingen sollen, wie man sie wirklich schreiben würde (Kerim, 25.12.2026: kein „Zwecksatz“, es darf Herz und Emojis haben). BMIT kommentiert etwas, das er geschafft hat, und steht nur dahinter. BOHNE steht für sich, wenn es nichts zu kommentieren gibt. Die 1 heißt dort: nur solange das Fachabi noch vor ihm liegt. Bei BEND (Schluss in Limette) heißt die 1: nur, wenn davor etwas Geschafftes steht. */
-BMIT=[["Und das alles neben der Schule. Unterschätz das nicht.",1],["Das sind keine riesigen Sprünge, aber es sind deine."],["Läuft bei dir gerade, auch wenn es sich nicht jeden Tag so anfühlt."],["Genau so sieht Dranbleiben aus."],["Vor einem Monat stand davon noch nichts da."],["Kleine Sachen, klar. Aber aus genau solchen wird am Ende was Großes."],["Merkst du selbst, oder? Da bewegt sich was."],["Andere nehmen sich so was zu Silvester vor. Du bist schon mittendrin."]],
-BOHNE=[["Du musst heute niemandem was beweisen. Auch dir nicht."],["Mach heute einfach das Nächste. Mehr braucht es nicht."],["Du bist gerade dabei, dir was aufzubauen. Stück für Stück."],["Das Fachabi nachzuholen traut sich nicht jeder. Du bist fast durch.",1],["Nicht jeder Tag muss laufen. Hauptsache, du machst morgen weiter."],["Gönn dir kurz den Blick zurück. Der lohnt sich bei dir."]],
-BEND=[["Das warst alles du. Stolz sein ist erlaubt. ❤️",1],["Sei ruhig mal stolz auf dich. ❤️"],["Du machst das gut, Kerim. ❤️"],["Du kannst stolz auf dich sein. ❤️"],["Du bist weiter, als du denkst. ❤️"],["Weiter so, Kerim. 💪"],["Darauf darfst du stolz sein. ✨",1],["Du kannst echt stolz auf dich sein. ❤️"]];
+BMIT=[["Und das alles neben der Schule. Unterschätz das nicht.",1],
+ ["Das sind keine riesigen Sprünge, aber es sind deine."],
+ ["Läuft bei dir gerade, auch wenn es sich nicht jeden Tag so anfühlt."],
+ ["Genau so sieht Dranbleiben aus."],
+ ["Vor einem Monat stand davon noch nichts da."],
+ ["Kleine Sachen, klar. Aber aus genau solchen wird am Ende was Großes."],
+ ["Andere nehmen sich so was zu Silvester vor. Du bist schon mittendrin."],
+ ["Hat dir keiner gesagt, dass du das musst. Du machst es trotzdem."],
+ ["Das summiert sich, auch wenn man es am einzelnen Tag kaum sieht."],
+ ["Klingt nach wenig, ist es aber nicht."],
+ ["Wer dich länger kennt, merkt das bestimmt schon."],
+ ["Dafür musste niemand hinter dir stehen und schieben."],
+ ["Und den Laden schmeißt du nebenbei auch noch."],
+ ["Das nimmst du mit, egal wie der Rest vom Tag wird."],
+ ["Vor ein paar Wochen hättest du das noch aufgeschoben."],
+ ["So wird aus einem Vorsatz eine Gewohnheit."],
+ ["Darauf lässt sich aufbauen."],
+ ["Ganz unaufgeregt durchgezogen, das mag ich."],
+ ["Kurz sacken lassen, dann weiter."],
+ ["Du hältst dein Wort dir selbst gegenüber. Das können nicht viele."],
+ ["Nichts davon war Glück."],
+ ["Dein Tempo passt. Bleib dabei."]],
+BOHNE=[["Du musst heute niemandem was beweisen. Auch dir nicht."],
+ ["Mach heute einfach das Nächste. Mehr braucht es nicht."],
+ ["Du bist gerade dabei, dir was aufzubauen. Stück für Stück."],
+ ["Das Fachabi nachzuholen traut sich nicht jeder. Du bist fast durch.",1],
+ ["Nicht jeder Tag muss laufen. Hauptsache, du machst morgen weiter."],
+ ["Gönn dir kurz den Blick zurück. Der lohnt sich bei dir."],
+ ["Heute reicht eine Sache, die du wirklich fertig machst."],
+ ["Ein ruhiger Tag ist auch ein guter Tag."],
+ ["Fang mit dem Leichtesten an, der Rest kommt hinterher."],
+ ["Du darfst dir auch mal Zeit lassen."],
+ ["Irgendwas wird heute gut. Halt die Augen offen."],
+ ["Trink erst mal in Ruhe deinen Kaffee."]],
+BEND=[["Das warst alles du. Stolz sein ist erlaubt. ❤️",1],
+ ["Sei ruhig mal stolz auf dich. ❤️"],
+ ["Du machst das gut, Kerim. ❤️"],
+ ["Du bist weiter, als du denkst. ❤️"],
+ ["Weiter so, Kerim. 💪"],
+ ["Darauf darfst du stolz sein. ✨",1],
+ ["Hab einen guten Tag, Kerim. ❤️"],
+ ["Ich freu mich für dich. ❤️",1],
+ ["Mach dir einen schönen Tag. ✨"],
+ ["Auf dich ist Verlass. 💪"],
+ ["Schön, dass du dranbleibst. ❤️",1],
+ ["Klopf dir ruhig mal auf die Schulter. 💪",1],
+ ["Heute wird deiner. ✨"],
+ ["Bleib genau so, wie du bist. ❤️"],
+ ["Du hast das im Griff. 💪"],
+ ["Pass gut auf dich auf. ❤️"]];
+/* Kerim, 28.12.2026: nicht jeden Tag dieselben Sätze. brNeu nimmt den ersten passenden Satz ab dem Tagesplatz, der in den letzten 30 Tagen nicht im Briefing stand (nachzulesen in der Ablage brAlle; Zahlen und Namen in „…“ zählen beim Vergleich nicht). Sind alle dran gewesen, kommt der, der am längsten her ist. */
+const brNorm=x=>String(x).replace(/„[^“]*“/g,"„“").replace(/\d+([.,]\d+)?/g,"#").toLowerCase();
+function brNeu(a,k,ok){if(!a.length)return"";const t=today(),al=brAlle(),alt=Object.keys(al).filter(d=>d<t&&d>=add(t,-30)).map(d=>[d,brNorm([].concat(al[d].p||[],al[d].e||"").join(" "))]),
+  zul=x=>alt.reduce((m,y)=>y[1].includes(brNorm(x))&&y[0]>m?y[0]:m,""),r=a.map((_,i)=>a[(((k+i)%a.length)+a.length)%a.length]).map((x,i)=>({x,i,z:zul(x),n:ok&&!ok(x)?1:0}));
+  r.sort((p,q)=>p.n-q.n||(p.z<q.z?-1:p.z>q.z?1:p.i-q.i));return r[0].x;}
 /* Der Anfang: Wetter und Termine von heute. */
 function brHeute(){const t=today(),f=S.feed[t],w=f&&f.w,a=[],d=new Date(),hm=pad(d.getHours())+":"+pad(d.getMinutes()),ohne=x=>String(x).replace(/[.!?…\s]+$/,"");
   if(w){const g=w.min!==null&&w.max!==null?(w.min===w.max?"bei "+w.max+" Grad":"bei "+w.min+" bis "+w.max+" Grad"):w.max!==null?"bei bis zu "+w.max+" Grad":"",ort=w.ort||ORT,v=BWX[w.text],k=wxKind(w);
@@ -989,18 +1042,24 @@ function brHeute(){const t=today(),f=S.feed[t],w=f&&f.w,a=[],d=new Date(),hm=pad
   return a;}
 /* Was wirklich in den Einträgen steht: ein Satz zum Sport (oder keiner) und die Sätze aus den anderen Bereichen. */
 function brFacts(){const t=today(),g=add(t,-1),m=mon(t),L=live(),s=sess(t),gest=L.includes(g),wk=L.filter(id=>id>=m&&id<=add(m,6)).length,ziel=wk>=3?", damit steht dein Wochenziel.":".",andere=[];
-  const W=geschafft(L),x=W[W.length-1],akt=x&&x.m===m?x:null,gd=wk>=4?golden(L).length:0,nm=gd?gname(gd):akt?wname(akt.nr):"",wo=t.charCodeAt(9)%3;
-  const sport=gd?["Vier Trainings in einer Woche, geplant waren drei. Dafür gehört dir jetzt das goldene Wappen „"+nm+"“. 👑","Du hast diese Woche einen draufgelegt: „"+nm+"“ in Gold ist deins. 👑","Drei waren der Plan, vier hast du gemacht. „"+nm+"“ glänzt in deiner Sammlung. 👑"][wo]
-    :wk===3?["Drei von drei: Du hast deine Trainingswoche voll gemacht und dir das Wappen „"+nm+"“ geholt. 🏅","Dein neues Wappen heißt „"+nm+"“. Dafür warst du dreimal im Gym, genau wie geplant. 🏅","Deine Trainingswoche ist komplett, und „"+nm+"“ hängt in deiner Sammlung. 🏅"][wo]
-    :wk===2?(gest?"Gestern warst du wieder im Gym":"Zweimal warst du diese Woche schon im Gym")+", das Wappen „"+nm+"“ hast du damit sicher. Beim nächsten Mal wird es grün."
-    :wk===1?(s&&cnt(s)?"Heute warst du schon trainieren. Noch einmal diese Woche, dann gehört dir das nächste Wappen.":gest?"Gestern warst du im Gym, ein guter Anfang für diese Woche.":"Einmal warst du diese Woche schon im Gym.")
-    :x&&x.m===add(m,-7)?(x.st===3?"Letzte Woche hast du dir das Wappen „"+wname(x.nr)+"“ geholt. Das nimmt dir keiner mehr. 🏅":"Das Wappen „"+wname(x.nr)+"“ von letzter Woche gehört dir für immer. 🏅"):L.length?"Seit dem Start warst du "+(L.length===1?"einmal":L.length+"-mal")+" im Gym.":"";
+  const W=geschafft(L),x=W[W.length-1],akt=x&&x.m===m?x:null,gd=wk>=4?golden(L).length:0,nm=gd?gname(gd):akt?wname(akt.nr):"";
+  const T=Math.round(dt(t).getTime()/864e5),heuteT=s&&cnt(s),N="„"+nm+"“",vor=x&&x.m===add(m,-7)?"„"+wname(x.nr)+"“":"";
+  /* Das Wappen gibt es für 3 Trainings in einer Woche, vorher wird nichts versprochen. */
+  const sport=brNeu(gd?["Vier Trainings in einer Woche, geplant waren drei. Dafür gehört dir jetzt das goldene Wappen "+N+". 👑","Du hast diese Woche einen draufgelegt: "+N+" in Gold ist deins. 👑","Drei waren der Plan, vier hast du gemacht. "+N+" glänzt in deiner Sammlung. 👑"]
+    :wk===3?["Drei von drei: Du hast deine Trainingswoche voll gemacht und dir das Wappen "+N+" geholt. 🏅","Dein neues Wappen heißt "+N+". Dafür warst du dreimal im Gym, genau wie geplant. 🏅","Deine Trainingswoche ist komplett, und "+N+" hängt in deiner Sammlung. 🏅","Dreimal trainiert, Woche voll. "+N+" gehört jetzt dir. 🏅"]
+    :wk===2?(heuteT?["Heute war schon Training Nummer zwei. Noch einmal diese Woche, dann gehört dir das nächste Wappen.","Zwei von drei sind geschafft, das zweite Training gerade erst heute.","Das zweite Training der Woche hast du heute abgehakt. Eins fehlt noch bis zum Wappen."]
+      :["Zweimal warst du diese Woche schon im Gym. Noch einmal, dann gehört dir das nächste Wappen.","Zwei von drei Trainings stehen. Eins fehlt noch bis zum Wappen.",...(gest?["Gestern warst du wieder im Gym, damit sind es zwei von drei.","Nach dem Training gestern fehlt dir nur noch eins für die volle Woche."]:["Ein Training fehlt dir noch für die volle Woche.","Zwei Einheiten sind im Kasten, die dritte macht die Woche rund."])])
+    :wk===1?(heuteT?["Heute warst du schon trainieren. Das erste von drei Trainings diese Woche ist geschafft.","Das Training für heute hast du schon hinter dir. Starker Start in die Woche.","Eins von drei steht, und das hast du heute gleich erledigt.","Im Gym warst du heute schon. Noch zweimal diese Woche, dann gehört dir das nächste Wappen."]
+      :gest?["Gestern warst du im Gym, ein guter Anfang für diese Woche.","Das erste Training der Woche hast du seit gestern in der Tasche.","Seit gestern steht es eins von drei."]
+      :["Einmal warst du diese Woche schon im Gym.","Ein Training der Woche steht schon, zwei kommen noch.","Eins von drei Trainings ist geschafft."])
+    :vor?(x.st===3?["Letzte Woche hast du dir das Wappen "+vor+" geholt. Das nimmt dir keiner mehr. 🏅","Deine letzte Trainingswoche war voll, "+vor+" hängt in der Sammlung. 🏅","Dreimal Gym letzte Woche, dafür gab es "+vor+". Jetzt geht es von vorn los. 🏅"]:["Das Wappen "+vor+" von letzter Woche gehört dir für immer. 🏅","Letzte Woche kam "+vor+" in deine Sammlung. 🏅"])
+    :L.length?(z=>["Seit dem Start warst du "+z+" im Gym.","Insgesamt warst du schon "+z+" trainieren.","In deinem Trainingsbuch stehst du inzwischen "+z+"."])(L.length===1?"einmal":L.length+"-mal"):[],T);
   let b=null;for(const k of Object.keys(EX)){const ids=L.filter(id=>(S.sessions[id].log[k]||[]).some(x=>x.w>0));if(ids.length<2)continue;const top=id=>Math.max(...S.sessions[id].log[k].map(x=>x.w||0)),a0=top(ids[0]),b0=top(ids[ids.length-1]);if(b0>a0&&(!b||(b0-a0)/a0>b.q))b={k,a:a0,b:b0,q:(b0-a0)/a0};}
   if(b)andere.push("Bei „"+EX[b.k].n+"“ schaffst du inzwischen "+fmt(b.b)+" statt "+fmt(b.a)+" Kilo.");
   const jd=jDays();if(jd.includes(t))andere.push("Ins Journal hast du auch schon geschrieben.");else if(jd.includes(g))andere.push("Im Journal steht ein frischer Eintrag von dir.");else if(jd.length>=3)andere.push("An "+jd.length+" Tagen hast du schon ins Journal geschrieben.");
   const dn=things().filter(x=>x.done&&x.done>=m&&x.done<=t).length;if(dn)andere.push("Seit Montag hast du "+(dn===1?"eine Sache":dn+" Sachen")+" abgehakt.");
   const ps=projs().reduce((n,p)=>n+(p.steps||[]).filter(x=>x.done).length,0);if(ps)andere.push(ps===1?"In deinen Projekten ist ein Schritt erledigt.":"In deinen Projekten sind "+ps+" Schritte erledigt.");
-  const ab=daysTo(ABI),abi=ab>1?"Noch "+ab+" Tage, dann hast du dein Fachabi.":ab===1?"Morgen ist dein Fachabi-Tag.":ab===0?"Heute ist dein Fachabi-Tag.":"";
+  const ab=daysTo(ABI),abi=ab>1?brNeu(["Noch "+ab+" Tage, dann hast du dein Fachabi.","Bis zum Fachabi sind es noch "+ab+" Tage.","In "+ab+" Tagen ist das Fachabi geschafft."],T):ab===1?"Morgen ist dein Fachabi-Tag.":ab===0?"Heute ist dein Fachabi-Tag.":"";
   return{sport,andere,abi};}
 function brMsg(k){const f=brFacts(),ab=daysTo(ABI),at=(a,i)=>a[((i%a.length)+a.length)%a.length],heute=brHeute(),ich=[],rest=f.andere.concat(f.abi||[]),klein=x=>x.charAt(0).toLowerCase()+x.slice(1);
   if(f.sport)ich.push(f.sport);for(let i=ich.length;i<2&&rest.length;i++)ich.push(rest.splice(((k+i)%rest.length+rest.length)%rest.length,1)[0]);
@@ -1008,11 +1067,11 @@ function brMsg(k){const f=brFacts(),ab=daysTo(ABI),at=(a,i)=>a[((i%a.length)+a.l
   p.push(kopf.length?"Kerim, "+klein(kopf[0])+(kopf.length>1?" "+kopf.slice(1).join(" "):""):"Kerim, kurz für dich:");
   /* Der allgemeine Satz darf kein Hauptwort wiederholen, das davor schon steht (Fachabi, gestern, Projekte, Schritte …): der erste passende ab dem Tagesplatz. */
   const leer=new Set("deine deinen deinem deiner diese dieser diesem schon nicht heute alles einen einem einer".split(" ")),key=x=>(x.toLowerCase().match(/[a-zäöüß]{5,}/g)||[]).filter(w=>!leer.has(w)).map(w=>w.slice(0,6)),vor=new Set(key(kopf.concat(ich).join(" ")));
-  let al="";for(let i=0;i<gen.length&&!al;i++){const c=at(gen,k+i);if(!key(c).some(w=>vor.has(w)))al=c;}
+  const al=brNeu(gen,k,c=>!key(c).some(w=>vor.has(w)));
   /* Der Kommentar gehört zu dem, was er geschafft hat; das Fachabi steht danach. */
-  p.push(ich.filter(x=>x!==f.abi).concat(al||at(gen,k),ich.filter(x=>x===f.abi)).join(" "));
+  p.push(ich.filter(x=>x!==f.abi).concat(al,ich.filter(x=>x===f.abi)).join(" "));
   const so=solo();if(so)newsLocal();if(so&&NS.s&&ymd(new Date(NS.at))===today())p.push("Und etwas Schönes: "+NS.s);
-  return{p,end:at(BEND.filter(x=>hat||!x[1]).map(x=>x[0]),k)};}
+  return{p,end:brNeu(BEND.filter(x=>hat||!x[1]).map(x=>x[0]),k)};}
 const BOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function heroStart(k,h){const t=today();if(ui.bpd!==t){ui.bpd=t;ui.bp=null;}const done=brDone();if((ui.bp||(done?"g":"b"))==="g")return zenBox();
   const m=brMsg(k);brMerk(t,m);
@@ -1040,12 +1099,12 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   else if(ev.length)o+='<div class="exs">'+ev.map(e=>hak(e===kH?trZeile(e.time||"Heute",suggest(t),e):evHtml(e),evOk(e),kTrain(e)?"trhak":"evhak",[e.title||"Termin",evKey(e)])).join("")+"</div>";
   else o+='<p class="sub">Heute steht kein Termin im Kalender.'+(ev2.length?"":kal?" Auch in den nächsten 30 Tagen nicht.":" Auch in den nächsten 7 Tagen nicht. Die App liest den Kalender deines Gmail-Kontos. Termine aus der Apple-Kalender-App erscheinen, wenn sie dort im Gmail-Kalender liegen.")+"</p>";
   if(du.length)o+='<div class="exs">'+du.slice(0,6).map(x=>'<div class="thing hd" data-x="'+x.id+'"><button class="tick" data-a="tick" data-v="'+x.id+'" aria-label="'+esc(x.name)+' abhaken"><i>✓</i></button><span class="name">'+esc(x.name)+"<small>"+x.area+'</small></span><span class="due now">'+dueTxt(x.due)+"</span></div>").join("")+"</div>";
-  const nt=nTags(),nh=nt.filter(n=>n.tag<=t),nw=add(t,7);if(nh.length)o+='<div class="exs">'+nh.map(nEvt).join("")+"</div>";
+  const nt=nTags(),nh=nt.filter(n=>n.tag<=t&&!nWeg(n)),nw=add(t,7);if(nh.length)o+='<div class="exs">'+nh.map(nHak).join("")+"</div>";
   const tr=nt.filter(n=>n.tag>t&&n.tag<=nw).map(n=>({day:n.tag,time:"",nt:n}));for(let i=1;i<=7;i++){const x=add(t,i);if(isTrain(x)){const e=ev2.find(y=>y.day===x&&kTrain(y));tr.push({day:x,time:e&&e.time||"",tr:planTag(x),kal:e});}}
   if(offen&&!kH){const g=suggest(t);o+='<div class="exs">'+hak(trZeile("Heute",g,null),false,"trhak",["Training",""])+"</div>";}
   if(!(s&&s.done)&&((s&&cnt(s))||isTrain(t)))o+='<button class="btn fill block" data-a="tab" data-v="sport">'+(s&&cnt(s)?"Training weitermachen":"Training starten")+"</button>";
   const nx=ev2.filter(e=>!tr.some(x=>x.kal===e)).concat(tr).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:(a.kal||b.kal)&&a.time&&b.time?(a.time<b.time?-1:1):0);
-  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nEvt(e.nt):e.tr?trZeile(nice(e.day),e.tr,e.kal):evNext(e)).join("")+"</div>";
+  if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nHak(e.nt):e.tr?trZeile(nice(e.day),e.tr,e.kal):kTrain(e)?evNext(e):hak(evNext(e),evOk(e),"evhak",[e.title||"Termin",evKey(e)])).join("")+"</div>";
   if(kal){const kt=KAL.at?new Date(KAL.at):null;o+='<p class="kst"><span>'+(KAL.err&&F.cal?"Kalender gerade nicht erreichbar. ":"")+(kt?"Kalender: Stand "+(ymd(kt)===t?"":nice(ymd(kt))+", ")+pad(kt.getHours())+":"+pad(kt.getMinutes())+" Uhr":"Kalender")+'</span><button class="kre" data-a="kalre"'+(KAL.busy?" disabled":"")+">"+(KAL.busy?"Lädt …":"Aktualisieren")+"</button></p>";}
   o+='<button class="link" data-a="sub" data-v="planen">Erinnerungen und Projekte</button></section>';
   const so=solo();if(so)newsLocal();const na=so?NS.n:f?f.n:[];
@@ -1460,6 +1519,10 @@ async function postHol(force){const k=postKey(),now=Date.now();if(!k||PO.busy||!
     if(ch)render(true);}catch(e){}PO.busy=false;return ok;}
 const nOpen=n=>(n.lines||[]).filter(x=>x.k&&!x.d).length,nTags=()=>notes().filter(n=>n.tag&&(nOpen(n)||!(n.lines||[]).some(x=>x.k)));
 const nEvt=n=>{const l=(n.lines||[]).filter(x=>x.k),o=nOpen(n),t=today();return'<button class="evt evb" data-a="nopen" data-v="'+n.id+'"><b>'+(n.tag<=t?"Heute":nice(n.tag))+"</b><span>"+(isEk(n)?'<em class="ekw">Einkaufsliste</em>':esc(n.text.trim().split("\n")[0].slice(0,80)))+" ›<small>"+(l.length?(o===l.length?l.length+(l.length===1?" Sache":" Sachen"):"Noch "+o+" von "+l.length):"Notiz")+"</small></span>"+"</button>";};
+/* Kerim, 28.12.2026: Auch Einkaufsliste und Notizen von heute (auch kommende) lassen sich auf Start abhaken. Das Abhaken gilt für die ganze Liste und lässt die einzelnen Sachen, wie sie sind. Gemerkt wird der Tag: Heute steht sie durchgestrichen da, ab morgen nicht mehr, außer die Liste bekommt ein neues Datum. */
+const NFK="plc-listen-fertig",nfLes=()=>{try{const o=JSON.parse(localStorage.getItem(NFK)||"null");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return{};}},nFert=n=>{const d=nfLes()[n.id];return typeof d==="string"&&d>=n.tag?d:"";},nWeg=n=>{const d=nFert(n);return!!d&&d<today();},
+ nfTipp=id=>{const n=notes().find(x=>x.id===id);if(!n)return;const o=nfLes();if(nFert(n))delete o[id];else o[id]=n.tag>today()?n.tag:today();for(const k of Object.keys(o))if(!S.notizen[k]||S.notizen[k].deleted)delete o[k];try{localStorage.setItem(NFK,JSON.stringify(o));}catch(e){}},
+ nHak=n=>{const ok=!!nFert(n),na=isEk(n)?"Einkaufsliste":n.text.trim().split("\n")[0].slice(0,80)||"Notiz";return'<div class="hkn'+(ok?" ok":"")+'">'+nEvt(n)+'<button class="tick'+(ok?" ok":"")+'" data-a="nhak" data-v="'+n.id+'" aria-pressed="'+ok+'" aria-label="'+esc(na)+(ok?": erledigt":" abhaken")+'"><i>✓</i></button></div>';};
 async function einrichten(txt){const m=LINKRE.exec(txt||"");if(!m)return null;let key="",kid="";
   if(m[1]==="einrichten"){const p=m[2].split(".");if(p.length!==2||!p[0]||!p[1])return{bad:true,kal:false,data:false,note:"Der Link ist nicht vollständig. Kopiere ihn bitte noch einmal ganz."};key=p[0];kid=p[1];}else if(m[1]==="umzug")key=m[2];else kid=m[2];
   if(m[1]==="post"){if(key=m[2],key.length<43)return{bad:true,kal:false,data:false,only:"post",note:"Der Link ist nicht vollständig. Kopiere ihn bitte noch einmal ganz."};const alt=postKey();try{localStorage.setItem(POSTK,key);}catch(e){}const g=await postHol(true);if(!g)try{if(alt)localStorage.setItem(POSTK,alt);else localStorage.removeItem(POSTK);}catch(e){}return{bad:!g,kal:false,data:g,only:"post",note:g?"Verbunden. Deine Einkaufsliste steht jetzt auf Start und in den Notizen.":"Das hat gerade nicht geklappt. Prüfe die Verbindung und versuche es noch einmal."};}
@@ -1840,6 +1903,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="chatdel"){ui.del="chat";render();down();}
   else if(a==="chatyes"){for(const x of msgs()){S.chat[x.id]={deleted:true,u:0};touch("chat",x.id);}ui.del=null;bErr="";render();}
   else if(a==="sub"){if(!v&&ui.from==="alles"){ui.tab="alles";ui.sub=null;}else{ui.tab="start";ui.sub=SUBS.includes(v)?v:null;}ui.from=null;ui.add=false;ui.padd=false;ui.del=null;render();$("#main").scrollTop=ui.sub==="coach"?1e9:0;}
+  else if(a==="nhak"){nfTipp(v);const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="evhak"){abTipp(v);const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="trhak"){const s=sess(today());if(s&&cnt(s)){if(s.done)delete s.done;else{s.done=true;ui.rest=null;ui.pick=null;}ui.note=null;touch("sessions",today());const y=$("#main").scrollTop;render();$("#main").scrollTop=y;if(s.done)fest();}else{ui.tab="sport";ui.sub=null;ui.sport="training";ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();$("#main").scrollTop=1e9;}}
   else if(a==="xl"){ui.xl=XL.some(x=>x[0]===v)?v:null;ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
