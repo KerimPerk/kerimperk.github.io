@@ -187,6 +187,7 @@ details ul{margin:8px 0;padding:0;list-style:none;font-size:14.5px;color:var(--m
 .alz{border-top:1.5px solid var(--line);padding-bottom:0}.alz .ger{margin:16px 0 8px}
 .bl li{display:flex;flex-direction:column;padding:6px 0}.bl li b{color:var(--ink);font-weight:600}
 .evb{width:100%;text-align:left;font:inherit;color:inherit;background:none;border-width:1.5px 0 0;border-radius:0;cursor:pointer}
+.evt.hk{grid-template-columns:76px 1fr 44px;align-items:center}.evt.hk .tick{margin:-8px -9px -8px 0;justify-self:end}.evt.hk.ok b,.evt.hk.ok span{color:var(--muted);text-decoration:line-through}.evt.hk.ok small{text-decoration:none}
 .evt span{font-weight:500;overflow-wrap:anywhere}.evt small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .tools button{min-height:40px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-size:15px;font-weight:600}
@@ -711,7 +712,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798450840";
+const APPV="1798450971";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -754,7 +755,7 @@ setInterval(clock,10000);
 const GREET=[["Hi ","."],["Hallo ",", wie geht’s?"],["Was geht, ","?"],["Wie isses heute, ","?"],["Na, ","?"],["Hey ",", was steht an?"],["Alles klar bei dir, ","?"],["Schön, dass du da bist, ","."]],HI=GREET[Math.floor(Math.random()*GREET.length)];
 const SPRUCH=["Atme aus. Du musst das nicht alles heute lösen.","Langsam ist auch ein Tempo.","Du darfst stolz sein, bevor du fertig bist.","Ruhe ist kein Stillstand.","Ein guter Tag braucht nur einen guten nächsten Schritt.","Du bist nicht zu spät dran. Du bist auf deinem Weg.","Was heute nicht klappt, ist morgen ein neuer Versuch.","Du musst heute nicht alles schaffen. Nur das Nächste.","Hingehen zählt. Der Rest kommt von allein.","Klein anfangen ist auch anfangen.","Fertig schlägt perfekt.","Eine Sache nach der anderen.","Was du heute erledigst, nervt dich morgen nicht mehr.","Dranbleiben ist langweilig. Genau deshalb wirkt es.","Erst das Schwere, dann der Kaffee.","Du bist weiter als vor einem Monat.","Mach es ruhig schlecht. Aber mach es.","Zehn Minuten reichen, um anzufangen.","Heute zählt, was du tust, nicht, was du planst.","Pause ist kein Rückschritt.","Sag Nein, wo du Nein meinst."];
 function overview(){const t=today(),L=[];if(!loaded("dinge")||!loaded("sessions"))return"Ich lade gerade deine Einträge.";
-  const n=dueNow().length+(F.cal?F.cal.filter(e=>e.day===t).length:0);L.push(n>1?"Heute sind "+n+" Sachen dran.":n?"Heute ist eine Sache dran.":"Heute steht nichts Festes an.");
+  const he=F.cal?F.cal.filter(e=>e.day===t):[],n=dueNow().length+he.filter(e=>!evOk(e)).length;L.push(!n&&he.length?"Für heute ist alles abgehakt.":n>1?"Heute sind "+n+" Sachen dran.":n?"Heute ist eine Sache dran.":"Heute steht nichts Festes an.");
   const s=sess(t);if(s&&cnt(s))L.push(s.done?"Dein Training für heute ist erledigt.":"Dein Training für heute ist angefangen.");
   else if(isTrain(t))L.push("Heute ist Training dran.");
   else{let x=null;for(let i=1;i<=7&&!x;i++)if(isTrain(add(t,i)))x=add(t,i);if(x)L.push("Nächstes Training: "+nice(x));}
@@ -766,6 +767,11 @@ const evNext=e=>'<div class="evt"><b>'+nice(e.day)+"</b><span>"+esc(e.title)+"<s
 /* Steht das Training auch im Kalender, gibt es nur einen Eintrag: die Uhrzeit aus dem Kalender, Nummer und Muskeln aus dem Plan (Kerim, 27.12.2026: Training stand am Montag doppelt). */
 const kTrain=e=>!e.nt&&!e.tr&&/^\s*(kraft)?(training|gym)\b/i.test(e.title||"");
 const trZeile=(b,g,e)=>'<div class="evt"><b>'+b+"</b><span>Training"+(g<4?" "+g:": Extra")+"<small>"+[e&&b!==e.time&&e.time?e.time+" Uhr":"",TMUS[g]||"",e&&e.loc?esc(e.loc):""].filter(Boolean).join(" · ")+"</small></span></div>";
+/* Kerim, 28.12.2026: Termine von heute lassen sich abhaken. Gemerkt wird nur der heutige Tag, nur auf dem Gerät; der Kalender selbst bleibt unverändert. Training hakt sich über „Training erledigt“ ab und braucht dafür einen Satz. */
+const ABK="plc-abgehakt",evKey=e=>(e.time||"")+"|"+(e.title||""),abLes=()=>{try{const o=JSON.parse(localStorage.getItem(ABK)||"null");return o&&o.t===today()&&Array.isArray(o.k)?o.k:[];}catch(e){return[];}},
+ trDone=()=>{const s=sess(today());return!!(s&&s.done);},evOk=e=>kTrain(e)?trDone():abLes().includes(evKey(e)),
+ abTipp=k=>{const a=abLes(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);try{localStorage.setItem(ABK,JSON.stringify({t:today(),k:a}));}catch(e){}},
+ hak=(zeile,ok,akt,name)=>zeile.replace('<div class="evt">','<div class="evt hk'+(ok?" ok":"")+'">').replace(/<\/div>$/,()=>'<button class="tick'+(ok?" ok":"")+'" data-a="'+akt+'" data-v="'+esc(name[1])+'" aria-pressed="'+ok+'" aria-label="'+esc(name[0])+(ok?": erledigt":" abhaken")+'"><i>✓</i></button></div>');
 const evHtml=e=>'<div class="evt"><b>'+(e.time||"Ganztags")+"</b><span>"+esc(e.title)+(e.loc?"<small>"+esc(e.loc)+"</small>":"")+"</span></div>";
 const jEntries=d=>{const o=S.tagebuch[d];if(!o)return[];const a=(o.e||[]).slice();if(o.text&&o.text.trim())a.push({t:0,x:o.text.trim()});return a.sort((x,y)=>y.t-x.t);};
 const jDays=()=>Object.keys(S.tagebuch).filter(d=>jEntries(d).length).sort().reverse();
@@ -1031,12 +1037,12 @@ function vStart(){const t=today(),h=new Date().getHours(),du=dueNow(),f=S.feed[t
   else if(kal&&!F.cal)o+=KAL.err&&!KAL.busy?'<p class="note bad">Dein Kalender ist gerade nicht erreichbar. Tippe unten auf Aktualisieren.</p>':'<p class="sub">Termine laden …</p>';
   else if(F.calErr&&!F.cal)o+='<p class="note bad">'+esc(mErr(F.calErr,"Google Kalender"))+"</p>";
   else if(!ev)o+='<p class="sub">Termine laden …</p>';
-  else if(ev.length)o+='<div class="exs">'+ev.map(e=>e===kH?trZeile(e.time||"Heute",suggest(t),e):evHtml(e)).join("")+"</div>";
+  else if(ev.length)o+='<div class="exs">'+ev.map(e=>hak(e===kH?trZeile(e.time||"Heute",suggest(t),e):evHtml(e),evOk(e),kTrain(e)?"trhak":"evhak",[e.title||"Termin",evKey(e)])).join("")+"</div>";
   else o+='<p class="sub">Heute steht kein Termin im Kalender.'+(ev2.length?"":kal?" Auch in den nächsten 30 Tagen nicht.":" Auch in den nächsten 7 Tagen nicht. Die App liest den Kalender deines Gmail-Kontos. Termine aus der Apple-Kalender-App erscheinen, wenn sie dort im Gmail-Kalender liegen.")+"</p>";
   if(du.length)o+='<div class="exs">'+du.slice(0,6).map(x=>'<div class="thing hd" data-x="'+x.id+'"><button class="tick" data-a="tick" data-v="'+x.id+'" aria-label="'+esc(x.name)+' abhaken"><i>✓</i></button><span class="name">'+esc(x.name)+"<small>"+x.area+'</small></span><span class="due now">'+dueTxt(x.due)+"</span></div>").join("")+"</div>";
   const nt=nTags(),nh=nt.filter(n=>n.tag<=t),nw=add(t,7);if(nh.length)o+='<div class="exs">'+nh.map(nEvt).join("")+"</div>";
   const tr=nt.filter(n=>n.tag>t&&n.tag<=nw).map(n=>({day:n.tag,time:"",nt:n}));for(let i=1;i<=7;i++){const x=add(t,i);if(isTrain(x)){const e=ev2.find(y=>y.day===x&&kTrain(y));tr.push({day:x,time:e&&e.time||"",tr:planTag(x),kal:e});}}
-  if(offen&&!kH){const g=suggest(t);o+='<div class="exs"><div class="evt"><b>Heute</b><span>Training'+(g<4?" "+g:": Extra")+(TMUS[g]?"<small>"+TMUS[g]+"</small>":"")+"</span></div></div>";}
+  if(offen&&!kH){const g=suggest(t);o+='<div class="exs">'+hak(trZeile("Heute",g,null),false,"trhak",["Training",""])+"</div>";}
   if(!(s&&s.done)&&((s&&cnt(s))||isTrain(t)))o+='<button class="btn fill block" data-a="tab" data-v="sport">'+(s&&cnt(s)?"Training weitermachen":"Training starten")+"</button>";
   const nx=ev2.filter(e=>!tr.some(x=>x.kal===e)).concat(tr).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:(a.kal||b.kal)&&a.time&&b.time?(a.time<b.time?-1:1):0);
   if(nx.length)o+='<p class="rub lm">Demnächst</p><div class="exs">'+nx.map(e=>e.nt?nEvt(e.nt):e.tr?trZeile(nice(e.day),e.tr,e.kal):evNext(e)).join("")+"</div>";
@@ -1834,6 +1840,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="chatdel"){ui.del="chat";render();down();}
   else if(a==="chatyes"){for(const x of msgs()){S.chat[x.id]={deleted:true,u:0};touch("chat",x.id);}ui.del=null;bErr="";render();}
   else if(a==="sub"){if(!v&&ui.from==="alles"){ui.tab="alles";ui.sub=null;}else{ui.tab="start";ui.sub=SUBS.includes(v)?v:null;}ui.from=null;ui.add=false;ui.padd=false;ui.del=null;render();$("#main").scrollTop=ui.sub==="coach"?1e9:0;}
+  else if(a==="evhak"){abTipp(v);const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+  else if(a==="trhak"){const s=sess(today());if(s&&cnt(s)){if(s.done)delete s.done;else{s.done=true;ui.rest=null;ui.pick=null;}ui.note=null;touch("sessions",today());const y=$("#main").scrollTop;render();$("#main").scrollTop=y;if(s.done)fest();}else{ui.tab="sport";ui.sub=null;ui.sport="training";ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();$("#main").scrollTop=1e9;}}
   else if(a==="xl"){ui.xl=XL.some(x=>x[0]===v)?v:null;ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="xg"){if(!XG.some(x=>x[0]===v))return;const g=ui.xg||(ui.xg={}),w=((g[v]||0)+1)%3;if(w)g[v]=w;else delete g[v];ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="xgo"){if(!ui.xl)return;const t=today(),p=xPlan(ui.xl,ui.xg||{},xDone(t));if(!p.length){ui.xnote="Du hast überall starken Muskelkater. Heute ist eine Pause die bessere Wahl.";render();return;}let s=sess(t);if(!s)s=S.sessions[t]={day:4,log:{},u:0};s.day=4;s.x=p;ui.day=4;ui.mini=false;ui.pick=null;ui.xnote="";touch("sessions",t);render();$("#main").scrollTop=0;}
