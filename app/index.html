@@ -106,6 +106,7 @@ section.hi>.ta{width:calc(100% - 5px);box-shadow:var(--sh)}section.hi>.ta:focus{
 .days{display:flex;gap:5px;overflow-x:auto;padding:0 3px 3px 0}
 .days button{min-height:48px;padding:4px 7px;line-height:1.2;flex:1 0 auto;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
 .days button small{display:block;margin-top:-1px;font-size:12px;font-weight:500;opacity:.75}
+.days button.ok{background:var(--lime);color:var(--ink)}.days button.ok small{opacity:1;font-weight:700}
 .days button[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:calc(100% - 3px);padding:4px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:var(--sh2)}
 .seg button{min-height:38px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted)}
@@ -465,7 +466,7 @@ function sync(){const p=COLS.reduce((a,n)=>a+dirty[n].size,0)+Object.values(wr).
 const cnt=s=>s&&s.log?Object.values(s.log).reduce((n,a)=>n+a.length,0):0;
 const live=()=>Object.keys(S.sessions).filter(id=>!S.sessions[id].deleted&&cnt(S.sessions[id])).sort();
 const sess=id=>{const s=S.sessions[id];return s&&!s.deleted?s:null;};
-function suggest(t){const s=sess(t);if(s&&s.done)return naechster(t);if(s&&(cnt(s)||s.fin||s.x))return s.day;if(t==="2026-12-24")return 4;const p=planTag(t),w=dt(t).getDay(),y=add(t,-1);if(p)return p;if(w===0||w===6)return 4;return planTag(y)&&!cnt(sess(y))?planTag(y):planTag(add(t,1))||1;}
+function suggest(t){const s=sess(t);if(s&&s.done)return s.day;if(s&&(cnt(s)||s.fin||s.x))return s.day;if(t==="2026-12-24")return 4;const p=planTag(t),w=dt(t).getDay(),y=add(t,-1);if(p)return p;if(w===0||w===6)return 4;return planTag(y)&&!cnt(sess(y))?planTag(y):planTag(add(t,1))||1;}
 const basis=s=>{if(s&&s.done&&!s.b)s.b=Object.fromEntries(Object.keys(s.log).map(k=>[k,s.log[k].length]));return s;};
 const ab=(s,k)=>s&&s.done?basis(s).b[k]||0:0;
 const frisch=s=>{if(!s||!s.done)return s;const log={};for(const k of Object.keys(s.log)){const a=s.log[k].slice(ab(s,k));if(a.length)log[k]=a;}return{...s,done:false,log,fin:s.g||{},p:[]};};
@@ -493,9 +494,10 @@ function dropSet(k,i){const t=today(),s=sess(t);if(!s||!s.log[k])return;s.log[k]
 const theDay=()=>S.days[today()]||(S.days[today()]={u:0});
 
 function vTraining(){const t=today(),d=day(),s=frisch(sess(t)),list=ui.mini?MINI:mitExtra(dayList(d,s,t),s);
-  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+["1","2","3","Sa / So"][x-1]+"</small></button>").join("")+"</div>";
+  let h='<section><div class="days" role="group" aria-label="Trainingstag">'+[1,2,3,4].map(x=>'<button'+(fertigTag(x)?' class="ok"':"")+' data-a="day" data-v="'+x+'" aria-pressed="'+(x===d&&!ui.mini)+'">'+DN[x]+"<small>"+(fertigTag(x)?"✓ erledigt":["1","2","3","Sa / So"][x-1])+"</small></button>").join("")+"</div>";
 
 
+  const fe=ui.mini?"":fertigTag(d);if(fe)return h+vFertig(d,fe);
   if(!list)return h+xAsk(t)+"</section>";
   if(d===4&&t!==XFIX&&s&&s.x&&!cnt(s))h+='<button class="link" data-a="xredo">Extra-Plan neu erstellen</button>';
   const isF=k=>!!(s&&s.fin&&s.fin[k]),open=list.filter(x=>!isF(x[0])),fins=list.filter(x=>isF(x[0]));
@@ -713,7 +715,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798451381";
+const APPV="1798452104";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -768,6 +770,12 @@ const evNext=e=>'<div class="evt"><b>'+nice(e.day)+"</b><span>"+esc(e.title)+"<s
 /* Steht das Training auch im Kalender, gibt es nur einen Eintrag: die Uhrzeit aus dem Kalender, Nummer und Muskeln aus dem Plan (Kerim, 27.12.2026: Training stand am Montag doppelt). */
 const kTrain=e=>!e.nt&&!e.tr&&/^\s*(kraft)?(training|gym)\b/i.test(e.title||"");
 const trZeile=(b,g,e)=>'<div class="evt"><b>'+b+"</b><span>Training"+(g<4?" "+g:": Extra")+"<small>"+[e&&b!==e.time&&e.time?e.time+" Uhr":"",TMUS[g]||"",e&&e.loc?esc(e.loc):""].filter(Boolean).join(" · ")+"</small></span></div>";
+/* Kerim, 28.12.2026: Ein erledigter Trainingstag bleibt bis Sonntag als erledigt stehen, Montag um 0 Uhr beginnt alles neu. fertigTag sucht das Training dieser Woche zu einem Tag. trEnde und trAuf schließen das heutige Training ab oder öffnen es wieder (Knopf im Training und Kreis auf Start). */
+const fertigTag=d=>{const t=today(),h=sess(t);if(h&&h.day===d&&!h.done&&(cnt(h)||h.fin||h.x))return"";if(ui.noch===t+d)return"";for(let i=t;i>=mon(t);i=add(i,-1)){const s=sess(i);if(s&&s.day===d&&cnt(s)&&(s.done||i<t))return i;}return"";};
+function vFertig(d,id){const t=today(),s=sess(id),l=mitExtra(d===4?(s.x||(id===XFIX?DAYS[4]:[])):DAYS[d],s);
+  return'<div class="exs">'+l.map(([k])=>'<div class="ex fin" data-x="'+k+'"><div class="hd"><span class="tick ok" aria-hidden="true"><i>✓</i></span><span class="name">'+EX[k].n+'</span></div><p class="last">'+(s.log[k]&&s.log[k].length?esc(setsTxt(s.log[k])):"Ohne Eintrag")+"</p></div>").join("")+'</div></section><p class="sub">'+(id===t?"Heute":nice(id).replace(/\.$/,"."))+" erledigt. Das bleibt so stehen, bis am Montag die neue Woche anfängt.</p>"+(id===t?'<button class="link" data-a="undone">Aus Versehen? Rückgängig</button>':'<button class="link" data-a="noch" data-v="'+d+'">Heute noch mal machen</button>');}
+function trEnde(){const s=sess(today());if(!s||!cnt(s))return false;if(!s.done)tagPass(s,today());if(s.g){s.fin={...s.fin,...s.g};delete s.g;}s.done=true;delete s.b;basis(s);ui.day=0;ui.mini=false;ui.w={};ui.undo=today();ui.rest=null;ui.pick=null;ui.note=null;touch("sessions",today());return true;}
+function trAuf(){const s=sess(today());if(!s)return;delete s.done;delete s.b;ui.undo="";ui.day=0;touch("sessions",today());}
 /* Kerim, 28.12.2026: Alles in der Liste lässt sich abhaken, auch was erst demnächst dran ist. Gemerkt wird je Termin mit Tag, nur auf dem Gerät, bis der Tag vorbei ist; der Kalender selbst bleibt unverändert. Kommende Trainings haben keinen Haken, die zählen erst am Tag selbst. Training hakt sich über „Training erledigt“ ab und braucht dafür einen Satz. */
 const ABK="plc-abgehakt",evKey=e=>e.day+"|"+(e.time||"")+"|"+(e.title||""),abLes=()=>{try{const o=JSON.parse(localStorage.getItem(ABK)||"null");return o&&Array.isArray(o.k)?o.k.map(x=>String(x)).map(x=>/^\d{4}-\d\d-\d\d\|/.test(x)?x:(o.t||"")+"|"+x).filter(x=>x.slice(0,10)>=today()):[];}catch(e){return[];}},
  trDone=()=>{const s=sess(today());return!!(s&&s.done);},evOk=e=>kTrain(e)?trDone():abLes().includes(evKey(e)),
@@ -1905,7 +1913,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
   else if(a==="sub"){if(!v&&ui.from==="alles"){ui.tab="alles";ui.sub=null;}else{ui.tab="start";ui.sub=SUBS.includes(v)?v:null;}ui.from=null;ui.add=false;ui.padd=false;ui.del=null;render();$("#main").scrollTop=ui.sub==="coach"?1e9:0;}
   else if(a==="nhak"){nfTipp(v);const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="evhak"){abTipp(v);const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
-  else if(a==="trhak"){const s=sess(today());if(s&&cnt(s)){if(s.done)delete s.done;else{s.done=true;ui.rest=null;ui.pick=null;}ui.note=null;touch("sessions",today());const y=$("#main").scrollTop;render();$("#main").scrollTop=y;if(s.done)fest();}else{ui.tab="sport";ui.sub=null;ui.sport="training";ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();$("#main").scrollTop=1e9;}}
+  else if(a==="noch"){ui.noch=today()+v;ui.day=Number(v);ui.dayT=today();render();$("#main").scrollTop=0;}
+  else if(a==="trhak"){const y=$("#main").scrollTop;if(trDone()){trAuf();render();$("#main").scrollTop=y;}else if(trEnde()){render();$("#main").scrollTop=y;fest();}else{ui.tab="sport";ui.sub=null;ui.sport="training";ui.note={k:"done",t:"Trag zuerst mindestens einen Satz ein."};render();$("#main").scrollTop=1e9;}}
   else if(a==="xl"){ui.xl=XL.some(x=>x[0]===v)?v:null;ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="xg"){if(!XG.some(x=>x[0]===v))return;const g=ui.xg||(ui.xg={}),w=((g[v]||0)+1)%3;if(w)g[v]=w;else delete g[v];ui.xnote="";const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
   else if(a==="xgo"){if(!ui.xl)return;const t=today(),p=xPlan(ui.xl,ui.xg||{},xDone(t));if(!p.length){ui.xnote="Du hast überall starken Muskelkater. Heute ist eine Pause die bessere Wahl.";render();return;}let s=sess(t);if(!s)s=S.sessions[t]={day:4,log:{},u:0};s.day=4;s.x=p;ui.day=4;ui.mini=false;ui.pick=null;ui.xnote="";touch("sessions",t);render();$("#main").scrollTop=0;}
