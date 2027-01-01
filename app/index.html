@@ -510,7 +510,7 @@ function vTraining(){const t=today(),d=day(),s=frisch(sess(t)),list=ui.mini?MINI
   if(!list)return h+xAsk(t)+"</section>";
   if(d===4&&t!==XFIX&&s&&s.x&&!cnt(s))h+='<button class="link" data-a="xredo">Extra-Plan neu erstellen</button>';
   const isF=k=>!!(s&&s.fin&&s.fin[k]),open=list.filter(x=>!isF(x[0])),fins=list.filter(x=>isF(x[0]));
-  if(open.some(x=>EX[x[0]].eg))h+='<p class="sub">Erst ein leichter Satz zum Aufwärmen, dann 3 Sätze mit deinem Gewicht. Schaffst du dreimal 12, tipp auf Plus.</p>';
+  if(open.some(x=>EX[x[0]].eg))h+='<p class="sub">An jedem Gerät 3 Sätze mit deinem Gewicht. Schaffst du dreimal 12, tipp auf Plus.</p>';
   if(open.length)h+='<div class="exs">';
   for(const[k,n]of open){const e=EX[k],a=s&&s.log[k]||[],l=last(k),r=rec(k,n),p=ui.pick&&ui.pick.k===k?ui.pick.i:-1;
     h+='<div class="ex" data-x="'+k+'"><div class="hd"><button class="tick'+(a.length>=n?" go":"")+'" data-a="fin" data-k="'+k+'" aria-label="'+e.n+' abhaken"><i>✓</i></button><span class="name">'+e.n+'</span><span class="goal">'+n+" × "+e.lo+"–"+e.hi+"</span></div>"+(GER[k]?'<p class="ger">'+GER[k]+"</p>":"");
@@ -731,7 +731,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798845229";
+const APPV="1798845324";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
