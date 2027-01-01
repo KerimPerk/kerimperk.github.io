@@ -383,9 +383,9 @@ const EX = {
   "eg-latzug":{n:"Latzug",eg:1,lo:8,hi:12,st:1,p:60},"eg-brust":{n:"Brustpresse",eg:1,lo:8,hi:12,st:1,p:60},"eg-schulter":{n:"Schulterpresse",eg:1,lo:8,hi:12,st:1,p:60},"eg-bizeps":{n:"Bizeps",eg:1,lo:8,hi:12,st:1,p:60},"eg-trizeps":{n:"Trizeps",eg:1,lo:8,hi:12,st:1,p:60},"eg-bauch":{n:"Bauchtrainer",eg:1,lo:8,hi:12,st:1,p:60},"eg-ruecken":{n:"Rückentrainer",eg:1,lo:8,hi:12,st:1,p:60},"eg-bein":{n:"Beinpresse",eg:1,lo:8,hi:12,st:1,p:60}
 };
 const DAYS = {
-  1:[["eg-latzug",3],["eg-brust",3],["eg-schulter",3],["eg-bizeps",3]],
-  2:[["eg-latzug",3],["eg-schulter",3],["eg-bizeps",3],["eg-trizeps",3]],
-  3:[["eg-latzug",3],["eg-brust",3],["eg-schulter",3],["eg-bein",3],["eg-bauch",3],["eg-ruecken",3]],
+  1:[["eg-latzug",3],["eg-brust",3],["eg-schulter",3],["eg-bizeps",3],["eg-bauch",3]],
+  2:[["eg-latzug",3],["eg-schulter",3],["eg-bein",3],["eg-ruecken",3],["eg-trizeps",3]],
+  3:[["eg-latzug",3],["eg-brust",3],["eg-schulter",3],["eg-bizeps",3],["eg-trizeps",3]],
   4:[["seitheben",4],["hintere-schulter",3],["bizeps",3],["bauch",3]]
 };
 const DALT = {
@@ -669,7 +669,7 @@ const WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samst
 const longDate=s=>WD[dt(s).getDay()]+", "+dt(s).getDate()+". "+MO[dt(s).getMonth()];
 const BRIEF="https://claude.ai/artifact/FamQtML2gr6h5pTiJE2wUn",ORT="Köln",MAILQ="in:inbox category:primary is:unread is:important newer_than:4d";
 const planTag=t=>t==="2026-12-26"?3:t>="2026-12-28"?{1:1,3:2,5:3}[dt(t).getDay()]||0:0,isTrain=t=>planTag(t)>0;
-const TMUS={1:"Rücken, Brust, Schultern, Bizeps",2:"Rücken, Schultern, Arme",3:"Oberkörper, Beine und Bauch"};
+const TMUS={1:"Oberkörper und Bauch",2:"Rücken, Schultern und Beine",3:"Oberkörper und Arme"};
 const dueNow=()=>openT().filter(x=>x.due&&diff(x.due)<=0);
 const notes=()=>Object.keys(S.notizen).filter(id=>!S.notizen[id].deleted).map(id=>({id,...S.notizen[id]})).sort((a,b)=>b.u-a.u||b.t-a.t);
 const projs=()=>Object.keys(S.projekte).filter(id=>!S.projekte[id].deleted).map(id=>({id,...S.projekte[id]})).sort((a,b)=>b.t-a.t);
@@ -731,7 +731,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798845503";
+const APPV="1798846758";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
