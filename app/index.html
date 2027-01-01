@@ -383,9 +383,9 @@ const EX = {
   "eg-latzug":{n:"Latzug",eg:1,lo:8,hi:12,st:1,p:60},"eg-brust":{n:"Brustpresse",eg:1,lo:8,hi:12,st:1,p:60},"eg-schulter":{n:"Schulterpresse",eg:1,lo:8,hi:12,st:1,p:60},"eg-bizeps":{n:"Bizeps",eg:1,lo:8,hi:12,st:1,p:60},"eg-trizeps":{n:"Trizeps",eg:1,lo:8,hi:12,st:1,p:60},"eg-bauch":{n:"Bauchtrainer",eg:1,lo:8,hi:12,st:1,p:60},"eg-ruecken":{n:"Rückentrainer",eg:1,lo:8,hi:12,st:1,p:60},"eg-bein":{n:"Beinpresse",eg:1,lo:8,hi:12,st:1,p:60}
 };
 const DAYS = {
-  1:[["eg-latzug",3],["eg-brust",3],["eg-bizeps",3],["seitheben",4]],
-  2:[["eg-latzug",3],["eg-schulter",3],["eg-trizeps",3],["seitheben",4]],
-  3:[["eg-latzug",3],["eg-brust",3],["eg-bein",3],["eg-bauch",3],["eg-ruecken",3],["seitheben",4]],
+  1:[["eg-latzug",3],["eg-brust",3],["eg-schulter",3],["eg-bizeps",3]],
+  2:[["eg-latzug",3],["eg-schulter",3],["eg-bizeps",3],["eg-trizeps",3]],
+  3:[["eg-latzug",3],["eg-brust",3],["eg-schulter",3],["eg-bein",3],["eg-bauch",3],["eg-ruecken",3]],
   4:[["seitheben",4],["hintere-schulter",3],["bizeps",3],["bauch",3]]
 };
 const DALT = {
@@ -526,7 +526,7 @@ function vTraining(){const t=today(),d=day(),s=frisch(sess(t)),list=ui.mini?MINI
   h+="</section>";
   if(fins.length)h+='<section><h2 class="h2">Erledigt</h2><div class="exs">'+fins.map(([k])=>'<div class="ex fin" data-x="'+k+'"><div class="hd"><button class="tick ok" data-a="fin" data-k="'+k+'" aria-label="'+EX[k].n+' zurückholen"><i>✓</i></button><span class="name">'+EX[k].n+'</span></div><p class="last">'+(s.log[k]?esc(satzTxt(k,s.log[k])):"Kein Satz eingetragen")+"</p></div>").join("")+"</div></section>";
   h+=(s&&ui.undo===t&&!cnt(s)?'<button class="link" data-a="undone">Aus Versehen? Rückgängig</button>':'<button class="btn fill block" data-a="done">Training erledigt</button>')+(ui.note&&ui.note.k==="done"?'<p class="note bad" role="status">'+esc(ui.note.t)+'</p>':'');
-  return h+'<p class="sub">'+(list.some(x=>EX[x[0]].eg)?"Alles wird sofort gespeichert. Hast du alles gemacht, reicht ein Tipp auf „Training erledigt“. Beim Seitheben kannst du deine Sätze eintragen.":"Alles wird sofort gespeichert. Tippe nach jedem Satz auf das nächste Feld. Hör auf, wenn nur noch 1–2 saubere gehen würden.")+"</p>";}
+  return h+'<p class="sub">'+(list.some(x=>EX[x[0]].eg)?"Alles wird sofort gespeichert. Hast du alles gemacht, reicht ein Tipp auf „Training erledigt“.":"Alles wird sofort gespeichert. Tippe nach jedem Satz auf das nächste Feld. Hör auf, wenn nur noch 1–2 saubere gehen würden.")+"</p>";}
 function chart(p,unit){const W=340,H=150,L=44,R=14,T=16,B=26;if(!p.length)return"";const v=p.map(x=>x[1]);let lo=Math.min(...v),hi=Math.max(...v);const flat=lo===hi;
   const X=i=>p.length===1?(L+W-R)/2:L+i*(W-L-R)/(p.length-1),Y=n=>flat?(T+H-B)/2:H-B-(n-lo)/(hi-lo)*(H-T-B);
   let h='<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Verlauf von '+fmt(v[0])+" bis "+fmt(v[v.length-1])+" "+unit+'">';
@@ -666,7 +666,7 @@ const WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samst
 const longDate=s=>WD[dt(s).getDay()]+", "+dt(s).getDate()+". "+MO[dt(s).getMonth()];
 const BRIEF="https://claude.ai/artifact/FamQtML2gr6h5pTiJE2wUn",ORT="Köln",MAILQ="in:inbox category:primary is:unread is:important newer_than:4d";
 const planTag=t=>t==="2026-12-26"?3:t>="2026-12-28"?{1:1,3:2,5:3}[dt(t).getDay()]||0:0,isTrain=t=>planTag(t)>0;
-const TMUS={1:"Rücken, Brust, Bizeps, Schultern",2:"Rücken, Schultern, Trizeps",3:"Oberkörper, Beine und Bauch"};
+const TMUS={1:"Rücken, Brust, Schultern, Bizeps",2:"Rücken, Schultern, Arme",3:"Oberkörper, Beine und Bauch"};
 const dueNow=()=>openT().filter(x=>x.due&&diff(x.due)<=0);
 const notes=()=>Object.keys(S.notizen).filter(id=>!S.notizen[id].deleted).map(id=>({id,...S.notizen[id]})).sort((a,b)=>b.u-a.u||b.t-a.t);
 const projs=()=>Object.keys(S.projekte).filter(id=>!S.projekte[id].deleted).map(id=>({id,...S.projekte[id]})).sort((a,b)=>b.t-a.t);
@@ -728,7 +728,7 @@ async function wetterSolo(){const t=today(),f=S.feed[t],now=Date.now();if(F.wBus
     if(d&&Array.isArray(d.weather_code)&&Array.isArray(d.temperature_2m_max)&&Array.isArray(d.temperature_2m_min)){const c=clean.feed({w:{ort:ORT,text:WMO(Number(d.weather_code[0])),min:Number(d.temperature_2m_min[0]),max:Number(d.temperature_2m_max[0]),regen:"",tipp:"",quelle:"Open-Meteo",url:"https://open-meteo.com/"},news:[],v:5,l:1,at:now,u:0});if(c&&c.w){S.feed[t]=c;touch("feed",t);}}
   }catch(e){}F.wBusy=false;render(true);}
 /* Neue Fassung der Seite von selbst laden. Nur in der GitHub-Fassung: Dort setzt make.py in APPV den Stand der Seite ein (Sekunden seit 1970) und legt denselben Stand in die kleine Datei version.json. Beim Öffnen, immer wenn die App wieder nach vorn kommt, und alle 5 Minuten liest die Seite version.json. Steht dort ein neuerer Stand, lädt sie sich neu, mit dem Stand in der Adresse, damit das Handy nicht die gemerkte alte Seite zeigt (GitHub lässt Seiten 10 Minuten merken, und die App auf dem Home-Bildschirm hat keinen Knopf zum Neuladen). Der offene Bereich bleibt dabei erhalten. Tippt Kerim gerade, läuft eine Pause, ist eine Notiz oder ein Formular offen, steht eine Rechnung im Rechner, läuft im Spiel gerade eine Welle oder liegt ein ungesendeter Journal-Text da, erscheint stattdessen der Knopf „Neue Version laden“. Gegen Schleifen: Für denselben Stand lädt die Seite höchstens einmal in 3 Minuten von selbst neu. */
-const APPV="1798836035";
+const APPV="1798838820";
 const UP={at:0,busy:false,neu:""};
 const upIdle=()=>{const ae=document.activeElement;return!(ae&&(/INPUT|SELECT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))&&!(ui.jdraft&&ui.jdraft.trim())&&!ui.rest&&!ui.add&&!ui.padd&&!ui.nid&&!(RC.t.length||RC.cur)&&!TDG.busy();};
 function upLoad(v){try{sessionStorage.setItem("plc-upd-ui",JSON.stringify({tab:ui.tab,sub:ui.sub,sport:ui.sport,at:Date.now()}));}catch(e){}try{localStorage.setItem("plc-upd",JSON.stringify({v:String(v),at:Date.now()}));}catch(e){}location.replace(location.pathname+"?v="+v);}
@@ -1267,9 +1267,9 @@ const GER={"seitheben":"Mit Kurzhanteln, nach den Geräten","schulterdruecken":"
 const XFIX="2026-12-24",XL=[["fit","Fit"],["ok","Normal"],["platt","Müde"]],/* XG: Muskeln für die Muskelkater-Frage. XM: je Übung [Hauptmuskeln, Muskeln, die mithelfen]. Nur Übungen aus dem Wochenplan Mo/Mi/Fr. */
  XG=[["N","Nacken"],["S","Schultern"],["B","Brust"],["LA","Latissimus"],["OR","Oberer Rücken"],["UR","Unterer Rücken"],["A","Bizeps"],["T","Trizeps"],["C","Bauch"],["P","Po"],["L","Beine"]],XK=["","ein bisschen","stark"],
  XM={"seitheben":[["S"],["N"]],"hintere-schulter":[["S","OR"],[]],"bizeps":[["A"],[]],"latzug-breit":[["LA"],["A","OR"]],"brustpresse":[["B"],["T","S"]],"rudern":[["LA","OR"],["A"]],"bauch":[["C"],[]],"beinbeuger":[["L"],[]],"beinpresse":[["L","P"],["UR"]],"eg-latzug":[["LA"],["A","OR"]],"eg-brust":[["B"],["T","S"]],"eg-schulter":[["S"],["T"]],"eg-bizeps":[["A"],[]],"eg-trizeps":[["T"],[]],"eg-bauch":[["C"],[]],"eg-ruecken":[["UR"],[]],"eg-bein":[["L","P"],["UR"]]},
- XPOOL=[["seitheben","S",4],["eg-latzug","R",3],["eg-brust","B",3],["eg-bizeps","A",3],["eg-schulter","S",3],["eg-trizeps","T",3],["eg-bauch","C",3],["eg-bein","L",3],["eg-ruecken","U",3]],
+ XPOOL=[["eg-latzug","R",3],["eg-schulter","S",3],["eg-brust","B",3],["eg-bizeps","A",3],["eg-trizeps","T",3],["eg-bauch","C",3],["eg-bein","L",3],["eg-ruecken","U",3]],
  XGRP={"latzug-breit":"R","latzug-eng":"R","rudern":"R","rudern-kabel":"R","facepulls":"S","hintere-schulter":"S","seitheben":"S","schulterdruecken":"S","brustpresse":"B","schraegbank":"B","bizeps":"A","beinpresse":"L","beinbeuger":"L","rdl":"L","bauch":"C","plank":"C","eg-latzug":"R","eg-brust":"B","eg-schulter":"S","eg-bizeps":"A","eg-trizeps":"T","eg-bauch":"C","eg-ruecken":"U","eg-bein":"L"};
-/* EGYM-Ecke (Kerims Wunsch vom 1.1.2027): acht Geräte, die Sitz und Gewicht selbst einstellen. Darum wird dort nur abgehakt: ein Haken trägt alle Runden ein, „Training erledigt“ ohne Haken den ganzen Tag (au merkt sich das fürs Rückgängigmachen). Seitheben bleibt mit Kurzhanteln am Ende. Trainings mit den Geräten von vorher zeigen weiter den alten Plan (DALT). */
+/* EGYM-Ecke (Kerims Wunsch vom 1.1.2027): acht Geräte, die Sitz und Gewicht selbst einstellen. Darum wird dort nur abgehakt: ein Haken trägt alle Runden ein, „Training erledigt“ ohne Haken den ganzen Tag (au merkt sich das fürs Rückgängigmachen). Seitheben ist nicht mehr im Plan (Kerim, 1.1.2027 abends). Trainings mit den Geräten von vorher zeigen weiter den alten Plan (DALT). */
 const tagPlan=(d,s)=>(d<4&&s&&Object.keys(s.log||{}).some(k=>k!=="seitheben"&&EX[k]&&!EX[k].eg)?DALT:DAYS)[d],
  satzTxt=(k,a)=>EX[k].eg?a.length+(a.length===1?" Runde":" Runden"):setsTxt(a),
  runden=n=>Array.from({length:n},()=>({w:0,r:null}));
