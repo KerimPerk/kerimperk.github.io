@@ -91,7 +91,7 @@ body.nacht.wach #alles{opacity:1;transition:opacity .3s}
 </div>
 <script>
 "use strict";
-const V="1798249062",$=id=>document.getElementById(id),MIN=6e4;
+const V="1798852611",$=id=>document.getElementById(id),MIN=6e4;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 
 /* Begrüßung und Sprüche: je Tageszeit eine Liste, jeden Tag der nächste Spruch. */
@@ -151,9 +151,18 @@ const HALT="https://api.transitous.org/api/v1/stoptimes?stopId=de-DELFI_de%3A053
 const kurz=s=>String(s||"").replace(/^(Köln|Leverkusen|Hermülheim|Brühl) (?=\S)/,"").replace(/^(Klettenberg|Bickendorf) .*/,"$1").slice(0,40);
 const B={bahn:null,bus:null,um:0,fehler:false};
 const lies=j=>{if(!j||!Array.isArray(j.stopTimes))throw new Error("Fahrplan in anderer Form");return j.stopTimes.filter(x=>x&&x.place&&!x.cancelled&&!x.tripCancelled&&!x.place.cancelled&&Date.parse(x.place.departure)>0).map(x=>({l:String(x.routeShortName),ziel:String(x.headsign||""),at:Date.parse(x.place.departure),halte:Array.isArray(x.nextStops)?x.nextStops:null}));};
+/* Ersatz für die 18: Seit Neujahr 2027 fehlt sie in der offenen Quelle. Dann gilt ihr Fahrplan (Stand Januar 2027, VRR), ohne Verspätungen. Minuten ab 3 Uhr früh, der Buchstabe ist das Ziel. Kommt sie zurück, zählt wieder die Quelle. */
+const P18={mo:"65c,85c,94d,105c,125c,145c,159b,164c,174b,184c,194b,204c,214b,224c,234b,239d,244c,249d,254b,259d,264c,269d,274b,279d,284c,289d,294b,304c,314b,324c,334b,344c,354b,364c,374b,384c,394b,404c,414b,424c,434b,444c,464c,474b,484c,494b,504c,514b,524c,534b,544c,554b,564c,574b,584c,594b,604c,614b,624c,634b,644c,654b,664c,674b,684c,694b,704c,714b,724c,734b,744c,754b,764c,774b,784c,794b,804c,814b,824c,834b,844c,854b,864c,874b,884c,894b,904c,914b,924c,934b,944c,954b,964c,974c,984c,994c,1004f,1016d,1022c,1037f,1052c,1067d,1082c,1097d,1112c,1127d,1142c,1157d,1172c,1187d,1202c,1217d,1232c,1247d,1255c,1269d,1285b,1299d,1315b,1336g",fr:"65c,85c,94d,105c,125c,145c,159b,164c,174b,184c,194b,204c,214b,224c,234b,239d,244c,249d,254b,259d,264c,269d,274b,279d,284c,289d,294b,304c,314b,324c,334b,344c,354b,364c,374b,384c,394b,404c,414b,424c,434b,444c,464c,474b,484c,494b,504c,514b,524c,534b,544c,554b,564c,574b,584c,594b,604c,614b,624c,634b,644c,654b,664c,674b,684c,694b,704c,714b,724c,734b,744c,754b,764c,774b,784c,794b,804c,814b,824c,834b,844c,854b,864c,874b,884c,894b,904c,914b,924c,934b,944c,954b,964c,974c,984c,994c,1004d,1016f,1022c,1037f,1041f,1052c,1067e,1082c,1097e,1112c,1127e,1142c,1157e,1172c,1187e,1202c,1217e,1232c,1247d,1255c,1269f,1285b,1299d,1315c,1329a,1336g,1345d,1359a,1375c,1389a,1405b,1419a,1435c",sa:"9a,25b,39a,55c,69a,85c,107d,122c,137d,167d,182c,197d,212c,227d,242c,272c,287d,302c,317d,332c,347d,359c,369d,379d,389c,399d,409d,419c,429d,439d,449c,459d,469d,479c,489d,499d,509c,519d,529d,539c,549d,559d,569c,579d,589d,599c,609d,619d,629c,639d,649d,659c,669d,679d,689c,699d,709d,719c,729d,739d,749c,759d,769d,779c,789d,799d,809c,819d,829d,839c,849d,859d,869c,879d,889d,899c,909d,919d,929c,939d,949d,959c,969d,979d,989c,999d,1009d,1022c,1037e,1052c,1067e,1082c,1097e,1112c,1127e,1142c,1157e,1172c,1187e,1202c,1217e,1232c,1247d,1255c,1269d,1285b,1299d,1315c,1329a,1345d,1359a,1375c,1389a,1405b,1419a,1435c",so:"9a,25b,39a,55c,69a,85b,99a,115c,129a,145b,159a,175c,189a,205b,219a,235c,249a,265b,279a,295c,309a,325c,339a,355c,377d,392c,407d,422c,437d,452c,467d,482c,497d,512c,527d,542c,557d,572c,587d,602c,617d,647d,662c,677d,692c,707d,722c,737d,752c,767d,782c,797d,812c,827d,842c,857d,872c,887d,902c,917d,932c,947d,962c,977d,992c,1007d,1022c,1037d,1052c,1067d,1082c,1097d,1112c,1127d,1142c,1157d,1172c,1187d,1202c,1217d,1232c,1247d,1255c,1269d,1285b,1299d,1315b,1326f"},Z18={a:"Reichenspergerplatz",b:"Schwadorf",c:"Bonn Hbf",d:"Klettenberg",e:"Hürth-Hermülheim",f:"Wesseling",g:"Bonn Dransdorf"},FREI=/^(1\/1|1\/5|3\/10|1\/11|25\/12|26\/12|(26\/3|29\/3|6\/5|17\/5|27\/5)\/2027)(\/|$)/;
+const plan18=()=>{const o=[];for(const v of[0,1]){const d=new Date(Date.now()-3*36e5);d.setDate(d.getDate()+v);
+  const frei=x=>FREI.test(x.getDate()+"/"+(x.getMonth()+1)+"/"+x.getFullYear()),t=d.getDay(),n=new Date(d);n.setDate(n.getDate()+1);
+  let p=P18[frei(d)||t===0?"so":t===6?"sa":t===5?"fr":"mo"];
+  /* Vor einem freien Tag fährt sie die Nacht durch, wie am Freitag. */
+  if(p!==P18.sa&&p!==P18.fr&&(n.getDay()%6===0||frei(n)))p=p.split(",").filter(x=>parseInt(x,10)<1260).concat(P18.fr.split(",").filter(x=>parseInt(x,10)>=1260)).join(",");
+  for(const x of p.split(",")){const m=parseInt(x,10)+180;o.push({l:"18",t:Z18[x.slice(-1)],at:new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m).getTime()});}}return o;};
 async function bahn(){
   const r=await Promise.allSettled([holen(HALT+"&n=60&mode=TRAM").then(lies),holen(HALT+"&n=80&mode=BUS&fetchStops=true").then(lies)]);
   if(r[0].status==="fulfilled")B.bahn=r[0].value.filter(x=>(x.l==="4"||x.l==="18")&&!RAUS.test(x.ziel)).map(x=>({l:x.l,t:kurz(x.ziel),at:x.at}));
+  if(r[0].status==="fulfilled"&&!B.bahn.some(x=>x.l==="18"))B.bahn.push(...plan18());
   if(r[1].status==="fulfilled")B.bus=r[1].value.filter(x=>["151","152","153"].includes(x.l)&&(x.halte&&x.halte.length?x.halte.some(p=>/Buchheim,? Frankfurter/.test(p&&p.name||"")):x.ziel&&!NICHT.test(x.ziel))).map(x=>({l:x.l,t:"Zum Sport",at:x.at}));
   const gut=r.some(x=>x.status==="fulfilled");if(gut)B.um=Date.now();B.fehler=!gut;zeigBahn();
   if(!gut)throw r[0].reason;
