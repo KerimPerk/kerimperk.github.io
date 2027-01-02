@@ -14,84 +14,96 @@
 <link rel="icon" type="image/png" href="../app/icon.png">
 <style>
 /* Alle Maße hängen an --u: 1 Einheit = 1 Punkt auf dem iPhone 13 im Querformat (844 x 390). */
-:root{--u:min(calc(100vw / 844),calc(100vh / 390));--lime:#D6F54A;--soft:#B9B9C0;--well:#2B2935;color-scheme:dark}
+:root{--u:min(calc(100vw / 844),calc(100vh / 390));--lime:#D6F54A;--soft:#FFFFFFC7;--boden:#0B0B0F;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0B0B0F;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--boden);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%}
-#alles{position:fixed;inset:0;display:flex;flex-direction:column;transition:opacity 2s;padding-top:calc(16*var(--u))}
-body.nacht #alles{opacity:.42}
+#alles{position:fixed;inset:0;transition:opacity 2s}
+body.nacht #alles{opacity:.5}
 body.nacht.wach #alles{opacity:1;transition:opacity .3s}
-.rand{transform:var(--versatz,none);transition:transform 4s;padding-left:max(calc(52*var(--u)),env(safe-area-inset-left));padding-right:max(calc(52*var(--u)),env(safe-area-inset-right))}
-.oben{display:flex;justify-content:space-between;gap:calc(36*var(--u))}
-.links{flex:0 0 auto}
-.rechts{flex:0 0 calc(372*var(--u));display:flex;flex-direction:column;gap:calc(11*var(--u));padding-top:calc(6*var(--u))}
-#uhr{font-size:calc(108*var(--u));line-height:.92;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-#datum{font-size:calc(22*var(--u));line-height:1.3;color:var(--soft);margin-top:calc(4*var(--u))}
-#wetter{display:flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(10*var(--u));height:calc(38*var(--u));font-size:calc(22*var(--u));color:var(--soft);white-space:nowrap}
-#wetter svg{width:calc(40*var(--u));height:calc(40*var(--u));flex:none}
-#wetter b{font-size:calc(34*var(--u));font-weight:600;color:#fff}
-.z{display:flex;align-items:center;gap:calc(14*var(--u));font-size:calc(23*var(--u));height:calc(37*var(--u));white-space:nowrap}
-.z i{font-style:normal;font-weight:600;width:calc(56*var(--u));height:calc(35*var(--u));border-radius:calc(10*var(--u));background:var(--well);display:flex;align-items:center;justify-content:center;flex:none}
+#bild{position:absolute;inset:0;width:100%;height:100%}
+#inhalt{position:absolute;inset:0;transform:var(--versatz,none);transition:transform 4s}
+.oben{position:absolute;left:calc(54*var(--u));right:calc(54*var(--u));top:calc(20*var(--u));display:flex;justify-content:space-between}
+#gruss{font-size:calc(23*var(--u));line-height:1.2;font-weight:600}
+#uhr{font-size:calc(122*var(--u));line-height:.94;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-left:calc(-5*var(--u))}
+#datum{font-size:calc(21*var(--u));line-height:1.3;font-weight:600;margin-top:calc(2*var(--u))}
+#spruch{font-size:calc(17*var(--u));line-height:1.3;color:var(--soft);white-space:nowrap}
+.rechts{width:calc(322*var(--u));display:flex;flex-direction:column;gap:calc(7*var(--u))}
+.z{display:flex;align-items:center;gap:calc(12*var(--u));font-size:calc(21*var(--u));height:calc(36*var(--u));white-space:nowrap}
+.z i{font-style:normal;font-weight:700;font-size:calc(19*var(--u));width:calc(48*var(--u));height:calc(30*var(--u));border-radius:calc(9*var(--u));background:#FFFFFF2E;display:flex;align-items:center;justify-content:center;flex:none}
 .z span{flex:1;overflow:hidden;text-overflow:ellipsis}
 .z b{font-weight:600;font-variant-numeric:tabular-nums}
 .z.erst i{background:var(--lime);color:#0B0B0F}
 .z.erst b{color:var(--lime)}
-.spur{flex:1;height:calc(14*var(--u));border-radius:99px;background:var(--well);overflow:hidden}
+.z em{font-style:normal;width:calc(48*var(--u));flex:none}
+.spur{flex:1;height:calc(8*var(--u));border-radius:99px;background:#FFFFFF38;overflow:hidden}
 .spur div{height:100%;width:0;border-radius:99px;background:var(--lime);transition:width 1s}
-.z em{font-style:normal;color:var(--soft);width:calc(56*var(--u));flex:none}
-.mitte{display:flex;align-items:center;justify-content:space-between;gap:calc(24*var(--u));flex:1;min-height:0}
-.mitte>div:first-child{min-width:0}
-#gruss{font-size:calc(32*var(--u));line-height:1.2;font-weight:600}
-#spruch{font-size:calc(22*var(--u));line-height:1.3;color:var(--soft);margin-top:calc(2*var(--u))}
-#fach{text-align:right;flex:none;color:var(--soft);font-size:calc(18*var(--u));line-height:1.25;white-space:nowrap}
-#fach b{display:block;font-size:calc(40*var(--u));line-height:1;font-weight:600;color:var(--lime);font-variant-numeric:tabular-nums}
-.linie{height:1px;background:#ffffff2e;margin-top:calc(12*var(--u))}
-/* Laufband wie in den Fernsehnachrichten */
-#band{flex:none;display:flex;align-items:stretch;background:#17161D;height:calc(46*var(--u) + env(safe-area-inset-bottom));font-size:calc(21*var(--u))}
-#band>strong{flex:none;background:var(--lime);color:#0B0B0F;font-weight:600;display:flex;align-items:center;padding:0 calc(16*var(--u)) env(safe-area-inset-bottom) max(calc(52*var(--u)),env(safe-area-inset-left));z-index:1}
-#lauf{flex:1;overflow:hidden;position:relative;padding-bottom:env(safe-area-inset-bottom)}
+.unten{position:absolute;left:calc(54*var(--u));right:calc(54*var(--u));top:calc(277*var(--u));display:flex;gap:calc(26*var(--u));font-size:calc(16*var(--u));line-height:1.3;color:#B9B9C0}
+.unten strong{display:block;font-size:calc(20*var(--u));line-height:1.3;font-weight:600;color:#fff;white-space:nowrap}
+#wetter{flex:0 0 calc(206*var(--u));white-space:nowrap}
+#sport{flex:1;min-width:0}
+#sport.heute strong{color:var(--lime)}
+#fach{flex:none;text-align:right;white-space:nowrap}
+#fach b{display:block;font-size:calc(34*var(--u));line-height:.95;font-weight:600;color:var(--lime);font-variant-numeric:tabular-nums}
+/* Nachrichten: eine ruhige Zeile ganz unten, die an beiden Rändern sanft ausläuft */
+#lauf{position:absolute;left:calc(40*var(--u));right:calc(40*var(--u));bottom:calc(9*var(--u));height:calc(26*var(--u));overflow:hidden;font-size:calc(17*var(--u));color:#D9D9DE;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 #zug{display:flex;height:100%;align-items:center;width:max-content;white-space:nowrap;will-change:transform;animation:lauf linear infinite}
-#zug span{padding-left:calc(28*var(--u))}
-#zug span::after{content:"";display:inline-block;width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--lime);margin-left:calc(28*var(--u));vertical-align:middle}
-#zug small{font-size:1em;color:var(--soft);margin-right:.5em}
+#zug span{padding-left:calc(22*var(--u))}
+#zug span::after{content:"";display:inline-block;width:calc(5*var(--u));height:calc(5*var(--u));border-radius:50%;background:var(--lime);margin-left:calc(22*var(--u));vertical-align:middle}
+#zug small{display:none}
 @keyframes lauf{to{transform:translate3d(-50%,0,0)}}
+/* Das Bild: Himmel, Dom, Brücke */
+#gestirn,#nebel{transition:transform 5s,opacity 5s}
+.tropfen line{animation:regen .9s linear infinite}
+.flocken circle{animation:schnee 9s linear infinite}
+@keyframes regen{from{transform:translate(14px,-60px)}to{transform:translate(-62px,270px)}}
+@keyframes schnee{from{transform:translate(0,-20px)}50%{transform:translate(16px,125px)}to{transform:translate(0,275px)}}
+#tram{opacity:0}
+#tram.los{animation:fahrt 11s linear}
+@keyframes fahrt{0%{opacity:0;transform:translateX(812px)}6%{opacity:1}94%{opacity:1}100%{opacity:0;transform:translateX(486px)}}
+@media (prefers-reduced-motion:reduce){.tropfen line,.flocken circle{animation-play-state:paused}}
 /* Hochkant: alles untereinander, damit die Seite auch auf einem normal gehaltenen Handy lesbar ist */
 @media (orientation:portrait){
-:root{--u:min(calc(100vw / 440),calc(100vh / 760))}
-.rand{padding-left:calc(24*var(--u));padding-right:calc(24*var(--u))}
-#alles{padding-top:max(calc(28*var(--u)),env(safe-area-inset-top))}
-.oben{flex-direction:column;gap:calc(26*var(--u))}
-.rechts{flex:none}
-.mitte{flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(22*var(--u))}
-#fach{text-align:left}
-.linie{margin-top:calc(22*var(--u))}
-#band>strong{padding-left:calc(24*var(--u))}
+:root{--u:min(calc(100vw / 400),calc(100vh / 800))}
+.oben{position:static;flex-direction:column;gap:calc(20*var(--u));padding:max(calc(40*var(--u)),env(safe-area-inset-top)) calc(24*var(--u)) 0}
+.rechts{width:auto}
+#bild{top:auto;bottom:calc(112*var(--u));height:44%;overflow:visible}
+.unten{left:calc(24*var(--u));right:calc(24*var(--u));top:auto;bottom:calc(60*var(--u));flex-direction:column;gap:calc(14*var(--u))}
+#wetter,#fach{flex:none;text-align:left}
+#fach b{display:inline;font-size:1.2em;margin-right:.3em}
+#lauf{left:0;right:0;bottom:calc(24*var(--u))}
 }
 </style>
 </head>
 <body>
 <div id="alles">
-  <div class="oben rand">
-    <div class="links">
-      <div id="uhr">–:––</div>
-      <div id="datum"></div>
-      <div id="wetter"></div>
+  <svg id="bild" viewBox="0 0 844 390" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="him" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".62"/><stop offset="1"/></linearGradient><radialGradient id="schein"><stop offset="0" stop-opacity=".75"/><stop offset=".35" stop-opacity=".28"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+<rect id="oberhimmel" x="-400" y="-900" width="1644" height="901"/><rect width="844" height="268" fill="url(#him)"/>
+<g id="sterne" fill="#fff"><circle cx="261" cy="85" r="0.7" opacity="1"/><circle cx="425" cy="130" r="0.7" opacity="0.5"/><circle cx="88" cy="13" r="0.9" opacity="1"/><circle cx="316" cy="212" r="0.7" opacity="0.5"/><circle cx="552" cy="145" r="0.9" opacity="0.7"/><circle cx="818" cy="52" r="0.7" opacity="0.7"/><circle cx="239" cy="14" r="1.2" opacity="0.7"/><circle cx="298" cy="57" r="0.7" opacity="0.7"/><circle cx="316" cy="168" r="1.2" opacity="0.7"/><circle cx="108" cy="163" r="0.9" opacity="1"/><circle cx="417" cy="137" r="0.7" opacity="0.5"/><circle cx="273" cy="129" r="0.9" opacity="0.5"/><circle cx="580" cy="84" r="0.7" opacity="0.7"/><circle cx="606" cy="188" r="0.9" opacity="1"/><circle cx="219" cy="113" r="0.9" opacity="1"/><circle cx="315" cy="118" r="0.9" opacity="0.5"/><circle cx="258" cy="86" r="0.9" opacity="0.5"/><circle cx="103" cy="19" r="0.9" opacity="1"/><circle cx="307" cy="140" r="1.2" opacity="1"/><circle cx="502" cy="187" r="0.9" opacity="0.5"/><circle cx="709" cy="58" r="0.7" opacity="0.7"/><circle cx="227" cy="170" r="1.2" opacity="0.7"/><circle cx="302" cy="55" r="0.9" opacity="0.7"/><circle cx="784" cy="158" r="0.9" opacity="1"/><circle cx="591" cy="58" r="0.9" opacity="0.5"/><circle cx="83" cy="189" r="0.7" opacity="0.7"/><circle cx="803" cy="157" r="1.2" opacity="0.5"/><circle cx="145" cy="92" r="0.7" opacity="0.7"/><circle cx="490" cy="14" r="0.7" opacity="0.7"/><circle cx="734" cy="29" r="0.9" opacity="1"/><circle cx="711" cy="91" r="0.7" opacity="0.7"/><circle cx="315" cy="90" r="0.7" opacity="1"/><circle cx="440" cy="166" r="1.2" opacity="0.5"/><circle cx="320" cy="166" r="0.7" opacity="0.7"/><circle cx="319" cy="42" r="0.9" opacity="0.7"/><circle cx="633" cy="48" r="0.9" opacity="1"/><circle cx="29" cy="101" r="0.7" opacity="0.7"/><circle cx="193" cy="101" r="0.9" opacity="0.7"/><circle cx="605" cy="32" r="0.9" opacity="0.5"/><circle cx="454" cy="61" r="0.7" opacity="0.5"/><circle cx="83" cy="22" r="1.2" opacity="0.5"/><circle cx="629" cy="181" r="0.7" opacity="1"/><circle cx="61" cy="147" r="0.9" opacity="1"/><circle cx="275" cy="90" r="0.7" opacity="0.5"/><circle cx="561" cy="82" r="0.9" opacity="1"/><circle cx="225" cy="130" r="0.7" opacity="0.5"/></g>
+<g id="gestirn"><circle r="120" fill="url(#schein)"/><circle id="sonne" r="17"/><path id="mond" d="M6 -14A15 15 0 1 0 14 7A12.500 12.500 0 0 1 6 -14Z" fill="#F4F4E6"/></g>
+<g id="regen" class="tropfen" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".34" display="none"><line x1="20" y1="0" x2="17" y2="13" style="animation-delay:-0.39s"/><line x1="46" y1="0" x2="43" y2="13" style="animation-delay:-0.44s"/><line x1="72" y1="0" x2="69" y2="13" style="animation-delay:-0.20s"/><line x1="98" y1="0" x2="95" y2="13" style="animation-delay:-0.40s"/><line x1="124" y1="0" x2="121" y2="13" style="animation-delay:-0.58s"/><line x1="150" y1="0" x2="147" y2="13" style="animation-delay:-0.39s"/><line x1="176" y1="0" x2="173" y2="13" style="animation-delay:-0.19s"/><line x1="202" y1="0" x2="199" y2="13" style="animation-delay:-0.17s"/><line x1="228" y1="0" x2="225" y2="13" style="animation-delay:-0.03s"/><line x1="254" y1="0" x2="251" y2="13" style="animation-delay:-0.23s"/><line x1="280" y1="0" x2="277" y2="13" style="animation-delay:-0.47s"/><line x1="306" y1="0" x2="303" y2="13" style="animation-delay:-0.70s"/><line x1="332" y1="0" x2="329" y2="13" style="animation-delay:-0.38s"/><line x1="358" y1="0" x2="355" y2="13" style="animation-delay:-0.24s"/><line x1="384" y1="0" x2="381" y2="13" style="animation-delay:-0.29s"/><line x1="410" y1="0" x2="407" y2="13" style="animation-delay:-0.80s"/><line x1="436" y1="0" x2="433" y2="13" style="animation-delay:-0.28s"/><line x1="462" y1="0" x2="459" y2="13" style="animation-delay:-0.11s"/><line x1="488" y1="0" x2="485" y2="13" style="animation-delay:-0.51s"/><line x1="514" y1="0" x2="511" y2="13" style="animation-delay:-0.87s"/><line x1="540" y1="0" x2="537" y2="13" style="animation-delay:-0.59s"/><line x1="566" y1="0" x2="563" y2="13" style="animation-delay:-0.78s"/><line x1="592" y1="0" x2="589" y2="13" style="animation-delay:-0.65s"/><line x1="618" y1="0" x2="615" y2="13" style="animation-delay:-0.04s"/><line x1="644" y1="0" x2="641" y2="13" style="animation-delay:-0.35s"/><line x1="670" y1="0" x2="667" y2="13" style="animation-delay:-0.39s"/><line x1="696" y1="0" x2="693" y2="13" style="animation-delay:-0.84s"/><line x1="722" y1="0" x2="719" y2="13" style="animation-delay:-0.52s"/><line x1="748" y1="0" x2="745" y2="13" style="animation-delay:-0.85s"/><line x1="774" y1="0" x2="771" y2="13" style="animation-delay:-0.15s"/><line x1="800" y1="0" x2="797" y2="13" style="animation-delay:-0.27s"/><line x1="826" y1="0" x2="823" y2="13" style="animation-delay:-0.42s"/><line x1="852" y1="0" x2="849" y2="13" style="animation-delay:-0.81s"/><line x1="878" y1="0" x2="875" y2="13" style="animation-delay:-0.28s"/></g>
+<g id="schnee" class="flocken" fill="#fff" opacity=".8" display="none"><circle cx="14" cy="0" r="1.9" style="animation-delay:-4.8s"/><circle cx="38" cy="0" r="2.4" style="animation-delay:-7.2s"/><circle cx="62" cy="0" r="1.9" style="animation-delay:-3.0s"/><circle cx="86" cy="0" r="1.9" style="animation-delay:-8.6s"/><circle cx="110" cy="0" r="1.4" style="animation-delay:-7.7s"/><circle cx="134" cy="0" r="1.9" style="animation-delay:-8.7s"/><circle cx="158" cy="0" r="2.4" style="animation-delay:-1.7s"/><circle cx="182" cy="0" r="1.9" style="animation-delay:-8.1s"/><circle cx="206" cy="0" r="1.4" style="animation-delay:-6.9s"/><circle cx="230" cy="0" r="1.9" style="animation-delay:-6.0s"/><circle cx="254" cy="0" r="1.4" style="animation-delay:-7.8s"/><circle cx="278" cy="0" r="2.4" style="animation-delay:-5.7s"/><circle cx="302" cy="0" r="2.4" style="animation-delay:-4.2s"/><circle cx="326" cy="0" r="1.9" style="animation-delay:-8.3s"/><circle cx="350" cy="0" r="1.4" style="animation-delay:-7.2s"/><circle cx="374" cy="0" r="1.4" style="animation-delay:-8.3s"/><circle cx="398" cy="0" r="1.4" style="animation-delay:-5.5s"/><circle cx="422" cy="0" r="1.9" style="animation-delay:-1.0s"/><circle cx="446" cy="0" r="1.9" style="animation-delay:-7.9s"/><circle cx="470" cy="0" r="2.4" style="animation-delay:-0.5s"/><circle cx="494" cy="0" r="1.4" style="animation-delay:-1.5s"/><circle cx="518" cy="0" r="2.4" style="animation-delay:-3.0s"/><circle cx="542" cy="0" r="2.4" style="animation-delay:-7.0s"/><circle cx="566" cy="0" r="1.9" style="animation-delay:-8.2s"/><circle cx="590" cy="0" r="1.9" style="animation-delay:-0.2s"/><circle cx="614" cy="0" r="1.4" style="animation-delay:-6.3s"/><circle cx="638" cy="0" r="1.4" style="animation-delay:-4.4s"/><circle cx="662" cy="0" r="1.9" style="animation-delay:-5.5s"/><circle cx="686" cy="0" r="1.4" style="animation-delay:-0.4s"/><circle cx="710" cy="0" r="1.4" style="animation-delay:-6.9s"/><circle cx="734" cy="0" r="2.4" style="animation-delay:-8.1s"/><circle cx="758" cy="0" r="1.9" style="animation-delay:-7.5s"/><circle cx="782" cy="0" r="1.4" style="animation-delay:-0.8s"/><circle cx="806" cy="0" r="2.4" style="animation-delay:-4.1s"/><circle cx="830" cy="0" r="1.4" style="animation-delay:-7.1s"/></g>
+<g fill="#0B0B0F"><path d="M-4 266V252L6.5 242L17 252V266ZM17 266V244L24.5 234L32 244V266ZM32 266V252H57V266ZM57 266V250H75V266ZM75 266V250H93V266ZM93 266V250L105.5 240L118 250V266ZM118 266V244H136V266ZM136 266V244L148.5 234L161 244V266ZM161 266V247H179V266ZM179 266V252H200V266ZM200 266V252L212.5 242L225 252V266ZM225 266V247L235.5 237L246 247V266ZM246 266V250H264V266ZM264 266V244L274.5 234L285 244V266ZM285 266V250L295.5 240L306 250V266ZM306 266V244H321V266ZM321 266V247L330.0 237L339 247V266ZM339 266V244L346.5 234L354 244V266ZM354 266V250H372V266ZM500 266V247H516V266ZM778 266V247H798V266ZM798 266V251H818V266ZM818 266V247H838V266ZM838 266V247H858V266Z"/><path d="M376 266V226H384V196L387 190V184L390 172L398 128L406 172V176H408V172L416 124L424 172L427 184V190L430 196V214H434L438 208H452V205L454 190L456 205V208H478L484 214V224L489 220L492 226V266Z"/><path d="M816 266V205H814V198H817V176H819V198H822V205H820V266Z"/><path d="M0 264H844V391H0Z"/></g>
+<g id="bruecke" fill="none" stroke="#0B0B0F" stroke-width="3"><path d="M512 261Q556 219 600 261" /><path stroke-width="1.1" d="M523 261V251.8M534 261V245.2M545 261V241.3M556 261V240.0M567 261V241.3M578 261V245.2M589 261V251.8"/><path d="M600 261Q644 219 688 261" /><path stroke-width="1.1" d="M611 261V251.8M622 261V245.2M633 261V241.3M644 261V240.0M655 261V241.3M666 261V245.2M677 261V251.8"/><path d="M688 261Q732 219 776 261" /><path stroke-width="1.1" d="M699 261V251.8M710 261V245.2M721 261V241.3M732 261V240.0M743 261V241.3M754 261V245.2M765 261V251.8"/></g>
+<g id="tram"><rect x="0" y="251" width="25" height="10" rx="3" fill="#D6F54A"/><rect x="26.500" y="251" width="25" height="10" rx="3" fill="#D6F54A"/><path d="M4 254h5M11 254h5M18 254h4M30 254h5M37 254h5M44 254h4" stroke="#0B0B0F" stroke-width="3"/></g>
+<g id="lichter" fill="#D6F54A"><rect x="48" y="257" width="2.6" height="3.6" rx=".5"/><rect x="69" y="255" width="2.6" height="3.6" rx=".5"/><rect x="80" y="255" width="2.6" height="3.6" rx=".5"/><rect x="87" y="255" width="2.6" height="3.6" rx=".5"/><rect x="109" y="255" width="2.6" height="3.6" rx=".5"/><rect x="123" y="249" width="2.6" height="3.6" rx=".5"/><rect x="130" y="249" width="2.6" height="3.6" rx=".5"/><rect x="144" y="249" width="2.6" height="3.6" rx=".5"/><rect x="152" y="249" width="2.6" height="3.6" rx=".5"/><rect x="208" y="257" width="2.6" height="3.6" rx=".5"/><rect x="251" y="255" width="2.6" height="3.6" rx=".5"/><rect x="291" y="255" width="2.6" height="3.6" rx=".5"/><rect x="299" y="255" width="2.6" height="3.6" rx=".5"/><rect x="787" y="253" width="2.6" height="3.6" rx=".5"/><rect x="827" y="253" width="2.6" height="3.6" rx=".5"/><rect x="847" y="253" width="2.6" height="3.6" rx=".5"/></g>
+</svg>
+  <div id="inhalt">
+    <div class="oben">
+      <div class="links"><div id="gruss"></div><div id="uhr">–:––</div><div id="datum"></div><div id="spruch"></div></div>
+      <div class="rechts">
+        <div id="bahnen" style="display:contents"></div>
+        <div class="z" id="gym"><em>Gym</em><div class="spur"><div></div></div><b>–</b></div>
+      </div>
     </div>
-    <div class="rechts">
-      <div id="bahnen" style="display:contents"></div>
-      <div class="z" id="gym"><em>Gym</em><div class="spur"><div></div></div><b>–</b></div>
-    </div>
+    <div class="unten"><div id="wetter"></div><div id="sport"></div><div id="fach"></div></div>
   </div>
-  <div class="rand"><div class="linie"></div></div>
-  <div class="mitte rand">
-    <div><div id="gruss"></div><div id="spruch"></div></div>
-    <div id="fach"></div>
-  </div>
-  <div id="band"><strong>News</strong><div id="lauf"><div id="zug"></div></div></div>
+  <div id="lauf"><div id="zug"></div></div>
 </div>
 <script>
 "use strict";
-const V="1798852611",$=id=>document.getElementById(id),MIN=6e4;
+const V="1798853711",$=id=>document.getElementById(id),MIN=6e4;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 
 /* Begrüßung und Sprüche: je Tageszeit eine Liste, jeden Tag der nächste Spruch. */
@@ -113,8 +125,11 @@ function takt(){
   $("datum").textContent=TAG[d.getDay()]+", "+d.getDate()+". "+MON[d.getMonth()];
   const z=[...ZEITEN].reverse().find(x=>h>=x.ab)||ZEITEN[4],nn=h<5?n-1:n;
   $("gruss").textContent=z.g;$("spruch").textContent=z.s[((nn%z.s.length)+z.s.length)%z.s.length];
+  /* Ein langer Spruch wird etwas kleiner, damit er links vom Dom in eine Zeile passt. */
+  const sp=$("spruch"),u=$("gym").offsetHeight/36;sp.style.cssText="width:max-content";const zuBreit=sp.offsetWidth/(322*u);if(zuBreit>1)sp.style.fontSize=17*u/zuBreit+"px";
   const r=FACH-n,f=$("fach");f.replaceChildren();
   if(r>1)f.append(el("b",r),"Tage bis zum Fachabi");else if(r===1)f.append(el("b","Morgen"),"ist Fachabi");else if(r===0)f.append(el("b","Heute"),"ist Fachabi");
+  sport(d);himmel();
   document.body.classList.toggle("nacht",h<6||h>=23);
   document.body.classList.toggle("wach",Date.now()<wachBis);
   /* Alle paar Minuten ein paar Punkte versetzt, damit sich nichts ins Display einbrennt. */
@@ -123,20 +138,55 @@ function takt(){
   zeigBahn();
 }
 
+/* Training: derselbe Plan wie in PocketLifeCoach */
+const PLAN={1:"Latzug, Brustpresse, Schulterpresse, Bizeps, Bauchtrainer",3:"Latzug, Schulterpresse, Beinpresse, Rückentrainer, Trizeps",5:"Latzug, Brustpresse, Schulterpresse, Bizeps, Trizeps"};
+function sport(d){const t=d.getDay(),n=[0,1,2,3].find(x=>PLAN[(t+x)%7]),k=(t+n)%7;
+  $("sport").className=n?"":"heute";$("sport").replaceChildren(el("strong",n===0?"Heute ist Training":n===1?"Morgen ist Training":"Ruhetag, "+TAG[k]+" geht’s weiter"),el("div",PLAN[k]));}
+
+/* Der Himmel: Farben nach dem echten Sonnenstand in Köln, dazu Regen, Schnee und Wolken. Die Sonne steigt hinter dem Dom auf. */
+const H={auf:0,ab:0,code:3};
+const mische=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),rgb=c=>"rgb("+c.join(",")+")",hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const FARBEN={nacht:["#070A1C","#111A42","#2A2F66"],frueh:["#1B1E52","#6A3A78","#D9705A"],gold:["#27407F","#A85F86","#F2A65E"],tag:["#123A78","#2663A8","#5E9BCB"]};for(const k in FARBEN)FARBEN[k]=FARBEN[k].map(hex);
+const STUFEN=[[-75,"nacht"],[-28,"frueh"],[12,"gold"],[80,"tag"]];
+function himmel(){
+  const d=new Date(),n=d.getTime(),t0=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),auf=H.auf||t0+8*36e5,ab=H.ab||t0+17*36e5,m=Math.min(n-auf,ab-n)/MIN;
+  let f=FARBEN.nacht;for(let i=0;i<STUFEN.length;i++){const[a,k]=STUFEN[i],z=STUFEN[i+1];if(m>=a)f=z?FARBEN[k].map((c,j)=>mische(c,FARBEN[z[1]][j],Math.min(1,(m-a)/(z[0]-a)))):FARBEN[k];}
+  const c=H.code,nass=c>=51,grau=c===3||nass||c===45||c===48?.5:c===2?.2:0,hell=m>12?1:m>-28?.7:.25;
+  const g=[[30,36,54],[58,68,90],[104,114,134]].map(x=>x.map(y=>Math.round(y*hell)));
+  f=f.map((x,i)=>mische(x,g[i],grau));
+  document.querySelectorAll("#him stop").forEach((x,i)=>x.setAttribute("stop-color",rgb(f[i])));
+  $("oberhimmel").setAttribute("fill",rgb(f[0]));
+  const tag=m>-12,p=tag?Math.min(1,Math.max(0,(n-auf)/(ab-auf))):.75,y=tag?(m<0?262-m:255-205*Math.sin(Math.PI*p)):62;
+  $("gestirn").style.transform="translate(412px,"+y.toFixed(1)+"px)";$("gestirn").style.opacity=nass?0:grau===.5?.4:1;
+  const farbe=tag?(m<60?"#FFC46B":"#FFE9A3"):"#9FB0FF";$("sonne").setAttribute("fill",farbe);document.querySelectorAll("#schein stop").forEach(x=>x.setAttribute("stop-color",farbe));
+  $("sonne").style.display=tag?"":"none";$("mond").style.display=tag?"none":"";
+  $("sterne").style.opacity=m<-28&&!grau?Math.min(1,(-28-m)/40):m<-28&&grau<.5?.5:0;
+  $("lichter").style.opacity=m<20?.9:0;
+  const schnee=(c>=71&&c<=77)||c===85||c===86;$("schnee").style.display=schnee?"inline":"none";$("regen").style.display=nass&&!schnee?"inline":"none";
+}
+/* Fährt eine 4 oder 18 ab, rollt sie im Bild über die Brücke. Antippen lässt sie auch losfahren. */
+let tramZuletzt=0;
+function tram(at){if(at&&at<=tramZuletzt)return;if(at)tramZuletzt=at;const t=$("tram");t.classList.remove("los");void t.getBoundingClientRect();t.classList.add("los");}
+
 /* Wetter: Open-Meteo, Köln */
-const L="#D6F54A",W="#FFFFFF",WOLKE='<path d="M12 29a7 7 0 0 1 .8-14A9.500 9.500 0 0 1 31 16.500a6.300 6.300 0 0 1-.5 12.500z" fill="'+L+'"/>',SONNE='<circle cx="20" cy="20" r="8" fill="'+L+'"/><g stroke="'+L+'" stroke-width="3" stroke-linecap="round"><path d="M20 4v3M20 33v3M4 20h3M33 20h3M8.700 8.700l2.100 2.100M29.200 29.200l2.100 2.100M8.700 31.300l2.100-2.100M29.200 10.800l2.100-2.100"/></g>',MOND='<path d="M31 24.500A13 13 0 1 1 17 7a10.500 10.500 0 0 0 14 17.500z" fill="'+L+'"/>';
-const fall=(m)=>'<g transform="translate(0 -5)">'+WOLKE+'</g>'+m;
-const REGEN=fall('<g stroke="'+W+'" stroke-width="3" stroke-linecap="round"><path d="M13 29l-2 6M21 29l-2 6M29 29l-2 6"/></g>'),SCHNEE=fall('<g fill="'+W+'"><circle cx="12" cy="31" r="2.200"/><circle cx="20" cy="35" r="2.200"/><circle cx="28" cy="31" r="2.200"/></g>'),BLITZ=fall('<path d="M21 25l-6 8h5l-2 6 7-9h-5l2-5z" fill="'+W+'"/>'),NEBEL='<g stroke="'+L+'" stroke-width="3" stroke-linecap="round"><path d="M7 13h22M11 20h22M7 27h22"/></g>',HALB='<circle cx="27" cy="13" r="7" fill="'+W+'"/>'+'<g transform="translate(-2 4)">'+WOLKE+'</g>';
 function wetterArt(c,tag){
-  if(c===0)return[tag?"Sonnig":"Klar",tag?SONNE:MOND];if(c===1)return[tag?"Meist sonnig":"Meist klar",tag?SONNE:MOND];if(c===2)return["Leicht bewölkt",HALB];if(c===3)return["Bewölkt",WOLKE];
-  if(c===45||c===48)return["Nebel",NEBEL];if(c>=95)return["Gewitter",BLITZ];if((c>=71&&c<=77)||c===85||c===86)return["Schnee",SCHNEE];if(c>=51&&c<=57)return["Nieselregen",REGEN];if(c>=80)return["Schauer",REGEN];if(c>=61)return["Regen",REGEN];return["Bewölkt",WOLKE];
+  if(c===0)return tag?"Sonnig":"Klar";if(c===1)return tag?"Meist sonnig":"Meist klar";if(c===2)return"Leicht bewölkt";if(c===3)return"Bewölkt";
+  if(c===45||c===48)return"Nebel";if(c>=95)return"Gewitter";if((c>=71&&c<=77)||c===85||c===86)return"Schnee";if(c>=51&&c<=57)return"Nieselregen";if(c>=80)return"Schauer";if(c>=61)return"Regen";return"Bewölkt";
+}
+/* Was der Tag noch bringt: erst Regen oder Schnee, sonst die Sonne. */
+function aussicht(j,jetztNass){
+  const n=Date.now(),h=(j.hourly.time||[]).map((t,i)=>({at:t*1000,c:j.hourly.weather_code[i]})).filter(x=>x.at>n).slice(0,12),nass=x=>x.c>=51,uhr=x=>new Date(x.at).getHours()+" Uhr";
+  if(jetztNass){const x=h.find(y=>!nass(y));return x?"Trocken ab "+uhr(x):"Hört so bald nicht auf";}
+  const x=h.find(nass);if(x)return((x.c>=71&&x.c<=77)||x.c===85||x.c===86?"Schnee ab ":"Regen ab ")+uhr(x);
+  return H.auf&&n<H.auf?"Sonnenaufgang "+hm(H.auf):H.ab&&n<H.ab?"Trocken, hell bis "+hm(H.ab):"Bleibt trocken";
 }
 const holen=async(u,art)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{cache:"no-store",signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r[art||"json"]();}finally{clearTimeout(t);}};
 async function wetter(){
-  const j=await holen("https://api.open-meteo.com/v1/forecast?latitude=50.94&longitude=6.96&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBerlin"),c=j&&j.current;
+  const j=await holen("https://api.open-meteo.com/v1/forecast?latitude=50.94&longitude=6.96&current=temperature_2m,weather_code,is_day&hourly=weather_code&daily=sunrise,sunset&forecast_days=2&timeformat=unixtime&timezone=Europe%2FBerlin"),c=j&&j.current;
   if(!c||typeof c.temperature_2m!=="number")throw new Error("Wetter ohne Werte");
-  const[a,b]=wetterArt(Number(c.weather_code),c.is_day===1),w=$("wetter");
-  w.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true">'+b+"</svg>";w.append(el("b",Math.round(c.temperature_2m)+"°"),el("span",a));
+  const code=Number(c.weather_code),s=j.daily||{};H.code=code;if(s.sunrise&&s.sunset){H.auf=s.sunrise[0]*1000;H.ab=s.sunset[0]*1000;}
+  himmel();
+  $("wetter").replaceChildren(el("strong",Math.round(c.temperature_2m)+"° "+wetterArt(code,c.is_day===1)),el("div",j.hourly&&j.hourly.weather_code?aussicht(j,code>=51):""));
 }
 
 /* Gym: Live-Anzeige des Studios in Köln-Buchheim */
@@ -176,6 +226,7 @@ function zeigBahn(){
     if(!x){r.append(el("i",i===2?"Bus":"–"),el("span",i===1&&!z.length?"":i===2&&B.um&&!alt?"Kein Bus zum Sport":leer));r.style.color="#B9B9C0";return r;}
     const m=Math.floor((x.at-now)/MIN);r.append(el("i",x.l),el("span",x.t),el("b",m<1?"Jetzt":m<60?m+" Min.":hm(x.at)));return r;});
   $("bahnen").replaceChildren(...reihen);
+  const weg=z.find(x=>x.at-now<2e4&&x.at-now>-2e4);if(weg)tram(weg.at);
 }
 
 /* Laufband: die Schlagzeilen aus deiner App, jeden Morgen neu. Krieg bleibt hier draußen. */
@@ -191,8 +242,8 @@ async function news(){
   for(let i=0;i<2;i++)for(const[a,b]of l){const s=el("span");if(i)s.setAttribute("aria-hidden","true");s.append(el("small",a),b);z.append(s);}
   tempo();
 }
-/* Gleichmäßig rund 70 Punkte pro Sekunde, egal wie lang der Text ist. */
-const tempo=()=>{const z=$("zug"),u=$("gym").offsetHeight/37;if(z.offsetWidth)z.style.animationDuration=Math.max(20,z.offsetWidth/2/(70*u))+"s";};
+/* Gleichmäßig rund 48 Punkte pro Sekunde, egal wie lang der Text ist. */
+const tempo=()=>{const z=$("zug"),u=$("gym").offsetHeight/36;if(z.offsetWidth)z.style.animationDuration=Math.max(20,z.offsetWidth/2/(48*u))+"s";};
 addEventListener("resize",()=>setTimeout(tempo,300));
 
 /* Neue Fassung: erkennt sie an version.json und lädt sich selbst neu. */
@@ -206,7 +257,7 @@ const plan=[[wetter,15],[gym,10],[bahn,2],[news,20],[stand,15],[wach,1]].map(([f
 function runde(){if(document.visibilityState!=="visible")return;const n=Date.now();for(const p of plan)if(n>=p.next){p.next=n+p.m*MIN;Promise.resolve().then(p.f).catch(e=>{console.warn(p.f.name,String(e&&e.message||e));p.next=Math.min(p.next,Date.now()+3*MIN);});}}
 document.addEventListener("visibilitychange",()=>{takt();runde();});
 addEventListener("online",()=>{plan.forEach(p=>p.next=0);runde();});
-document.addEventListener("click",()=>{wachBis=Date.now()+MIN;takt();wach();});
+document.addEventListener("click",()=>{wachBis=Date.now()+MIN;takt();wach();tram();});
 takt();runde();setInterval(()=>{takt();runde();},5000);
 </script>
 </body>
